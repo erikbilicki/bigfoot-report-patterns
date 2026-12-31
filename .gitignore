@@ -1,0 +1,6 @@
+# data is fetched, never committed
+data/
+*.xlsx
+nhgis*/
+__pycache__/
+.DS_Store

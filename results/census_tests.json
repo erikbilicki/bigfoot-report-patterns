@@ -1,0 +1,168 @@
+{
+ "rows": [
+  {
+   "id": "dm2-01",
+   "group": "Census factors added to the land cover model, one at a time",
+   "label": "Median age, 2020",
+   "value": 1.097,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.0031412954925504493,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 1.03 to 1.17"
+  },
+  {
+   "id": "dm2-02",
+   "group": "Census factors added to the land cover model, one at a time",
+   "label": "Rural share of population, 2020",
+   "value": 1.073,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.1739741920938137,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 0.97 to 1.19"
+  },
+  {
+   "id": "dm2-03",
+   "group": "Census factors added to the land cover model, one at a time",
+   "label": "Population growth, 1970 to 2020 (log)",
+   "value": 1.078,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.02701357785645678,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 1.01 to 1.15"
+  },
+  {
+   "id": "dm2-04",
+   "group": "Census factors added to the land cover model, one at a time",
+   "label": "Rise in median age, 1980 to 2020, years",
+   "value": 1.093,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.006050632507052996,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 1.03 to 1.16"
+  },
+  {
+   "id": "dm2-05",
+   "group": "Census factors added together",
+   "label": "Median age, 2020",
+   "value": 1.088,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.007786256311899271,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 1.02 to 1.16"
+  },
+  {
+   "id": "dm2-06",
+   "group": "Census factors added together",
+   "label": "Rural share of population, 2020",
+   "value": 1.045,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.3940662480644238,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 0.94 to 1.16"
+  },
+  {
+   "id": "dm2-07",
+   "group": "Census factors added together",
+   "label": "Population growth, 1970 to 2020 (log)",
+   "value": 1.069,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.05046029446681645,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 1.00 to 1.14"
+  },
+  {
+   "id": "dm2-08",
+   "group": "Census factors added together",
+   "label": "Model fit gain over land cover alone (AIC drop)",
+   "value": 7.498,
+   "expected": null,
+   "n": 3092,
+   "p": null,
+   "reading": "Positive means the three factors together improve the fit; AIC 7430.0 against 7437.5"
+  },
+  {
+   "id": "dm2-09",
+   "group": "Census population matched to the decade of the report",
+   "label": "Model fit gain from using the population of each period (AIC drop)",
+   "value": -11.913,
+   "expected": null,
+   "n": 15460,
+   "p": null,
+   "reading": "County-by-period counts, five periods. Positive means the census population of the time predicts reports better than 2020 population; AIC 14710.7 against 14698.8"
+  },
+  {
+   "id": "dm2-10",
+   "group": "Census population matched to the decade of the report",
+   "label": "Deciduous forest share, effect with period-matched population",
+   "value": 1.891,
+   "expected": 1.885,
+   "n": 15460,
+   "p": 2.013693768810846e-45,
+   "reading": "Expected column holds the same effect when 2020 population is used for every period"
+  },
+  {
+   "id": "dm2-11",
+   "group": "Census population matched to the decade of the report",
+   "label": "Evergreen forest share, effect with period-matched population",
+   "value": 1.715,
+   "expected": 1.712,
+   "n": 15460,
+   "p": 5.38185990727434e-60,
+   "reading": "Expected column holds the same effect when 2020 population is used for every period"
+  },
+  {
+   "id": "dm2-12",
+   "group": "Census population matched to the decade of the report",
+   "label": "Woody wetlands share, effect with period-matched population",
+   "value": 1.279,
+   "expected": 1.284,
+   "n": 15460,
+   "p": 4.59598503919593e-09,
+   "reading": "Expected column holds the same effect when 2020 population is used for every period"
+  },
+  {
+   "id": "dm2-13",
+   "group": "Census population matched to the decade of the report",
+   "label": "Open water share, effect with period-matched population",
+   "value": 1.179,
+   "expected": 1.166,
+   "n": 15460,
+   "p": 1.8682411096085644e-09,
+   "reading": "Expected column holds the same effect when 2020 population is used for every period"
+  },
+  {
+   "id": "dm2-14",
+   "group": "Did reports fall where population fell",
+   "label": "Population growth 2000 to 2020, effect on reports 2010 to 2021",
+   "value": 1.074,
+   "expected": 1.0,
+   "n": 3092,
+   "p": 0.21944313322757092,
+   "reading": "Reports in 2010 to 2021 given the county count in the 2000s, land cover, people and state; 95% interval 0.96 to 1.20"
+  },
+  {
+   "id": "dm2-15",
+   "group": "Did reports fall where population fell",
+   "label": "Share of reports after 2010 against population growth, counties with 3+ reports since 2000",
+   "value": -0.133,
+   "expected": 0.0,
+   "n": 268,
+   "p": 0.02963372605312284,
+   "reading": "Rank correlation; positive would mean growing counties kept more of their reports. Shrinking counties 77, growing 191"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Inputs",
+   "value": "IPUMS NHGIS time series tables AV0 (total population, 1970 to 2020), D15 (persons by urban/rural status, 1970 to 2020) and AR9 (median age, 1980 to 2020), county level, nominal integration; the land cover county table of landcover_model.py; BFRO located reports 1970 to 2021. The NHGIS source table is not included."
+  },
+  {
+   "label": "Note",
+   "value": "County measures describe places, not the people who file reports."
+  },
+  {
+   "label": "landcover_model.py (county table, design and fit)",
+   "value": "\n# landcover_model.py: do county report counts follow wetlands, open water and forest type, with people, land and state held fixed?\nimport json, sys, gzip, warnings, numpy as np, pandas as pd, scipy.stats as st\nfrom scipy.spatial import cKDTree\nfrom scipy.ndimage import map_coordinates, maximum_filter, minimum_filter\nimport statsmodels.api as sm\nwarnings.filterwarnings('ignore')\nCACHE, out_path = sys.argv[1:3]; T = '/home/claude/terrain_data/'\nc = pd.read_csv('/home/claude/county_data/usc/data/us-counties.csv', dtype={'fips': str}); c['fips'] = c.fips.str.zfill(5); c = c[~c.state_abbr.isin(['AK', 'HI', 'PR'])].set_index('fips')\nt = pd.read_csv(CACHE + '/county_model_table.csv', dtype={'fips': str}).set_index('fips'); c['bfro'] = t.bfro; c['nawac'] = t.nawac\nlc = pd.read_csv(CACHE + '/nhgis-landcover/nhgis_county2020_tl2020_nlcd.csv', dtype={'GEOID': str}); lc['fips'] = lc.GEOID.str.zfill(5); lc = lc.set_index('fips')\nP = lambda k: 100 * lc['PROP_%d_2021' % k]\nc['water'] = P(11); c['decid'] = P(41); c['everg'] = P(42); c['mixed'] = P(43); c['forest'] = P(41) + P(42) + P(43); c['woodwet'] = P(90); c['marsh'] = P(95)\nf = pd.read_csv('/home/claude/county_data/forest/forest_merged.csv', dtype={'state_cnty_fips': str}).set_index('state_cnty_fips'); f = f[(f.foresland_acres > 0) & (f.sampledlandwater_acres > 0)]\nc['fia'] = (100 * f.foresland_acres / f.sampledlandwater_acres).clip(upper=100)\ndef xyz(lon, lat):\n    lon, lat = np.radians(lon), np.radians(lat); return np.c_[np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]\nlats = np.loadtxt(gzip.open(T + 'bm/doc/examples/etopo20lats.gz')); lons = np.loadtxt(gzip.open(T + 'bm/doc/examples/etopo20lons.gz')); topo = np.loadtxt(gzip.open(T + 'bm/doc/examples/etopo20data.gz'))\nrelief = maximum_filter(topo, 3) - minimum_filter(topo, 3); l = np.where(c.longitude.values < lons[0], c.longitude.values + 360, c.longitude.values)\nc['relief_ft'] = map_coordinates(relief, [(c.latitude.values - lats[0]) / (lats[1] - lats[0]), (l - lons[0]) / (lons[1] - lons[0])], order=1, mode='nearest') * 3.28084\npp = json.load(open(T + 'ne/geojson/ne_10m_populated_places_simple.geojson'))['features']; cp = np.array([x['geometry']['coordinates'][:2] for x in pp if (x['properties'].get('pop_max') or 0) >= 50000])\nc['city_mi'] = 3958.8 * 2 * np.arcsin(np.clip(cKDTree(xyz(cp[:, 0], cp[:, 1])).query(xyz(c.longitude.values, c.latitude.values))[0] / 2, 0, 1))\nd = c[c.forest.notna() & c.bfro.notna()].copy(); z = lambda s: (s - s.mean()) / s.std()\nprint('counties in model', len(d), 'of', len(c), '| BFRO reports', int(d.bfro.sum()), '| states', d.state_abbr.nunique())\nk = d.dropna(subset=['fia']); print('satellite forest share against Forest Service inventory share: rank correlation %.3f across %d counties' % (st.spearmanr(k.forest, k.fia)[0], len(k)))\nprint('median county shares, %:', {v: round(float(d[v].median()), 1) for v in ['forest', 'decid', 'everg', 'mixed', 'woodwet', 'marsh', 'water']})\nLAB = {'pop': 'Population (log)', 'land': 'Land area (log)', 'relief': 'Local relief (log)', 'city': 'Miles to a city of 50,000+ (log)', 'forest': 'Forest, all types, share of county',\n       'decid': 'Deciduous forest share', 'everg': 'Evergreen forest share', 'mixed': 'Mixed forest share', 'woodwet': 'Woody wetlands share', 'marsh': 'Open marsh share', 'water': 'Open water share'}\ndef design(d, extra, fe=True):\n    X = pd.DataFrame({'pop': z(np.log(d.population_2020.clip(lower=1))), 'land': z(np.log(d.land_area_sqmi)), 'relief': z(np.log1p(d.relief_ft)), 'city': z(np.log1p(d.city_mi))})\n    for v in extra: X[v] = z(np.sqrt(d[v]))\n    if fe: X = pd.concat([X, pd.get_dummies(d.state_abbr, drop_first=True, dtype=float)], axis=1)\n    return sm.add_constant(X.loc[:, X.std() > 0])\ndef fit(y, X):\n    p0 = sm.Poisson(y, X).fit(disp=0, maxiter=200)\n    return sm.NegativeBinomial(y, X).fit(start_params=np.r_[p0.params.values, 0.5], method='bfgs', maxiter=2000, disp=0)\nrows = []\ndef add(group, label, value, expected, n, p, reading):\n    rows.append(dict(id='lc-%02d' % (len(rows) + 1), group=group, label=label, value=round(float(value), 3), expected=None if expected is None else round(float(expected), 3), n=int(n), p=None if p is None else float(p), reading=reading))\ndef report(tag, d, y, extra, fe=True, keep=True):\n    m = fit(y, design(d, extra, fe)); ci = m.conf_int(); print('\\n%s | counties %d, reports %d, AIC %.1f' % (tag, len(d), y.sum(), m.aic))\n    for v in ['pop', 'land', 'relief', 'city'] + extra:\n        if v not in m.params: continue\n        e, lo, hi, p = np.exp(m.params[v]), np.exp(ci.loc[v, 0]), np.exp(ci.loc[v, 1]), m.pvalues[v]\n        print('  %-38s %.2f (%.2f to %.2f) p %.2g' % (LAB[v], e, lo, hi, p))\n        if keep: add(tag, LAB[v], e, 1.0, len(d), p, 'Reports multiply by this for one standard deviation more of the factor (shares on a square-root scale), state held fixed; 95%% interval %.2f to %.2f' % (lo, hi))\n    if keep: add(tag, 'Model fit (AIC, lower is better)', m.aic, None, len(d), None, 'Same counties across the land cover models')\n    return m\nA = ['forest', 'woodwet', 'marsh', 'water']; B = ['decid', 'everg', 'mixed', 'woodwet', 'marsh', 'water']\nm0 = report('Land cover: forest only', d, d.bfro, ['forest'])\nmA = report('Land cover: forest, wetlands and water', d, d.bfro, A)\nmB = report('Land cover: forest by type, wetlands and water', d, d.bfro, B)\nreport('check, no state terms: forest by type, wetlands and water', d, d.bfro, B, fe=False, keep=False)\nfour = d[d.state_abbr.isin(['TX', 'OK', 'AR', 'LA'])]\nreport('Land cover: NAWAC, four states', four, four.nawac, B)\nreport('check: BFRO in the same four states', four, four.bfro, B, keep=False)\nd['exp'] = mB.predict(design(d, B))\nprint('\\ncounties around Remer: reports, expected from the forest-type model, then shares in %')\nfor fp, nm in [('27137', 'St. Louis'), ('27061', 'Itasca'), ('27007', 'Beltrami'), ('27021', 'Cass'), ('27001', 'Aitkin'), ('27035', 'Crow Wing'), ('27057', 'Hubbard')]:\n    r = d.loc[fp]; print('  %-10s %2d vs %.1f | decid %.0f, everg %.0f, mixed %.0f, woody wetland %.0f, marsh %.0f, water %.0f' % (nm, r.bfro, r.exp, r.decid, r.everg, r.mixed, r.woodwet, r.marsh, r.water))\n    add('Land cover: counties around Remer', nm + ' County', r.bfro, r.exp, r.population_2020, None, 'BFRO reports observed; expected from the forest-type model with state terms; deciduous %.0f%%, evergreen %.0f%%, mixed %.0f%%, woody wetlands %.0f%%, open marsh %.0f%%, open water %.0f%%' % (r.decid, r.everg, r.mixed, r.woodwet, r.marsh, r.water))\nmeta = [{'label': 'Land cover', 'value': 'County shares of 2021 National Land Cover Database classes from the IPUMS NHGIS land cover summaries, version 19.0 (2020 counties); forest is classes 41, 42 and 43; the source table is not redistributed here'},\n        {'label': 'landcover_model.py', 'value': open(sys.argv[0]).read()}]\njson.dump({'rows': rows, 'meta': meta}, open(out_path, 'w'), indent=1)\n"
+  }
+ ]
+}

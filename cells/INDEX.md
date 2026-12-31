@@ -1,0 +1,92 @@
+# Cells as run
+
+Code of each analysis cell, in the order it ran, without its output. Paths are the ones on the machine that ran them.
+
+| File | What it did | Status |
+| --- | --- | --- |
+| 001.py | Look at the published bear, population and forest table and our BFRO file | succeeded |
+| 002.py | Fit the bear, population and forest baseline by state and score each state against it | succeeded |
+| 003.py | Check Maine, then write the baseline table as a JSON file that carries its own code | succeeded |
+| 004.py | Explore space-time clustering settings on the BFRO reports | succeeded |
+| 005.py | Run the space-time cluster analysis with permutation tests and write the cluster table | succeeded |
+| 006.py | Rerun clusters with a local burst test and non-chaining hotspots; check Minnesota | succeeded |
+| 007.py | Count BFRO reports inside Census tribal area boundaries and write the tribal lands table | succeeded |
+| 008.py | First look at moon phase, weekday and date heaping in the BFRO file | succeeded |
+| 009.py | Calendar, moon and weather tests on the BFRO file, written to a table that carries its code | succeeded |
+| 010.py | Rerun the weather comparison using only reports that have a precipitation reading, with an era check | succeeded |
+| 011.py | Check each NAWAC row's coordinates against its named county, repair or fall back to the county centre, and write the NAWAC table | succeeded |
+| 012.py | Add a firearm deer season test for Michigan, Wisconsin, Ohio and Minnesota to the calendar table | succeeded |
+| 013.py | Test long-term drift, seasonal movement by region, place persistence, and BFRO–NAWAC agreement | succeeded |
+| 014.py | Write the movement, persistence and cross-source tests as a table for the dashboard | succeeded |
+| 015.py | Use proper county names in the shared-county rows and rewrite the table | succeeded |
+| 016.py | Compare report locations with random same-state points on elevation, relief, and distance to water, roads and cities | succeeded |
+| 017.py | Rerun with the clear-sighting subset included | succeeded |
+| 018.py | Give every habitat row a unique id | succeeded |
+| 019.py | Fit a county model of report counts on population, area, water, terrain and distance to cities, then check what survives | succeeded |
+| 020.py | List the counties furthest above expectation even though none clears the false-discovery bar | succeeded |
+| 021.py | Read forest page 1 and count which states have data and which are blank | succeeded |
+| 022.py | Read forest page 2, join both pages, and report coverage by state | succeeded |
+| 023.py | Add forest share to the county model for the counties that have it and see what changes | succeeded |
+| 024.py | Read the 2017 forest page, fill the blank counties, and rerun the county model with forest | succeeded |
+| 025.py | Read the 2018 forest page and see which blank counties it fills | succeeded |
+| 026.py | Read the 2016 forest page and see which blank counties it fills | succeeded |
+| 027.py | Read the 2015 forest page and see which blank counties it fills | succeeded |
+| 028.py | Read 2018 page 2 and see which blank counties it fills | succeeded |
+| 029.py | Read 2016 page 2 and see which blank counties it fills | succeeded |
+| 030.py | Read 2015 page 2, merge all five years of forest data, and rerun the county model | succeeded |
+| 031.py | Test whether report locations sit closer to rivers or to lakes than random same-state points | succeeded |
+| 032.py | Look at the saved county table, NAWAC rows and the bear table before running the follow-up tests | succeeded |
+| 033.py | Test whether BFRO and NAWAC agree across different eras, and whether state report rates follow black bear density | succeeded |
+| 034.py | Unpack the NHGIS county land cover file into scratch space and look at it beside the county table | succeeded |
+| 035.py | Fit the county report model with wetlands, open water and forest type from the land cover file | succeeded |
+| 036.py | Compute and print the numbers the three paper figures will show | succeeded |
+| 037.py | Draw the three paper figures: state map, land cover effects, agreement across eras | succeeded |
+| 038.py | Redraw the state map with Maine's label moved off the state | succeeded |
+| 039.py | Redraw the three figures in a cleaner style, with paper and LinkedIn versions of each | succeeded |
+| 040.py | Fix three label placements and redraw all six figures | succeeded |
+| 041.py | Build the top-25 county table and an inventory of every test with a correction across all of them | succeeded |
+| 042.py | Print the full test inventory as a compact table for the paper's appendix | succeeded |
+| 043.py | Preview: do reports the paper never used follow its strongest patterns? | succeeded |
+| 044.py | Rank Minnesota counties by the land cover pattern that goes with reports, for the search guide | succeeded |
+| 045.py | Count every case on the NAWAC public list and compare with the copy the paper used | succeeded |
+| 046.py | List the year, state and county of the 41 NAWAC cases missing from the paper's copy | succeeded |
+| 047.py | Look at the education file's layout and the saved land cover model script | succeeded |
+| 048.py | Read the saved county placement code and the NAWAC handling in earlier scripts | succeeded |
+| 049.py | Check the stored NAWAC table's fields and how each script takes its paths | failed |
+| 050.py | Show how each script loads NAWAC rows and where it writes results | succeeded |
+| 051.py | Rebuild the NAWAC table from the full public list and compare it with the repaired copy | succeeded |
+| 052.py | Write the full NAWAC table and rerun every script that uses NAWAC reports | succeeded |
+| 053.py | List every result that changed after the NAWAC rerun | succeeded |
+| 054.py | Test education, rural status and population change against county report counts; refresh the all-tests correction | succeeded |
+| 055.py | Redo the correction across all tests with the rerun NAWAC results | failed |
+| 056.py | Redo the correction across all tests with the rerun NAWAC results | succeeded |
+| 057.py | Find the figure helper cell in the notebook record and the figure data files | succeeded |
+| 058.py | Redraw the land cover and era figures with the rerun NAWAC values | succeeded |
+| 059.py | Test median age, rural share and census population by decade against county report counts | succeeded |
+| 060.py | Check the columns available for the three review tests | succeeded |
+| 061.py | Run the three review tests: equal-sample era agreement, duplicate incidents, and 2001 land cover | succeeded |
+| 062.py | Repeat the equal-sample era test with duplicate incidents removed, and count duplicates by era | succeeded |
+| 063.py | Rerun NAWAC land cover, water and location tests without duplicate reports, and trace three mismatched numbers | failed |
+| 064.py | Rebuild the duplicate list, rerun NAWAC land cover, water and location tests without duplicates, and trace three mismatched numbers | succeeded |
+| 065.py | List scripts and data available for the second-pass analyses | succeeded |
+| 066.py | Inspect BFRO columns and the persistence and agreement code to reuse | succeeded |
+| 067.py | Read the bear test, exact-date logic and current test list | succeeded |
+| 068.py | List test names and the persistence and exact-date code | succeeded |
+| 069.py | Second-pass tests: class split, spatial check, episodes, filing proxy, null intervals, Foxon model, primary tests | succeeded |
+| 070.py | Show saved review test rows and the figure helper names | succeeded |
+| 071.py | Weekday by class, primary-test correction, save second-pass results, redraw Figure 3 and its social version | succeeded |
+| 072.py | Fix legend overlap in the social version of the agreement figure | succeeded |
+| 073.py | Software versions, missing forest counties by state, exact values for rounding fixes | succeeded |
+| 074.py | Find how counties high in both collections were chosen, and list dedup files | succeeded |
+| 075.py | Read the county model script's inputs and residual definition | succeeded |
+| 076.py | Rerun the county model with shared reports removed and list counties high in both collections | succeeded |
+| 077.py | Run the patched county model on the list without shared reports | succeeded |
+| 078.py | Build a rows table of the second-pass tests for the dashboard | succeeded |
+| 079.py | Probe the GBIF occurrence service for bear, cougar and county-level counts | succeeded |
+| 080.py | Download black bear and cougar records, county names and county observation totals from GBIF | cancelled |
+| 081.py | Run black bear and cougar records through the Bigfoot tests, and add observer effort to the Bigfoot model | failed |
+| 082.py | Download dated black bear records year by year and run the calendar and seasonal tests | succeeded |
+| 083.py | Add two widespread mammals (coyote, white-tailed deer) as range comparisons and save the county results | succeeded |
+| 084.py | Rerun the known-animal county models and save all known-animal results as one table | succeeded |
+| 085.py | Draw Figure 4: land cover multipliers for Bigfoot reports and four known mammals | succeeded |
+| 086.py | Fix the legend overlap and data credit on the social version of the known-animal figure | succeeded |

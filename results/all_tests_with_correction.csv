@@ -1,0 +1,111 @@
+family,test,item,value,n,p,q_all,nominal,survives
+"Calendar, moon, weather, deer season",Day of week,Monday,11.8,323,2.5e-48,0.0,True,True
+"Calendar, moon, weather, deer season",Month,January,7.3,199,1.64e-52,0.0,True,True
+"Calendar, moon, weather, deer season",Moon phase,New moon,13.1,318,0.319,0.3814,False,False
+"Calendar, moon, weather, deer season",Class A share by season,Winter,51.6,481,0.299,0.3654,False,False
+"Calendar, moon, weather, deer season",Weather on the day,"Any precipitation, % of reports",40.2,2045,0.278,0.3436,False,False
+"Calendar, moon, weather, deer season",Weather on the day,"Cloud cover, %",42.8,1825,0.133,0.1763,False,False
+"Calendar, moon, weather, deer season",Weather on the day,"Visibility, miles",8.5,1838,0.0116,0.0185,True,True
+"Calendar, moon, weather, deer season",Weather on the day,"Daily high, F",66.0,2045,0.000206,0.0004,True,True
+"Calendar, moon, weather, deer season",Firearm deer season,Michigan,50.0,14,0.259,0.3313,False,False
+"Calendar, moon, weather, deer season",Firearm deer season,Wisconsin,42.9,7,1.0,1.0,False,False
+"Calendar, moon, weather, deer season",Firearm deer season,Ohio,50.0,4,0.592,0.6512,False,False
+"Calendar, moon, weather, deer season",Firearm deer season,Minnesota,100.0,3,0.0489,0.0727,True,False
+"Calendar, moon, weather, deer season",Firearm deer season,All four states,53.6,28,0.0633,0.0916,False,False
+"Movement, drift, persistence, agreement",Seasonal north-south movement,Pacific,7.372,524,0.4792,0.5502,False,False
+"Movement, drift, persistence, agreement",Seasonal north-south movement,Rockies,-14.442,137,0.4428,0.5182,False,False
+"Movement, drift, persistence, agreement",Seasonal north-south movement,Upper Midwest,13.155,129,0.4802,0.5502,False,False
+"Movement, drift, persistence, agreement",Seasonal north-south movement,Ohio Valley,-3.35,397,0.6374,0.6807,False,False
+"Movement, drift, persistence, agreement",Seasonal north-south movement,South Central,2.226,209,0.857,0.881,False,False
+"Movement, drift, persistence, agreement",Seasonal north-south movement,Southeast,-16.234,383,0.0804,0.1119,False,False
+"Movement, drift, persistence, agreement",Drift over 50 years,"North-south, within states",0.026,3911,0.10638608501513182,0.1445,False,False
+"Movement, drift, persistence, agreement",Drift over 50 years,"East-west, within states",0.016,3911,0.30896561530115824,0.3735,False,False
+"Movement, drift, persistence, agreement",Drift over 50 years,"East-west, whole country",0.097,3911,1.2424689598277048e-09,0.0,True,True
+"Movement, drift, persistence, agreement",Place persistence,Cells with reports in 4+ decades,36.0,96,0.009,0.0147,True,True
+"Movement, drift, persistence, agreement",Place persistence,Mean decades spanned per cell,3.146,96,0.0,0.0,True,True
+"Movement, drift, persistence, agreement",BFRO and NAWAC agreement,"Counties, four states",0.553,470,6.144628456543618e-39,0.0,True,True
+"Movement, drift, persistence, agreement",BFRO and NAWAC agreement,"Counties, Texas",0.708,254,6.406866739073078e-40,0.0,True,True
+"Movement, drift, persistence, agreement",BFRO and NAWAC agreement,"Counties, Oklahoma",0.517,77,1.4468913437761184e-06,0.0,True,True
+"Movement, drift, persistence, agreement",BFRO and NAWAC agreement,"Counties, Arkansas",0.217,75,0.06087343949680328,0.0893,False,False
+"Movement, drift, persistence, agreement",BFRO and NAWAC agreement,"Counties, Louisiana",0.404,64,0.0009228860758340802,0.0018,True,True
+"Movement, drift, persistence, agreement",BFRO and NAWAC agreement,"Yearly counts, 1970 to 2020",0.444,51,0.0010929707530221832,0.002,True,True
+"Movement, drift, persistence, agreement",BFRO and NAWAC agreement,Year-to-year changes,0.315,50,0.026023520376827043,0.0398,True,True
+Report locations against random points,"Habitat: BFRO, adjusted odds","Elevation, feet",1.008,3897,0.811877638178571,0.8505,False,False
+Report locations against random points,"Habitat: BFRO, adjusted odds","Local relief, feet",1.553,3897,8.180969372894012e-31,0.0,True,True
+Report locations against random points,"Habitat: BFRO, adjusted odds",Miles to a mapped river or lake,0.866,3897,3.598246997036367e-15,0.0,True,True
+Report locations against random points,"Habitat: BFRO, adjusted odds",Miles to a mapped major road,0.81,3897,2.7982691345056086e-26,0.0,True,True
+Report locations against random points,"Habitat: BFRO, adjusted odds","Miles to a city of 50,000+",0.869,3897,1.570381430321291e-12,0.0,True,True
+Report locations against random points,"Habitat: BFRO clear sightings, adjusted odds","Elevation, feet",0.926,1923,0.09539171905341927,0.1312,False,False
+Report locations against random points,"Habitat: BFRO clear sightings, adjusted odds","Local relief, feet",1.388,1923,7.387768538180074e-10,0.0,True,True
+Report locations against random points,"Habitat: BFRO clear sightings, adjusted odds",Miles to a mapped river or lake,0.886,1923,3.925530346920848e-06,0.0,True,True
+Report locations against random points,"Habitat: BFRO clear sightings, adjusted odds",Miles to a mapped major road,0.695,1923,1.3441926015486724e-37,0.0,True,True
+Report locations against random points,"Habitat: BFRO clear sightings, adjusted odds","Miles to a city of 50,000+",0.869,1923,5.982771136557904e-07,0.0,True,True
+Report locations against random points,"Habitat: NAWAC, adjusted odds","Elevation, feet",0.995,424,0.960991964727277,0.9788,False,False
+Report locations against random points,"Habitat: NAWAC, adjusted odds","Local relief, feet",0.414,424,2.844030645108416e-18,0.0,True,True
+Report locations against random points,"Habitat: NAWAC, adjusted odds",Miles to a mapped river or lake,0.691,424,3.059800480784973e-10,0.0,True,True
+Report locations against random points,"Habitat: NAWAC, adjusted odds",Miles to a mapped major road,0.77,424,2.930364854623887e-05,0.0001,True,True
+Report locations against random points,"Habitat: NAWAC, adjusted odds","Miles to a city of 50,000+",1.043,424,0.5167486049327431,0.586,False,False
+County model (inventory forest),County model: what predicts report counts,Population (log),1.503,3109,8.995377215411307e-20,0.0,True,True
+County model (inventory forest),County model: what predicts report counts,Land area (log),1.716,3109,5.561449323869248e-26,0.0,True,True
+County model (inventory forest),County model: what predicts report counts,Water share of area (log),1.122,3109,0.001437949021242825,0.0026,True,True
+County model (inventory forest),County model: what predicts report counts,Local relief (log),1.295,3109,5.612104238174031e-09,0.0,True,True
+County model (inventory forest),County model: what predicts report counts,"Miles to a city of 50,000+ (log)",1.121,3109,0.006641931952997398,0.0111,True,True
+County model (inventory forest),County model: BFRO and NAWAC agreement,Raw county counts,0.539,470,9.912251216390807e-37,0.0,True,True
+County model (inventory forest),County model: BFRO and NAWAC agreement,"After removing people, land and state",0.545,470,1.0241060313687643e-37,0.0,True,True
+County model (inventory forest),With forest cover: what predicts report counts,Population (log),1.718,2950,1.824112454198846e-38,0.0,True,True
+County model (inventory forest),With forest cover: what predicts report counts,Land area (log),1.428,2950,1.0316015412253768e-16,0.0,True,True
+County model (inventory forest),With forest cover: what predicts report counts,Water share of area (log),1.09,2950,0.009067469718169094,0.0147,True,True
+County model (inventory forest),With forest cover: what predicts report counts,Local relief (log),1.079,2950,0.07565531345053736,0.1081,False,False
+County model (inventory forest),With forest cover: what predicts report counts,"Miles to a city of 50,000+ (log)",1.068,2950,0.0775473048450559,0.1094,False,False
+County model (inventory forest),With forest cover: what predicts report counts,Forest share of county,1.957,2950,2.6995765547129794e-71,0.0,True,True
+County model (inventory forest),With forest cover: BFRO and NAWAC agreement,"Raw county counts, counties with forest data",0.535,460,2.0281371724578126e-35,0.0,True,True
+County model (inventory forest),With forest cover: BFRO and NAWAC agreement,"After removing people, land, forest and state",0.49,460,4.072352272938413e-29,0.0,True,True
+Rivers against lakes,"Water type: BFRO, adjusted odds",Miles to a mapped river,0.892,3897,2.831301773428798e-10,0.0,True,True
+Rivers against lakes,"Water type: BFRO, adjusted odds",Miles to a mapped lake shore,0.877,3897,1.925726172906668e-12,0.0,True,True
+Rivers against lakes,"Water type: BFRO clear sightings, adjusted odds",Miles to a mapped river,0.884,1923,1.9699558843647123e-06,0.0,True,True
+Rivers against lakes,"Water type: BFRO clear sightings, adjusted odds",Miles to a mapped lake shore,0.909,1923,0.0003753919527513452,0.0007,True,True
+Rivers against lakes,"Water type: NAWAC, adjusted odds",Miles to a mapped river,0.869,424,0.016435743701469385,0.0258,True,True
+Rivers against lakes,"Water type: NAWAC, adjusted odds",Miles to a mapped lake shore,0.519,424,2.3073772234834685e-34,0.0,True,True
+Land cover model,Land cover: forest only,Population (log),1.604,3100,2.9014823645227973e-32,0.0,True,True
+Land cover model,Land cover: forest only,Land area (log),1.737,3100,8.917702644067425e-32,0.0,True,True
+Land cover model,Land cover: forest only,Local relief (log),0.977,3100,0.5874689735575847,0.6512,False,False
+Land cover model,Land cover: forest only,"Miles to a city of 50,000+ (log)",1.043,3100,0.26924579690402617,0.3366,False,False
+Land cover model,Land cover: forest only,"Forest, all types, share of county",2.487,3100,1.218339096822462e-109,0.0,True,True
+Land cover model,"Land cover: forest, wetlands and water",Population (log),1.526,3100,2.0182194171933008e-25,0.0,True,True
+Land cover model,"Land cover: forest, wetlands and water",Land area (log),1.779,3100,1.851819340860917e-33,0.0,True,True
+Land cover model,"Land cover: forest, wetlands and water",Local relief (log),1.154,3100,0.0029989422516783835,0.0052,True,True
+Land cover model,"Land cover: forest, wetlands and water","Miles to a city of 50,000+ (log)",1.008,3100,0.8364451456660742,0.868,False,False
+Land cover model,"Land cover: forest, wetlands and water","Forest, all types, share of county",2.428,3100,1.762446560296969e-98,0.0,True,True
+Land cover model,"Land cover: forest, wetlands and water",Woody wetlands share,1.24,3100,1.4119184057053732e-06,0.0,True,True
+Land cover model,"Land cover: forest, wetlands and water",Open marsh share,1.02,3100,0.6040580885628601,0.6579,False,False
+Land cover model,"Land cover: forest, wetlands and water",Open water share,1.16,3100,4.284367331536437e-06,0.0,True,True
+Land cover model,"Land cover: forest by type, wetlands and water",Population (log),1.517,3100,2.0539123325832928e-24,0.0,True,True
+Land cover model,"Land cover: forest by type, wetlands and water",Land area (log),1.765,3100,5.042973174879602e-32,0.0,True,True
+Land cover model,"Land cover: forest by type, wetlands and water",Local relief (log),1.158,3100,0.002869441492558304,0.005,True,True
+Land cover model,"Land cover: forest by type, wetlands and water","Miles to a city of 50,000+ (log)",1.01,3100,0.7881322755645979,0.8336,False,False
+Land cover model,"Land cover: forest by type, wetlands and water",Deciduous forest share,1.922,3100,6.680033609431881e-35,0.0,True,True
+Land cover model,"Land cover: forest by type, wetlands and water",Evergreen forest share,1.715,3100,4.554132266561674e-41,0.0,True,True
+Land cover model,"Land cover: forest by type, wetlands and water",Mixed forest share,1.091,3100,0.0340440633523135,0.0513,True,False
+Land cover model,"Land cover: forest by type, wetlands and water",Woody wetlands share,1.302,3100,7.504395467578414e-08,0.0,True,True
+Land cover model,"Land cover: forest by type, wetlands and water",Open marsh share,1.0,3100,0.9939523290538964,1.0,False,False
+Land cover model,"Land cover: forest by type, wetlands and water",Open water share,1.154,3100,1.2185453605060222e-05,0.0,True,True
+Land cover model,"Land cover: NAWAC, four states",Population (log),1.499,470,0.0010233449432078252,0.0019,True,True
+Land cover model,"Land cover: NAWAC, four states",Land area (log),1.559,470,2.294027692512362e-05,0.0,True,True
+Land cover model,"Land cover: NAWAC, four states",Local relief (log),0.703,470,0.018913035830057136,0.0293,True,True
+Land cover model,"Land cover: NAWAC, four states","Miles to a city of 50,000+ (log)",1.087,470,0.4106413967371486,0.4857,False,False
+Land cover model,"Land cover: NAWAC, four states",Deciduous forest share,2.201,470,8.988477843929957e-09,0.0,True,True
+Land cover model,"Land cover: NAWAC, four states",Evergreen forest share,1.81,470,3.3059859293193374e-09,0.0,True,True
+Land cover model,"Land cover: NAWAC, four states",Mixed forest share,1.13,470,0.18069972477924756,0.2338,False,False
+Land cover model,"Land cover: NAWAC, four states",Woody wetlands share,1.688,470,0.0009510839102392305,0.0018,True,True
+Land cover model,"Land cover: NAWAC, four states",Open marsh share,0.806,470,0.11222810168193512,0.1505,False,False
+Land cover model,"Land cover: NAWAC, four states",Open water share,1.423,470,0.004546729298939453,0.0077,True,True
+"Agreement across eras, bears",Agreement across eras: BFRO and NAWAC county counts,"All years, 1970 to 2020",0.543,470,2.0092335833386266e-37,0.0,True,True
+"Agreement across eras, bears",Agreement across eras: BFRO and NAWAC county counts,Peak years 2003 to 2005 removed,0.422,470,9.570219488996361e-22,0.0,True,True
+"Agreement across eras, bears",Agreement across eras: BFRO and NAWAC county counts,Both before 2000,0.407,470,3.2594410642679275e-20,0.0,True,True
+"Agreement across eras, bears",Agreement across eras: BFRO and NAWAC county counts,Both 2006 and later,0.146,470,0.001555887546168832,0.0028,True,True
+"Agreement across eras, bears",Agreement across eras: BFRO and NAWAC county counts,BFRO before 2000 against NAWAC 2006 and later,0.171,470,0.00018847398595351527,0.0004,True,True
+"Agreement across eras, bears",Agreement across eras: BFRO and NAWAC county counts,BFRO 2006 and later against NAWAC before 2000,0.21,470,4.574025401712104e-06,0.0,True,True
+"Agreement across eras, bears",Bears: state report rate against black bears,Report ratio against bear numbers,0.172,44,0.26422848987956,0.3341,False,False
+"Agreement across eras, bears",Bears: state report rate against black bears,"Report ratio against bears per 1,000 sq km of forest",0.091,44,0.5564155465046542,0.6245,False,False
+"Agreement across eras, bears",Bears: state report rate against black bears,"Same, states with bears only",-0.085,36,0.6233841659731784,0.6723,False,False
+"Agreement across eras, bears",Bears: state report rate against black bears,"Median ratio, states with bears",0.679,36,0.17921550076668447,0.2338,False,False

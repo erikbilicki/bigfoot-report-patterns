@@ -1,0 +1,168 @@
+{
+ "rows": [
+  {
+   "id": "dem-01",
+   "group": "Demographics added to the land cover model, one at a time",
+   "label": "Adults with a bachelor's degree, 2019-23 share",
+   "value": 1.037,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 0.2886561980210367,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 0.97 to 1.11"
+  },
+  {
+   "id": "dem-02",
+   "group": "Demographics added to the land cover model, one at a time",
+   "label": "Adults without a high school diploma, 2019-23 share",
+   "value": 0.859,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 1.1998819131254485e-05,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 0.80 to 0.92"
+  },
+  {
+   "id": "dem-03",
+   "group": "Demographics added to the land cover model, one at a time",
+   "label": "Rural-urban code, 1 most urban to 9 most rural",
+   "value": 0.926,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 0.05419937281221191,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 0.86 to 1.00"
+  },
+  {
+   "id": "dem-04",
+   "group": "Demographics added to the land cover model, one at a time",
+   "label": "Growth in adults, 1970 to 2019-23 (log)",
+   "value": 1.087,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 0.015326453337142451,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 1.02 to 1.16"
+  },
+  {
+   "id": "dem-05",
+   "group": "Demographics added together",
+   "label": "Adults with a bachelor's degree, 2019-23 share",
+   "value": 1.012,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 0.7433348177689683,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 0.94 to 1.08"
+  },
+  {
+   "id": "dem-06",
+   "group": "Demographics added together",
+   "label": "Rural-urban code, 1 most urban to 9 most rural",
+   "value": 0.945,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 0.16604114130448355,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 0.87 to 1.02"
+  },
+  {
+   "id": "dem-07",
+   "group": "Demographics added together",
+   "label": "Growth in adults, 1970 to 2019-23 (log)",
+   "value": 1.07,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 0.06767686172092846,
+   "reading": "Reports multiply by this for one standard deviation more of the factor, with population, land, terrain, land cover and state held fixed; 95% interval 1.00 to 1.15"
+  },
+  {
+   "id": "dem-08",
+   "group": "Demographics added together",
+   "label": "Model fit gain over land cover alone (AIC drop)",
+   "value": 1.874,
+   "expected": null,
+   "n": 3094,
+   "p": null,
+   "reading": "Positive means the three demographic factors together improve the fit; land cover model AIC 7446.9, with demographics 7445.1"
+  },
+  {
+   "id": "dem-09",
+   "group": "Population matched to the decade of the report",
+   "label": "Model fit gain from using the population of each period (AIC drop)",
+   "value": -15.396,
+   "expected": null,
+   "n": 15470,
+   "p": null,
+   "reading": "County-by-period counts, five periods. Positive means the population of the time predicts reports better than current population; AIC 14730.9 against 14715.5"
+  },
+  {
+   "id": "dem-10",
+   "group": "Population matched to the decade of the report",
+   "label": "Deciduous forest share, effect with period-matched population",
+   "value": 1.891,
+   "expected": 1.881,
+   "n": 15470,
+   "p": 1.8994419618152764e-45,
+   "reading": "Expected column holds the same effect when current population is used for every period"
+  },
+  {
+   "id": "dem-11",
+   "group": "Population matched to the decade of the report",
+   "label": "Evergreen forest share, effect with period-matched population",
+   "value": 1.712,
+   "expected": 1.706,
+   "n": 15470,
+   "p": 8.63014031276008e-60,
+   "reading": "Expected column holds the same effect when current population is used for every period"
+  },
+  {
+   "id": "dem-12",
+   "group": "Population matched to the decade of the report",
+   "label": "Woody wetlands share, effect with period-matched population",
+   "value": 1.279,
+   "expected": 1.282,
+   "n": 15470,
+   "p": 2.984185431566384e-09,
+   "reading": "Expected column holds the same effect when current population is used for every period"
+  },
+  {
+   "id": "dem-13",
+   "group": "Population matched to the decade of the report",
+   "label": "Open water share, effect with period-matched population",
+   "value": 1.173,
+   "expected": 1.158,
+   "n": 15470,
+   "p": 5.026380153255495e-09,
+   "reading": "Expected column holds the same effect when current population is used for every period"
+  },
+  {
+   "id": "dem-14",
+   "group": "Did reports fall where population fell",
+   "label": "Growth in adults 2000 to 2019-23, effect on reports 2010 to 2021",
+   "value": 1.097,
+   "expected": 1.0,
+   "n": 3094,
+   "p": 0.11402729580946369,
+   "reading": "Reports in 2010 to 2021 given the county count in the 2000s, land cover, people and state; 95% interval 0.98 to 1.23"
+  },
+  {
+   "id": "dem-15",
+   "group": "Did reports fall where population fell",
+   "label": "Share of reports after 2010 against growth, counties with 3+ reports since 2000",
+   "value": -0.163,
+   "expected": 0.0,
+   "n": 268,
+   "p": 0.007684183892299946,
+   "reading": "Rank correlation; positive would mean growing counties kept more of their reports"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Inputs",
+   "value": "USDA Economic Research Service, Educational attainment for adults age 25 and older for the United States, States, and counties, 1970-2023 (file dated 2025-01-31); the land cover county table of landcover_model.py; BFRO located reports 1970 to 2021"
+  },
+  {
+   "label": "Note",
+   "value": "Adults age 25 and older stand in for population in each census year, since the file holds counts of adults by schooling. County measures describe places, not the people who file reports."
+  },
+  {
+   "label": "landcover_model.py (county table, design and fit)",
+   "value": "\n# landcover_model.py: do county report counts follow wetlands, open water and forest type, with people, land and state held fixed?\nimport json, sys, gzip, warnings, numpy as np, pandas as pd, scipy.stats as st\nfrom scipy.spatial import cKDTree\nfrom scipy.ndimage import map_coordinates, maximum_filter, minimum_filter\nimport statsmodels.api as sm\nwarnings.filterwarnings('ignore')\nCACHE, out_path = sys.argv[1:3]; T = '/home/claude/terrain_data/'\nc = pd.read_csv('/home/claude/county_data/usc/data/us-counties.csv', dtype={'fips': str}); c['fips'] = c.fips.str.zfill(5); c = c[~c.state_abbr.isin(['AK', 'HI', 'PR'])].set_index('fips')\nt = pd.read_csv(CACHE + '/county_model_table.csv', dtype={'fips': str}).set_index('fips'); c['bfro'] = t.bfro; c['nawac'] = t.nawac\nlc = pd.read_csv(CACHE + '/nhgis-landcover/nhgis_county2020_tl2020_nlcd.csv', dtype={'GEOID': str}); lc['fips'] = lc.GEOID.str.zfill(5); lc = lc.set_index('fips')\nP = lambda k: 100 * lc['PROP_%d_2021' % k]\nc['water'] = P(11); c['decid'] = P(41); c['everg'] = P(42); c['mixed'] = P(43); c['forest'] = P(41) + P(42) + P(43); c['woodwet'] = P(90); c['marsh'] = P(95)\nf = pd.read_csv('/home/claude/county_data/forest/forest_merged.csv', dtype={'state_cnty_fips': str}).set_index('state_cnty_fips'); f = f[(f.foresland_acres > 0) & (f.sampledlandwater_acres > 0)]\nc['fia'] = (100 * f.foresland_acres / f.sampledlandwater_acres).clip(upper=100)\ndef xyz(lon, lat):\n    lon, lat = np.radians(lon), np.radians(lat); return np.c_[np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]\nlats = np.loadtxt(gzip.open(T + 'bm/doc/examples/etopo20lats.gz')); lons = np.loadtxt(gzip.open(T + 'bm/doc/examples/etopo20lons.gz')); topo = np.loadtxt(gzip.open(T + 'bm/doc/examples/etopo20data.gz'))\nrelief = maximum_filter(topo, 3) - minimum_filter(topo, 3); l = np.where(c.longitude.values < lons[0], c.longitude.values + 360, c.longitude.values)\nc['relief_ft'] = map_coordinates(relief, [(c.latitude.values - lats[0]) / (lats[1] - lats[0]), (l - lons[0]) / (lons[1] - lons[0])], order=1, mode='nearest') * 3.28084\npp = json.load(open(T + 'ne/geojson/ne_10m_populated_places_simple.geojson'))['features']; cp = np.array([x['geometry']['coordinates'][:2] for x in pp if (x['properties'].get('pop_max') or 0) >= 50000])\nc['city_mi'] = 3958.8 * 2 * np.arcsin(np.clip(cKDTree(xyz(cp[:, 0], cp[:, 1])).query(xyz(c.longitude.values, c.latitude.values))[0] / 2, 0, 1))\nd = c[c.forest.notna() & c.bfro.notna()].copy(); z = lambda s: (s - s.mean()) / s.std()\nprint('counties in model', len(d), 'of', len(c), '| BFRO reports', int(d.bfro.sum()), '| states', d.state_abbr.nunique())\nk = d.dropna(subset=['fia']); print('satellite forest share against Forest Service inventory share: rank correlation %.3f across %d counties' % (st.spearmanr(k.forest, k.fia)[0], len(k)))\nprint('median county shares, %:', {v: round(float(d[v].median()), 1) for v in ['forest', 'decid', 'everg', 'mixed', 'woodwet', 'marsh', 'water']})\nLAB = {'pop': 'Population (log)', 'land': 'Land area (log)', 'relief': 'Local relief (log)', 'city': 'Miles to a city of 50,000+ (log)', 'forest': 'Forest, all types, share of county',\n       'decid': 'Deciduous forest share', 'everg': 'Evergreen forest share', 'mixed': 'Mixed forest share', 'woodwet': 'Woody wetlands share', 'marsh': 'Open marsh share', 'water': 'Open water share'}\ndef design(d, extra, fe=True):\n    X = pd.DataFrame({'pop': z(np.log(d.population_2020.clip(lower=1))), 'land': z(np.log(d.land_area_sqmi)), 'relief': z(np.log1p(d.relief_ft)), 'city': z(np.log1p(d.city_mi))})\n    for v in extra: X[v] = z(np.sqrt(d[v]))\n    if fe: X = pd.concat([X, pd.get_dummies(d.state_abbr, drop_first=True, dtype=float)], axis=1)\n    return sm.add_constant(X.loc[:, X.std() > 0])\ndef fit(y, X):\n    p0 = sm.Poisson(y, X).fit(disp=0, maxiter=200)\n    return sm.NegativeBinomial(y, X).fit(start_params=np.r_[p0.params.values, 0.5], method='bfgs', maxiter=2000, disp=0)\nrows = []\ndef add(group, label, value, expected, n, p, reading):\n    rows.append(dict(id='lc-%02d' % (len(rows) + 1), group=group, label=label, value=round(float(value), 3), expected=None if expected is None else round(float(expected), 3), n=int(n), p=None if p is None else float(p), reading=reading))\ndef report(tag, d, y, extra, fe=True, keep=True):\n    m = fit(y, design(d, extra, fe)); ci = m.conf_int(); print('\\n%s | counties %d, reports %d, AIC %.1f' % (tag, len(d), y.sum(), m.aic))\n    for v in ['pop', 'land', 'relief', 'city'] + extra:\n        if v not in m.params: continue\n        e, lo, hi, p = np.exp(m.params[v]), np.exp(ci.loc[v, 0]), np.exp(ci.loc[v, 1]), m.pvalues[v]\n        print('  %-38s %.2f (%.2f to %.2f) p %.2g' % (LAB[v], e, lo, hi, p))\n        if keep: add(tag, LAB[v], e, 1.0, len(d), p, 'Reports multiply by this for one standard deviation more of the factor (shares on a square-root scale), state held fixed; 95%% interval %.2f to %.2f' % (lo, hi))\n    if keep: add(tag, 'Model fit (AIC, lower is better)', m.aic, None, len(d), None, 'Same counties across the land cover models')\n    return m\nA = ['forest', 'woodwet', 'marsh', 'water']; B = ['decid', 'everg', 'mixed', 'woodwet', 'marsh', 'water']\nm0 = report('Land cover: forest only', d, d.bfro, ['forest'])\nmA = report('Land cover: forest, wetlands and water', d, d.bfro, A)\nmB = report('Land cover: forest by type, wetlands and water', d, d.bfro, B)\nreport('check, no state terms: forest by type, wetlands and water', d, d.bfro, B, fe=False, keep=False)\nfour = d[d.state_abbr.isin(['TX', 'OK', 'AR', 'LA'])]\nreport('Land cover: NAWAC, four states', four, four.nawac, B)\nreport('check: BFRO in the same four states', four, four.bfro, B, keep=False)\nd['exp'] = mB.predict(design(d, B))\nprint('\\ncounties around Remer: reports, expected from the forest-type model, then shares in %')\nfor fp, nm in [('27137', 'St. Louis'), ('27061', 'Itasca'), ('27007', 'Beltrami'), ('27021', 'Cass'), ('27001', 'Aitkin'), ('27035', 'Crow Wing'), ('27057', 'Hubbard')]:\n    r = d.loc[fp]; print('  %-10s %2d vs %.1f | decid %.0f, everg %.0f, mixed %.0f, woody wetland %.0f, marsh %.0f, water %.0f' % (nm, r.bfro, r.exp, r.decid, r.everg, r.mixed, r.woodwet, r.marsh, r.water))\n    add('Land cover: counties around Remer', nm + ' County', r.bfro, r.exp, r.population_2020, None, 'BFRO reports observed; expected from the forest-type model with state terms; deciduous %.0f%%, evergreen %.0f%%, mixed %.0f%%, woody wetlands %.0f%%, open marsh %.0f%%, open water %.0f%%' % (r.decid, r.everg, r.mixed, r.woodwet, r.marsh, r.water))\nmeta = [{'label': 'Land cover', 'value': 'County shares of 2021 National Land Cover Database classes from the IPUMS NHGIS land cover summaries, version 19.0 (2020 counties); forest is classes 41, 42 and 43; the source table is not redistributed here'},\n        {'label': 'landcover_model.py', 'value': open(sys.argv[0]).read()}]\njson.dump({'rows': rows, 'meta': meta}, open(out_path, 'w'), indent=1)\n"
+  }
+ ]
+}

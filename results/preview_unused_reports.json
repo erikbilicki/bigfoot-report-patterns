@@ -1,0 +1,90 @@
+{
+ "rows": [
+  {
+   "id": "pre-01",
+   "group": "Preview on reports the paper never used",
+   "label": "Saturday share of reports, %",
+   "value": 16.667,
+   "expected": 21.452,
+   "n": 60,
+   "p": 0.3515732102517874,
+   "reading": "Expected column is the share in the paper's reports; chance is 14.3%; p is one-sided against chance; 95% interval 8 to 29%"
+  },
+  {
+   "id": "pre-02",
+   "group": "Preview on reports the paper never used",
+   "label": "October share of reports, %",
+   "value": 10.0,
+   "expected": 13.5,
+   "n": 60,
+   "p": 0.40087007859330376,
+   "reading": "Expected column is the share in the paper's reports; chance is 8.5%; p is one-sided against chance; 95% interval 4 to 21%"
+  },
+  {
+   "id": "pre-03",
+   "group": "Preview on reports the paper never used",
+   "label": "County counts of unused reports against paper's report counts",
+   "value": 0.151,
+   "expected": 0.0,
+   "n": 3100,
+   "p": 3.033266300331992e-17,
+   "reading": "Rank correlation across 3100 counties; 56 unused reports"
+  },
+  {
+   "id": "pre-04",
+   "group": "Preview on reports the paper never used",
+   "label": "County counts of unused reports against land cover model expectation",
+   "value": 0.141,
+   "expected": 0.0,
+   "n": 3100,
+   "p": 2.8504084503187672e-15,
+   "reading": "Rank correlation across 3100 counties; 56 unused reports"
+  },
+  {
+   "id": "pre-05",
+   "group": "Preview on reports the paper never used",
+   "label": "County counts of unused reports against population and land only",
+   "value": 0.104,
+   "expected": 0.0,
+   "n": 3100,
+   "p": 5.675390272435599e-09,
+   "reading": "Rank correlation across 3100 counties; 56 unused reports"
+  },
+  {
+   "id": "pre-06",
+   "group": "Preview on reports the paper never used",
+   "label": "Gain in fit from land cover for unused reports, log units",
+   "value": 24.443,
+   "expected": -12.736,
+   "n": 56,
+   "p": 0.0004997501249375312,
+   "reading": "How much better the paper's land cover model predicts which counties the unused reports fell in than population and land alone; expected column is the mean gain if they followed population and land only, 2,000 simulations"
+  },
+  {
+   "id": "pre-07",
+   "group": "Preview on reports the paper never used",
+   "label": "Mean forest share of the county, %",
+   "value": 53.191,
+   "expected": 42.678,
+   "n": 56,
+   "p": null,
+   "reading": "Unused reports; expected column is the same mean for the paper's reports; the mean county weighted by population is 22.8%"
+  },
+  {
+   "id": "pre-08",
+   "group": "Preview on reports the paper never used",
+   "label": "Mean woody wetland share of the county, %",
+   "value": 7.757,
+   "expected": 6.512,
+   "n": 56,
+   "p": null,
+   "reading": "Unused reports; expected column is the same mean for the paper's reports; the mean county weighted by population is 5.6%"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Reports in a public copy of the BFRO geocoded file updated to February 2023 whose report numbers are absent from the file the paper uses; a preview, not a confirmation"
+  }
+ ]
+}

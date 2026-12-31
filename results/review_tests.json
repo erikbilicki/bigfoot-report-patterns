@@ -1,0 +1,294 @@
+{
+ "rows": [
+  {
+   "id": "rev-01",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO early against NAWAC early (same era)",
+   "value": 0.336,
+   "expected": 0.407,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.263 to 0.407; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-02",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO mid against NAWAC mid (same era)",
+   "value": 0.477,
+   "expected": 0.54,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.405 to 0.549; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-03",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO late against NAWAC late (same era)",
+   "value": 0.146,
+   "expected": 0.146,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.133 to 0.149; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-04",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO early against NAWAC late (different eras)",
+   "value": 0.159,
+   "expected": 0.171,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.115 to 0.198; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-05",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO late against NAWAC early (different eras)",
+   "value": 0.177,
+   "expected": 0.21,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.113 to 0.241; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-06",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO early against NAWAC mid (different eras)",
+   "value": 0.225,
+   "expected": 0.235,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.174 to 0.266; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-07",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO mid against NAWAC early (different eras)",
+   "value": 0.367,
+   "expected": 0.49,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.280 to 0.457; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-08",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO mid against NAWAC late (different eras)",
+   "value": 0.21,
+   "expected": 0.233,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.149 to 0.267; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-09",
+   "group": "Era agreement at equal sample size",
+   "label": "BFRO late against NAWAC mid (different eras)",
+   "value": 0.262,
+   "expected": 0.266,
+   "n": 470,
+   "p": null,
+   "reading": "Mean rank correlation over 2,000 random thinnings to 107 reports per collection; middle 95% of draws 0.234 to 0.279; expected column holds the value with all reports. Early is before 2000, mid is 2000 to 2005, late is 2006 and later"
+  },
+  {
+   "id": "rev-10",
+   "group": "Era agreement at equal sample size",
+   "label": "Same-era mean minus different-era mean",
+   "value": 0.087,
+   "expected": 0.0,
+   "n": 470,
+   "p": 0.0085,
+   "reading": "Three same-era pairs against six different-era pairs, every era thinned to 107 reports; 95% interval 0.017 to 0.156 from 2,000 resamples of counties; p is the share of resamples at or below zero"
+  },
+  {
+   "id": "rev-11",
+   "group": "Agreement with possible duplicate incidents removed",
+   "label": "All NAWAC reports",
+   "value": 0.543,
+   "expected": 0.496,
+   "n": 470,
+   "p": 2.0092335833386266e-37,
+   "reading": "Rank correlation of BFRO and NAWAC county counts, four states, all years; expected column holds the value after removing population and model expectation; NAWAC reports used 450"
+  },
+  {
+   "id": "rev-12",
+   "group": "Agreement with possible duplicate incidents removed",
+   "label": "Likely duplicates removed (text overlap above unrelated pairs)",
+   "value": 0.476,
+   "expected": 0.422,
+   "n": 470,
+   "p": 5.713976693966422e-28,
+   "reading": "Rank correlation of BFRO and NAWAC county counts, four states, all years; expected column holds the value after removing population and model expectation; NAWAC reports used 376"
+  },
+  {
+   "id": "rev-13",
+   "group": "Agreement with possible duplicate incidents removed",
+   "label": "Every NAWAC report sharing a county and year with a BFRO report removed (upper bound)",
+   "value": 0.469,
+   "expected": 0.416,
+   "n": 470,
+   "p": 4.9034181162377225e-27,
+   "reading": "Rank correlation of BFRO and NAWAC county counts, four states, all years; expected column holds the value after removing population and model expectation; NAWAC reports used 352"
+  },
+  {
+   "id": "rev-14",
+   "group": "Land cover of 2001 against 2021",
+   "label": "All reports, 1970 to 2021: Deciduous forest share",
+   "value": 1.919,
+   "expected": 1.922,
+   "n": 3100,
+   "p": 3.1554020463570276e-34,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 7459.4 with 2001 cover against 7449.9 with 2021"
+  },
+  {
+   "id": "rev-15",
+   "group": "Land cover of 2001 against 2021",
+   "label": "All reports, 1970 to 2021: Evergreen forest share",
+   "value": 1.698,
+   "expected": 1.715,
+   "n": 3100,
+   "p": 3.2571066003516454e-40,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 7459.4 with 2001 cover against 7449.9 with 2021"
+  },
+  {
+   "id": "rev-16",
+   "group": "Land cover of 2001 against 2021",
+   "label": "All reports, 1970 to 2021: Woody wetlands share",
+   "value": 1.277,
+   "expected": 1.302,
+   "n": 3100,
+   "p": 4.918912638897443e-07,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 7459.4 with 2001 cover against 7449.9 with 2021"
+  },
+  {
+   "id": "rev-17",
+   "group": "Land cover of 2001 against 2021",
+   "label": "All reports, 1970 to 2021: Open water share",
+   "value": 1.148,
+   "expected": 1.154,
+   "n": 3100,
+   "p": 2.5838354023543004e-05,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 7459.4 with 2001 cover against 7449.9 with 2021"
+  },
+  {
+   "id": "rev-18",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports before 2000: Deciduous forest share",
+   "value": 1.782,
+   "expected": 1.785,
+   "n": 3100,
+   "p": 1.7155818643164555e-14,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 4340.0 with 2001 cover against 4339.4 with 2021"
+  },
+  {
+   "id": "rev-19",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports before 2000: Evergreen forest share",
+   "value": 1.739,
+   "expected": 1.751,
+   "n": 3100,
+   "p": 9.896541198207958e-24,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 4340.0 with 2001 cover against 4339.4 with 2021"
+  },
+  {
+   "id": "rev-20",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports before 2000: Woody wetlands share",
+   "value": 1.224,
+   "expected": 1.235,
+   "n": 3100,
+   "p": 0.0028102357473146575,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 4340.0 with 2001 cover against 4339.4 with 2021"
+  },
+  {
+   "id": "rev-21",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports before 2000: Open water share",
+   "value": 1.156,
+   "expected": 1.156,
+   "n": 3100,
+   "p": 0.001522967847256347,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 4340.0 with 2001 cover against 4339.4 with 2021"
+  },
+  {
+   "id": "rev-22",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports 2010 to 2021: Deciduous forest share",
+   "value": 1.935,
+   "expected": 1.951,
+   "n": 3100,
+   "p": 3.586773244198817e-12,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 3518.7 with 2001 cover against 3512.7 with 2021"
+  },
+  {
+   "id": "rev-23",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports 2010 to 2021: Evergreen forest share",
+   "value": 1.606,
+   "expected": 1.628,
+   "n": 3100,
+   "p": 1.8041053660230372e-11,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 3518.7 with 2001 cover against 3512.7 with 2021"
+  },
+  {
+   "id": "rev-24",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports 2010 to 2021: Woody wetlands share",
+   "value": 1.185,
+   "expected": 1.22,
+   "n": 3100,
+   "p": 0.044278161593817214,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 3518.7 with 2001 cover against 3512.7 with 2021"
+  },
+  {
+   "id": "rev-25",
+   "group": "Land cover of 2001 against 2021",
+   "label": "Reports 2010 to 2021: Open water share",
+   "value": 1.201,
+   "expected": 1.196,
+   "n": 3100,
+   "p": 0.0015273579768419413,
+   "reading": "Multiplier per standard deviation with 2001 land cover; expected column holds the same with 2021 land cover; model fit (AIC) 3518.7 with 2001 cover against 3512.7 with 2021"
+  },
+  {
+   "id": "rev-26",
+   "group": "Era agreement at equal sample size, duplicates removed",
+   "label": "All NAWAC reports: same-era mean minus different-era mean",
+   "value": 0.086,
+   "expected": 0.0,
+   "n": 470,
+   "p": 0.0095,
+   "reading": "Every era thinned to 107 reports per collection; 95% interval 0.014 to 0.156 from 2,000 resamples of counties; same-era means early 0.336, mid 0.477, late 0.145"
+  },
+  {
+   "id": "rev-27",
+   "group": "Era agreement at equal sample size, duplicates removed",
+   "label": "Likely duplicates removed: same-era mean minus different-era mean",
+   "value": 0.044,
+   "expected": 0.0,
+   "n": 470,
+   "p": 0.1545,
+   "reading": "Every era thinned to 67 reports per collection; 95% interval -0.042 to 0.132 from 2,000 resamples of counties; same-era means early 0.209, mid 0.314, late 0.113"
+  },
+  {
+   "id": "rev-28",
+   "group": "Era agreement at equal sample size, duplicates removed",
+   "label": "Every NAWAC report sharing a county and year with a BFRO report removed: same-era mean minus different-era mean",
+   "value": 0.023,
+   "expected": 0.0,
+   "n": 470,
+   "p": 0.3235,
+   "reading": "Every era thinned to 56 reports per collection; 95% interval -0.072 to 0.125 from 2,000 resamples of counties; same-era means early 0.175, mid 0.235, late 0.077"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Purpose",
+   "value": "Three tests asked for by independent reviewers of the draft paper, run on 2026-12-30 after the reviews: era agreement at equal sample size, agreement with possible duplicate incidents removed, and the land cover model with 2001 land cover. Random seed 20261230."
+  },
+  {
+   "label": "Inputs",
+   "value": "BFRO located reports 1970 to 2021 with report text (Renner file); NAWAC public list read 2026-12-30 with report text; county table of the county model; IPUMS NHGIS land cover summaries for 2001 and 2021 (source table not included)."
+  }
+ ]
+}

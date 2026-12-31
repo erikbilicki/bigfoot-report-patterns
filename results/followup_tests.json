@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "id": "fol-01",
+   "group": "Agreement across eras: BFRO and NAWAC county counts",
+   "label": "All years, 1970 to 2020",
+   "value": 0.543,
+   "expected": 0.0,
+   "n": 470,
+   "p": 2.0092335833386266e-37,
+   "reading": "Rank correlation across counties in Texas, Oklahoma, Arkansas and Louisiana; BFRO reports 413, NAWAC reports 450; after removing population and the model expectation 0.50 (p 2e-30)"
+  },
+  {
+   "id": "fol-02",
+   "group": "Agreement across eras: BFRO and NAWAC county counts",
+   "label": "Peak years 2003 to 2005 removed",
+   "value": 0.422,
+   "expected": 0.0,
+   "n": 470,
+   "p": 9.570219488996361e-22,
+   "reading": "Both collections with their shared peak years left out; BFRO reports 274, NAWAC reports 388; after removing population and the model expectation 0.37 (p 1.4e-16)"
+  },
+  {
+   "id": "fol-03",
+   "group": "Agreement across eras: BFRO and NAWAC county counts",
+   "label": "Both before 2000",
+   "value": 0.407,
+   "expected": 0.0,
+   "n": 470,
+   "p": 3.2594410642679275e-20,
+   "reading": "Same era, early; BFRO reports 123, NAWAC reports 231; after removing population and the model expectation 0.36 (p 5e-16)"
+  },
+  {
+   "id": "fol-04",
+   "group": "Agreement across eras: BFRO and NAWAC county counts",
+   "label": "Both 2006 and later",
+   "value": 0.146,
+   "expected": 0.0,
+   "n": 470,
+   "p": 0.001555887546168832,
+   "reading": "Same era, late; BFRO reports 108, NAWAC reports 107; after removing population and the model expectation 0.12 (p 0.013)"
+  },
+  {
+   "id": "fol-05",
+   "group": "Agreement across eras: BFRO and NAWAC county counts",
+   "label": "BFRO before 2000 against NAWAC 2006 and later",
+   "value": 0.171,
+   "expected": 0.0,
+   "n": 470,
+   "p": 0.00018847398595351527,
+   "reading": "Different eras: places active early in one collection against places active late in the other; BFRO reports 123, NAWAC reports 107; after removing population and the model expectation 0.14 (p 0.0029)"
+  },
+  {
+   "id": "fol-06",
+   "group": "Agreement across eras: BFRO and NAWAC county counts",
+   "label": "BFRO 2006 and later against NAWAC before 2000",
+   "value": 0.21,
+   "expected": 0.0,
+   "n": 470,
+   "p": 4.574025401712104e-06,
+   "reading": "Different eras, the other way round; BFRO reports 108, NAWAC reports 231; after removing population and the model expectation 0.16 (p 0.00051)"
+  },
+  {
+   "id": "fol-07",
+   "group": "Bears: state report rate against black bears",
+   "label": "Report ratio against bear numbers",
+   "value": 0.172,
+   "expected": 0.0,
+   "n": 44,
+   "p": 0.26422848987956,
+   "reading": "Rank correlation across states of observed over expected reports (county model without state terms) with the 2006 black bear population in Foxon (2024)"
+  },
+  {
+   "id": "fol-08",
+   "group": "Bears: state report rate against black bears",
+   "label": "Report ratio against bears per 1,000 sq km of forest",
+   "value": 0.091,
+   "expected": 0.0,
+   "n": 44,
+   "p": 0.5564155465046542,
+   "reading": "Same, with bears divided by forest area"
+  },
+  {
+   "id": "fol-09",
+   "group": "Bears: state report rate against black bears",
+   "label": "Same, states with bears only",
+   "value": -0.085,
+   "expected": 0.0,
+   "n": 36,
+   "p": 0.6233841659731784,
+   "reading": "States with a bear population above zero"
+  },
+  {
+   "id": "fol-10",
+   "group": "Bears: state report rate against black bears",
+   "label": "Median ratio, states with bears",
+   "value": 0.679,
+   "expected": 0.505,
+   "n": 36,
+   "p": 0.17921550076668447,
+   "reading": "Expected column is the median ratio in the 8 states listed with no bears; Mann-Whitney test"
+  }
+ ],
+ "meta": [
+  {
+   "label": "followup_tests.py",
+   "value": "\n# followup_tests.py: (1) does BFRO-NAWAC county agreement survive across eras; (2) do state report rates follow black bear density\nimport json, sys, numpy as np, pandas as pd, scipy.stats as st\nfrom matplotlib.path import Path\ncache, out_path = sys.argv[1:3]\nrows = []\ndef add(group, label, value, expected, n, p, reading):\n    rows.append(dict(id='fol-%02d' % (len(rows) + 1), group=group, label=label, value=round(float(value), 3), expected=None if expected is None else round(float(expected), 3),\n                     n=int(n), p=None if p is None else float(p), reading=reading))\n# ---------- counties of the four states\nFOUR = {'48': 'Texas', '40': 'Oklahoma', '05': 'Arkansas', '22': 'Louisiana'}\ngj = json.load(open('/home/claude/nawac/counties.geojson')); polys = []\nfor f in gj['features']:\n    if f['id'][:2] not in FOUR: continue\n    g = f['geometry']; rings = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']\n    for r in rings:\n        a = np.asarray(r[0]); polys.append((f['id'], Path(a), a.min(0), a.max(0)))\ndef county_of(lon, lat):\n    out = []\n    for x, y in zip(lon, lat):\n        hit = None\n        for fid, path, lo, hi in polys:\n            if lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1] and path.contains_point((x, y)): hit = fid; break\n        out.append(hit)\n    return out\nb = pd.read_csv('/home/claude/build/bfro_sightings.csv'); b = b[(b.year >= 1970) & (b.year <= 2021) & b.state.isin(FOUR.values())].copy()\nb['fips'] = county_of(b.lon.values, b.lat.values); b = b.dropna(subset=['fips'])\nnw = pd.DataFrame(json.load(open('/home/claude/results/nawac_history.json'))['rows']); nw = nw[nw.state.isin(FOUR.values())].copy()\nnw['year'] = pd.to_numeric(nw.event_date.astype(str).str[:4], errors='coerce'); nw = nw.dropna(subset=['year']); nw['fips'] = county_of(nw.lon.values, nw.lat.values); nw = nw.dropna(subset=['fips'])\nt = pd.read_csv(cache + '/county_model_table.csv', dtype={'fips': str}); t = t[t.fips.str[:2].isin(FOUR)].set_index('fips')\nprint('four states: counties', len(t), '| BFRO reports placed', len(b), '| NAWAC reports placed', len(nw))\ndef partial(x, y, Z):\n    R = lambda v: st.rankdata(v); Zr = np.c_[np.ones(len(x)), *[R(z) for z in Z]]\n    rx = R(x) - Zr @ np.linalg.lstsq(Zr, R(x), rcond=None)[0]; ry = R(y) - Zr @ np.linalg.lstsq(Zr, R(y), rcond=None)[0]\n    r = np.corrcoef(rx, ry)[0, 1]; df = len(x) - 2 - len(Z); tt = r * np.sqrt(df / (1 - r * r)); return r, 2 * st.t.sf(abs(tt), df)\ndef agree(label, bm, nm, note):\n    x = b[bm].fips.value_counts().reindex(t.index).fillna(0).values; y = nw[nm].fips.value_counts().reindex(t.index).fillna(0).values\n    r, p = st.spearmanr(x, y); rp, pp = partial(x, y, [np.log(t.population_2020.values), np.log(t.exp1.values)])\n    add('Agreement across eras: BFRO and NAWAC county counts', label, r, 0.0, len(t), p, note + '; BFRO reports %d, NAWAC reports %d; after removing population and the model expectation %.2f (p %.2g)' % (x.sum(), y.sum(), rp, pp))\n    print('  %-52s rho %.3f (p %.2g) | adjusted %.3f (p %.2g) | BFRO %d, NAWAC %d' % (label, r, p, rp, pp, x.sum(), y.sum()))\nA = pd.Series(True, index=b.index); N = pd.Series(True, index=nw.index)\nagree('All years, 1970 to 2020', A, N, 'Rank correlation across counties in Texas, Oklahoma, Arkansas and Louisiana')\nagree('Peak years 2003 to 2005 removed', ~b.year.between(2003, 2005), ~nw.year.between(2003, 2005), 'Both collections with their shared peak years left out')\nagree('Both before 2000', b.year < 2000, nw.year < 2000, 'Same era, early')\nagree('Both 2006 and later', b.year >= 2006, nw.year >= 2006, 'Same era, late')\nagree('BFRO before 2000 against NAWAC 2006 and later', b.year < 2000, nw.year >= 2006, 'Different eras: places active early in one collection against places active late in the other')\nagree('BFRO 2006 and later against NAWAC before 2000', b.year >= 2006, nw.year < 2000, 'Different eras, the other way round')\n# ---------- bears, by state\nfx = pd.read_excel('/home/claude/base_data/foxon/Data.xlsx'); fx = fx[fx.Abbreviation.astype(str).str.startswith('US-')].copy(); fx['ab'] = fx.Abbreviation.str[3:]\nct = pd.read_csv(cache + '/county_model_table.csv', dtype={'fips': str}); s = ct.groupby('state_abbr').agg(obs=('bfro', 'sum'), exp=('exp1', 'sum')).reset_index()\ns = s.merge(fx[['ab', 'Black_Bear_Population', 'Forest_Area_Square_km', 'Human_Population']], left_on='state_abbr', right_on='ab', how='left')\nprint('states', len(s), '| with a bear figure', s.Black_Bear_Population.notna().sum(), '| with bears above zero', (s.Black_Bear_Population > 0).sum())\ns['ratio'] = s.obs / s.exp; k = s.dropna(subset=['Black_Bear_Population']).copy(); k['dens'] = k.Black_Bear_Population / k.Forest_Area_Square_km * 1000\nr, p = st.spearmanr(k.ratio, k.Black_Bear_Population); add('Bears: state report rate against black bears', 'Report ratio against bear numbers', r, 0.0, len(k), p, 'Rank correlation across states of observed over expected reports (county model without state terms) with the 2006 black bear population in Foxon (2024)')\nprint('  ratio vs bear numbers: rho %.3f p %.3g n %d' % (r, p, len(k)))\nr, p = st.spearmanr(k.ratio, k.dens); add('Bears: state report rate against black bears', 'Report ratio against bears per 1,000 sq km of forest', r, 0.0, len(k), p, 'Same, with bears divided by forest area')\nprint('  ratio vs bears per 1,000 sq km forest: rho %.3f p %.3g n %d' % (r, p, len(k)))\nkb = k[k.Black_Bear_Population > 0]; r, p = st.spearmanr(kb.ratio, kb.dens); add('Bears: state report rate against black bears', 'Same, states with bears only', r, 0.0, len(kb), p, 'States with a bear population above zero')\nprint('  states with bears only: rho %.3f p %.3g n %d' % (r, p, len(kb)))\nhas = k.Black_Bear_Population > 0; u = st.mannwhitneyu(k.ratio[has], k.ratio[~has])\nadd('Bears: state report rate against black bears', 'Median ratio, states with bears', k.ratio[has].median(), k.ratio[~has].median(), int(has.sum()), u.pvalue, 'Expected column is the median ratio in the %d states listed with no bears; Mann-Whitney test' % (~has).sum())\nprint('  median ratio with bears %.2f (n %d) vs without %.2f (n %d), p %.3g' % (k.ratio[has].median(), has.sum(), k.ratio[~has].median(), (~has).sum(), u.pvalue))\nfor ab in ['WA', 'OH', 'IL', 'FL', 'MN', 'WI', 'MI', 'ME']:\n    q = k[k.state_abbr == ab]\n    if len(q): print('   %s ratio %.2f, bears %d, per 1,000 sq km forest %.0f' % (ab, q.ratio.iloc[0], q.Black_Bear_Population.iloc[0], q.dens.iloc[0]))\nprint('NAWAC rows saved from the public page:', sum(1 for _ in open('/home/claude/nawac/rows.txt')))\njson.dump({'rows': rows, 'meta': [{'label': 'followup_tests.py', 'value': open(sys.argv[0]).read()}]}, open(out_path, 'w'), indent=1)\n"
+  }
+ ]
+}

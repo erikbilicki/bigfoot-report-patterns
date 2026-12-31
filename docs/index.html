@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns in Bigfoot sighting reports, United States 1970 to 2021</title>
+<meta name="description" content="A study of 3,911 Bigfoot sighting reports in the United States: where they come from, when they happen, and how they compare with records of known animals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lichen: #EDF1EA;
+    --plate: #FFFFFF;
+    --spruce: #16281F;
+    --moss: #4C6152;
+    --contour: #9A7B58;
+    --navy: #1F3A5F;
+    --rust: #B4561A;
+    --rule: #C9D2C6;
+    --measure: 66ch;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 17px; }
+  body {
+    margin: 0; background: var(--lichen); color: var(--spruce);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55;
+  }
+  a { color: var(--navy); text-underline-offset: 0.18em; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.4rem; }
+
+  .top { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
+  .top svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .top .wrap { position: relative; padding-top: 5.5rem; padding-bottom: 4rem; }
+  h1 {
+    font-family: Bitter, Georgia, serif; font-weight: 800; letter-spacing: -0.015em;
+    font-size: clamp(2.1rem, 5.4vw, 3.9rem); line-height: 1.04; margin: 0; max-width: 17ch;
+  }
+  .standfirst { font-size: 1.18rem; max-width: 54ch; margin: 1.5rem 0 0; color: var(--spruce); }
+  .byline { margin: 1.4rem 0 0; color: var(--moss); font-size: 0.95rem; }
+
+  h2 { font-family: Bitter, Georgia, serif; font-weight: 600; font-size: 1.65rem; line-height: 1.2; margin: 0 0 1rem; }
+  section { padding: 3.4rem 0 0; }
+  section p { max-width: var(--measure); margin: 0 0 1rem; }
+
+  .answers { border-top: 2px solid var(--spruce); margin: 0; }
+  .answers div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.6rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); }
+  .answers dt { font-family: Bitter, Georgia, serif; font-weight: 600; font-size: 1.08rem; line-height: 1.3; }
+  .answers dd { margin: 0; }
+  .answers b { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+
+  figure { margin: 2.2rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--plate); border: 1px solid var(--rule); padding: 0.9rem; }
+  figcaption { max-width: var(--measure); margin-top: 0.7rem; font-size: 0.93rem; color: var(--moss); }
+
+  .plain { background: var(--spruce); color: #EEF3EC; margin-top: 3.6rem; padding: 3rem 0 3.2rem; }
+  .plain h2 { color: #FFFFFF; }
+  .plain p { max-width: 60ch; font-size: 1.08rem; }
+
+  .files { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--spruce); max-width: 46rem; }
+  .files li { display: flex; justify-content: space-between; gap: 1.2rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .files a { font-family: Bitter, Georgia, serif; font-weight: 600; font-size: 1.08rem; }
+  .files span { color: var(--moss); font-size: 0.93rem; text-align: right; }
+
+  details { max-width: var(--measure); border-bottom: 1px solid var(--rule); padding: 0.8rem 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 0.7rem 0 0.3rem; }
+
+  footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--rule); color: var(--moss); font-size: 0.9rem; }
+  footer p { max-width: var(--measure); margin: 0 0 0.6rem; }
+
+  @media (max-width: 640px) {
+    html { font-size: 16px; }
+    .top .wrap { padding-top: 3.4rem; padding-bottom: 2.6rem; }
+    .answers div { grid-template-columns: 1fr; gap: 0.35rem; }
+    .files li { flex-direction: column; gap: 0.15rem; }
+    .files span { text-align: left; }
+    figure img { padding: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <svg id="contours" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1>What 3,911 Bigfoot reports show about where people see things</h1>
+    <p class="standfirst">A study of sighting reports filed in the United States from 1970 to 2021. It describes the reports and compares them with records of animals known to be real. It cannot say whether an animal exists.</p>
+    <p class="byline">Erik Bilicki, December 2026</p>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+  <section aria-labelledby="found">
+    <h2 id="found">What the reports show</h2>
+    <dl class="answers">
+      <div><dt>Where do reports come from?</dt><dd>Forested counties with people in them. A typical step up in forest cover nearly doubles a county's reports (<b>1.96 times</b>). Wooded wetland and open water add to it.</dd></div>
+      <div><dt>Does the forest pattern point to an animal?</dt><dd>It cannot tell. Black bear records run through the same model follow forest and wooded wetland the same way. Deer and coyote records do not.</dd></div>
+      <div><dt>Do reports stop at the edge of a range?</dt><dd>No. Bear and cougar records pile up inside their ranges. Bigfoot reports are spread about as evenly as people, and <b>9%</b> come from states with no bears, the same as the share of people who live there.</dd></div>
+      <div><dt>When do reports happen?</dt><dd>On weekends and in autumn. Saturday holds <b>24%</b> of dated reports and October <b>13%</b>, which matches when people are outdoors. The moon makes no difference.</dd></div>
+      <div><dt>Do reports move with the seasons?</dt><dd>No shift north or south was found. The same test does pick up the seasonal pattern in black bear records, so it can see one where it exists.</dd></div>
+      <div><dt>Do two separate databases agree?</dt><dd>Yes. County counts from BFRO and NAWAC in Texas, Oklahoma, Arkansas and Louisiana correlate at <b>0.54</b>. At least 74 reports appear in both, and agreement stays at <b>0.48</b> without them.</dd></div>
+      <div><dt>Do hotspots last?</dt><dd>Reports arrive in short bursts. Places with several separate bursts come back across decades more often than chance predicts, which publicity and return visits can also produce.</dd></div>
+      <div><dt>How firm is this?</dt><dd>The study is exploratory, and its tests were chosen as the work went. Of 12 main tests named after review, <b>8</b> hold after correction and 4 detect nothing.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="figs">
+    <h2 id="figs">Four figures</h2>
+    <figure>
+      <img src="assets/fig4_known_animals.png" alt="Dot and interval plot of how much county records multiply for four land cover types, for Bigfoot reports, black bear, white-tailed deer, coyote and cougar. Bigfoot reports and black bear records both sit well above 1 for forest and wooded wetland." loading="lazy">
+      <figcaption>Bigfoot reports and black bear records follow land cover in the same way. Deer and coyote records do not. Bars are 95% confidence intervals.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/fig2_landcover_effects.png" alt="Dot and interval plot of report multipliers for six land cover types, for BFRO and NAWAC. Forest and wooded wetland sit above 1 and open marsh sits at or below 1." loading="lazy">
+      <figcaption>Forest, wooded wetland and open water go with more reports in both databases. Open marsh, which has no trees, does not.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/fig1_state_report_ratio_map.png" alt="Map of the 48 contiguous states shaded by reports observed over reports expected from population, land and forest. Washington is highest, and several plains and northeastern states are lowest." loading="lazy">
+      <figcaption>Reports in each state against what its people, land and forest predict. Washington reports at about four times expectation.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/fig3_era_agreement.png" alt="Dot plot in two groups. Agreement between BFRO and NAWAC county counts is 0.54 with all reports and 0.48 with 74 likely duplicates removed. The extra agreement within an era falls from 0.09 to 0.04." loading="lazy">
+      <figcaption>The two databases agree on counties with and without the reports they share.</figcaption>
+    </figure>
+  </section>
+
+</div>
+
+<section class="plain" aria-labelledby="means">
+  <div class="wrap">
+    <h2 id="means">What this means</h2>
+    <p>Every report needs a witness, so reports follow where people are and when they are outside. On top of that, they follow forest.</p>
+    <p>A real forest animal produces that same forest pattern, and black bear records prove it. So the pattern fits a real animal, and it equally fits people who expect to see one in the woods.</p>
+    <p>Where the reports part ways with known animals is range. Bears and cougars are recorded where they live and almost nowhere else. Bigfoot is reported nearly everywhere people and trees are found together.</p>
+    <p>Report patterns cannot settle the question. A documented sample sent for DNA could.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section aria-labelledby="read">
+    <h2 id="read">Read and check the work</h2>
+    <ul class="files">
+      <li><a href="assets/bigfoot-report-patterns-paper.pdf">The paper</a><span>PDF, 37 pages: methods, every result and its limits</span></li>
+      <li><a href="assets/bigfoot-report-patterns-supplement.pdf">The supplement</a><span>PDF, 13 pages: county table, every test, glossary</span></li>
+      <li><a href="https://github.com/erikbilicki/bigfoot-report-patterns">Code and result tables</a><span>Scripts, result tables and a guide to every data source</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">Limits worth knowing</h2>
+    <details><summary>The reports are not verified</summary><p>Reports are accounts submitted to two organizations. They can describe misidentified animals or people, hoaxes or invented accounts, and the shares are unknown.</p></details>
+    <details><summary>The comparison animals come from one photo platform</summary><p>Bear, cougar, deer and coyote records are iNaturalist observations, mostly from 2015 on. They follow where that platform's users are.</p></details>
+    <details><summary>The tests were chosen along the way</summary><p>This is an exploratory study. Positive results are candidates for confirmation, and a result of "none detected" is not proof of absence.</p></details>
+    <details><summary>AI did much of the work</summary><p>Claude (Anthropic) wrote and ran the analysis code, drafted the text and drew the figures under the author's direction. A draft was reviewed by six AI reviewer roles and by ChatGPT. The author chose the questions, directed the work and is responsible for the content.</p></details>
+  </section>
+
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <p>Reports: Bigfoot Field Researchers Organization, through Timothy Renner's geocoded file, and the North American Wood Ape Conservancy. Land cover: IPUMS NHGIS summaries of the National Land Cover Database. Animal records: iNaturalist research-grade observations through GBIF (CC BY-NC 4.0). Full references are in the paper.</p>
+    <p>Draft site. The paper has not been peer reviewed.</p>
+  </div>
+</footer>
+
+<script>
+// Contour lines behind the title: closed curves around two low hills, drawn once.
+(function () {
+  var svg = document.getElementById('contours'); if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg', seed = 41;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var hills = [{x: 930, y: 190, r: 46, n: 9}, {x: 1090, y: 430, r: 38, n: 6}, {x: 640, y: 470, r: 30, n: 4}];
+  hills.forEach(function (h) {
+    var ph = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28];
+    for (var k = 1; k <= h.n; k++) {
+      var d = '', R = h.r * k;
+      for (var i = 0; i <= 72; i++) {
+        var a = i / 72 * Math.PI * 2;
+        var w = 1 + 0.10 * Math.sin(2 * a + ph[0]) + 0.06 * Math.sin(3 * a + ph[1] + k * 0.25) + 0.035 * Math.sin(5 * a + ph[2]);
+        d += (i ? 'L' : 'M') + (h.x + Math.cos(a) * R * w * 1.25).toFixed(1) + ' ' + (h.y + Math.sin(a) * R * w * 0.8).toFixed(1);
+      }
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d + 'Z'); p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', '#9A7B58'); p.setAttribute('stroke-opacity', k % 4 === 0 ? '0.55' : '0.28');
+      p.setAttribute('stroke-width', k % 4 === 0 ? '1.6' : '1');
+      svg.appendChild(p);
+    }
+  });
+})();
+</script>
+</body>
+</html>

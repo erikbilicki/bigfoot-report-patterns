@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Patterns in Bigfoot sighting reports, United States 1970 to 2021"
+authors:
+  - family-names: Bilicki
+    given-names: Erik
+date-released: 2026-12-31
+type: report
+repository-code: "https://github.com/erikbilicki/bigfoot-report-patterns"
+license:
+  - MIT
+  - CC-BY-4.0
