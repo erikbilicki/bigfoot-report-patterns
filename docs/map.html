@@ -102,7 +102,7 @@
 <section aria-labelledby="about-h">
   <h2 id="about-h">About the data</h2>
   <p>Positions, dates and classes come from a public snapshot of the Bigfoot Field Researchers Organization database (TidyTuesday, September 13, 2022). The reports belong to BFRO and the people who filed them. This page holds no report text. Each row links to the report on <a href="https://www.bfro.net/">bfro.net</a>.</p>
-  <p>The data file places 26 reports outside the state they name, three of them far out in the Pacific. Those are listed in the table and left off the map.</p>
+  <p>The data file places 28 reports outside the state they name or well offshore, three of them far out in the Pacific. Those are listed in the table and left off the map.</p>
   <p>Positions are approximate. Many were placed by BFRO at the nearest town or road. Class A means the witness reported a clear sighting, B a less clear one or sounds and tracks, and C a secondhand account. The classes are BFRO's and say nothing about whether a report is true.</p>
   <p>Reports follow people and forest. A cluster of dots shows where reports were filed from, and the <a href="./">study</a> explains why that is not the same as where an animal would be.</p>
 </section>
@@ -169,7 +169,7 @@
       m.bindPopup(function () { return popup([r.place || r.state, (r.event_date ? 'Event: ' + r.event_date + '. ' : '') + 'Source: ' + (r.source_name || r.source_type), r.summary || ''], r.url, 'Open the source'); });
       rings.addLayer(m);
     });
-    $('count').replaceChildren(h('b', view.length.toLocaleString('en-US')), document.createTextNode(' reports' + (F.state ? ' in ' + F.state : '') + ', ' + F.from + ' to ' + F.to + (F.recent && rec.length ? ', plus ' + rec.length + ' gathered since 2021.' : '.') + (skipped ? ' ' + skipped + ' are listed below but not drawn, because their listed position falls outside the state they name.' : '')));
+    $('count').replaceChildren(h('b', view.length.toLocaleString('en-US')), document.createTextNode(' reports' + (F.state ? ' in ' + F.state : '') + ', ' + F.from + ' to ' + F.to + (F.recent && rec.length ? ', plus ' + rec.length + ' gathered since 2021.' : '.') + (skipped ? ' ' + skipped + ' are listed below but not drawn, because their listed position falls outside the state they name or out at sea.' : '')));
     if (zoom) { if (F.state && stateBounds[F.state]) map.fitBounds(stateBounds[F.state], { padding: [20, 20] }); else map.setView([39.5, -97], 4); }
     page = 0; table(); yearChart(); stateChart(); recentList(rec);
   }
@@ -182,7 +182,7 @@
       var td = document.createElement('td'); td.appendChild(h('a', 'Report ' + p[0], { href: bfroUrl(p[0]), target: '_blank', rel: 'noopener' })); tr.appendChild(td); tb.appendChild(tr);
     });
     if (!view.length) { var tr = document.createElement('tr'), td = h('td', 'No reports match these filters. Widen the years or choose all states.'); td.colSpan = 6; tr.appendChild(td); tb.appendChild(tr); }
-    $('page').textContent = 'Page ' + (page + 1) + ' of ' + pages + '. Newest first. * year from the data file, not checked against the report page. † position in the data file falls outside this state, so it is not drawn.';
+    $('page').textContent = 'Page ' + (page + 1) + ' of ' + pages + '. Newest first. * year from the data file, not checked against the report page. † position in the data file falls outside this state or offshore, so it is not drawn.';
     $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
   }
 
@@ -242,7 +242,7 @@
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (D) { yearChart(); stateChart(); } }, 150); });
 
   function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
-  Promise.all([get('mapdata/bfro_points.json'), get('mapdata/recent.json'), get('mapdata/states.json').catch(function () { return null; })]).then(function (res) {
+  Promise.all([get('mapdata/bfro_points.json?v=3'), get('mapdata/recent.json?v=3'), get('mapdata/states.json?v=3').catch(function () { return null; })]).then(function (res) {
     D = res[0]; REC = res[1].rows || []; $('asof').textContent = res[1].as_of || 'an unrecorded date';
     if (res[2]) L.geoJSON(res[2], { style: { color: '#4C6152', weight: 1, fill: false }, interactive: false }).addTo(outline);
     var ys = D.points.map(function (p) { return p[3]; }); YMIN = Math.min.apply(null, ys); YMAX = Math.max.apply(null, ys);
