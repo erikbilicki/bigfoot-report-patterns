@@ -90,7 +90,9 @@ Neither license covers the third-party data this work draws on. Each source keep
 `docs/missing-remains.html` is a single-page calculator, live at https://bigfoot.erikbilicki.com/missing-remains.html.
 It asks how likely it is that no remains would have been identified, given a hypothetical population, death rate,
 period and recovery chance. It does not estimate whether the animal exists, and none of its defaults is a finding
-of the paper. The math is in `scripts/missing_remains_math.js`; `node scripts/missing_remains_test.js` runs 31 checks.
+of the paper. The math is in `scripts/missing_remains_math.js`; `node scripts/missing_remains_test.js` runs 76 checks.
+Two optional modules, both off by default and both hypothetical, model deliberate concealment of the dead and
+refuge-seeking before death, alone and combined through four pathways.
 The reference table of real-animal values links each value to its source. The page is built by pasting the math
 file into the page's first script block.
 

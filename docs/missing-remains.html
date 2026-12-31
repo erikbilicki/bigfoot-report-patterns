@@ -37,7 +37,7 @@
   .bench { display:grid; grid-template-columns:minmax(0,11fr) minmax(0,9fr); gap:2.2rem; align-items:start; }
   .plate { background:var(--plate); border:1px solid var(--rule); padding:1.3rem 1.3rem 1.1rem; }
   .result { position:sticky; top:1rem; }
-  fieldset { border:0; border-top:2px solid var(--spruce); margin:0 0 1.4rem; padding:0.9rem 0 0; }
+  fieldset { min-width:0; border:0; border-top:2px solid var(--spruce); margin:0 0 1.4rem; padding:0.9rem 0 0; }
   legend { font-family:Bitter,Georgia,serif; font-weight:600; font-size:1.1rem; padding:0 0.6rem 0 0; }
   .ctl { display:grid; grid-template-columns:minmax(0,1fr) 8.2rem; gap:0.2rem 0.9rem; align-items:center; padding:0.55rem 0; border-bottom:1px solid var(--rule); }
   .ctl label { font-weight:600; } .ctl .help { grid-column:1 / -1; color:var(--moss); font-size:0.9rem; }
@@ -71,6 +71,7 @@
   th { font-weight:600; background:var(--pale); }
   td.n, th.n { text-align:right; }
   .scroll { overflow-x:auto; }
+  .plainlist { max-width:var(--measure); padding-left:1.1rem; margin:0 0 1rem; } .plainlist li { margin-bottom:0.4rem; }
   .funnel div.row { display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr) 6.5rem; gap:0.7rem; align-items:center; padding:0.28rem 0; font-size:0.95rem; }
   .funnel .bar { height:1.05rem; background:var(--navy); min-width:2px; } .funnel .row:last-child .bar { background:var(--rust); }
   .funnel .v { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
@@ -84,10 +85,15 @@
   textarea { width:100%; max-width:var(--measure); height:9rem; font-family:ui-monospace,Menlo,monospace; font-size:0.82rem; border:1px solid var(--moss); padding:0.5rem; }
   .tag { display:inline-block; font-size:0.8rem; padding:0.05rem 0.45rem; border:1px solid var(--moss); color:var(--moss); margin-left:0.4rem; vertical-align:middle; }
   .adv-only { display:none; } body.adv .adv-only { display:block; }
+  .con-only, .ref-only, .beh-only, .con-row { display:none; } body.con .con-only, body.ref .ref-only, body.con .beh-only, body.ref .beh-only { display:block; } body.con dl.nums .con-row, body.ref dl.nums .con-row { display:block; }
+  .gridt { font-size:0.88rem; } .gridt th { font-weight:600; font-size:0.8rem; line-height:1.25; } .gridt td, .gridt th { padding:0.3rem 0.4rem; } .gridt input { width:4.3rem; font:inherit; padding:0.2rem 0.3rem; border:1px solid var(--moss); text-align:right; font-variant-numeric:tabular-nums; }
+  .warnmsg { color:var(--rust); font-weight:600; }
+  .funnel div.head { font-weight:600; padding:0.55rem 0 0.1rem; border-top:1px solid var(--rule); margin-top:0.35rem; }
+  .funnel .row.sub span:first-child { padding-left:0.9rem; }
   #tests li.fail { color:var(--rust); font-weight:600; }
   footer { margin-top:4rem; padding:2rem 0 3rem; border-top:1px solid var(--rule); color:var(--moss); font-size:0.9rem; }
   .mini { display:none; }
-  @media (max-width:900px) { .mini { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--spruce); color:#fff; padding:0.5rem 1rem; gap:0.6rem; justify-content:space-between; align-items:baseline; font-size:0.93rem; } .mini b { font-family:Bitter,Georgia,serif; font-size:1.15rem; font-variant-numeric:tabular-nums; } footer { padding-bottom:5rem; } .bench, .two { grid-template-columns:1fr; } .result { position:static; } .three { grid-template-columns:1fr; } }
+  @media (max-width:900px) { .mini { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--spruce); color:#fff; padding:0.5rem 1rem; gap:0.6rem; justify-content:space-between; align-items:baseline; font-size:0.93rem; } .mini b { font-family:Bitter,Georgia,serif; font-size:1.15rem; font-variant-numeric:tabular-nums; } footer { padding-bottom:5rem; } .bench, .two { grid-template-columns:minmax(0,1fr); } .result { position:static; } .three { grid-template-columns:minmax(0,1fr); } }
   @media (max-width:640px) { html { font-size:16px; } .ctl { grid-template-columns:minmax(0,1fr) 7rem; } .funnel div.row { grid-template-columns:minmax(0,9rem) minmax(0,1fr) 5.2rem; } }
   @media print { .mini { display:none !important; } .btns, .modes, input[type=range] { display:none; } .result { position:static; } }
 </style>
@@ -142,6 +148,52 @@
           <p class="note">Choosing a setting changes no number. No measured recovery rates exist for these settings, so the three multipliers start at 1 and are yours to move. They apply to stages 2, 1 and 3.</p>
         </div>
       </fieldset>
+      <fieldset><legend>Deliberate concealment of the dead <span class="tag">optional, hypothetical</span></legend>
+        <label class="radio"><span><input type="checkbox" id="con-on"> Model the idea that the animals hide their dead</span></label>
+        <p class="note">Some Sasquatch researchers propose this. Nothing here has been observed. If your recovery chance already allows for hidden remains, leave this off, or you will count it twice.</p>
+        <div id="con-body">
+          <div class="radio" role="radiogroup" aria-label="Level of detail for concealment">
+            <label><input type="radio" name="cdet" value="0" checked> Simple: share concealed</label>
+            <label><input type="radio" name="cdet" value="1"> Detailed: awareness, retrieval, disposal</label>
+          </div>
+          <div id="c-cs"></div><div id="c-cA"></div><div id="c-cR"></div><div id="c-cB"></div>
+          <p class="derived" id="con-derived"></p>
+          <div id="c-cE"></div><div id="c-cX"></div><div id="c-ck"></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Refuge before death <span class="tag">optional, hypothetical</span></legend>
+        <label class="radio"><span><input type="checkbox" id="ref-on"> Model animals dying in sheltered or secluded places</span></label>
+        <p class="note">Sick or injured mammals often move less and withdraw. If one dies where people rarely go, its remains are less likely to be found. This needs no intelligence and no awareness of death. It has not been shown for Sasquatch, and if your recovery chance already allows for it, leave this off.</p>
+        <div id="ref-body">
+          <div class="radio" role="radiogroup" aria-label="Level of detail for refuge">
+            <label><input type="radio" name="rmode" value="0" checked> Simple: frequency and effectiveness</label>
+            <label><input type="radio" name="rmode" value="1"> By cause of death</label>
+          </div>
+          <div id="ref-simple">
+            <div id="c-rF"></div><div id="c-rE"></div>
+            <label class="radio"><span><input type="checkbox" id="renv-on"> Set effectiveness from a mix of refuge types</span></label>
+            <div id="env-wrap"><div class="scroll" id="g-ez"></div>
+              <p class="note" id="env-sum" role="status"></p>
+              <p class="note">Discovery stands for access, how often people visit and how visible remains are. Preservation stands for scavengers, decay, bone survival, soil, water and later exposure. 100% means the same as an ordinary death site. A cave might be 20% for discovery and 300% for preservation, which makes remains there easier to recover in the end. All values are illustrative.</p></div>
+          </div>
+          <div id="ref-cause">
+            <div class="scroll" id="g-cz"></div>
+            <p class="note" id="cause-sum" role="status"></p>
+            <div class="btns"><button class="btn" type="button" id="cause-scale">Scale shares to 100%</button></div>
+            <p class="note">These starting values are illustrative. No cause-of-death breakdown exists for a hypothetical animal. A cut below zero means remains in that refuge are easier to recover than usual.</p>
+          </div>
+          <p class="derived" id="ref-derived"></p>
+          <div id="ref-int">
+            <h3>How refuge and concealment combine</h3>
+            <div class="radio" role="radiogroup" aria-label="How the two mechanisms combine">
+              <label><input type="radio" name="rint" value="0" checked> Simple: multiply the two effects</label>
+              <label><input type="radio" name="rint" value="1"> Four pathways</label>
+            </div>
+            <div id="c-rin"></div><div id="c-riota"></div>
+            <p class="note">Multiplying assumes that dying in a refuge changes nothing about whether the body is later concealed. The four-pathway option lets you break that assumption.</p>
+          </div>
+        </div>
+      </fieldset>
       <div class="btns">
         <button class="btn" type="button" id="reset">Reset to defaults</button>
         <button class="btn" type="button" id="share">Copy a link to this scenario</button>
@@ -159,10 +211,13 @@
       <svg class="dots" id="dots" viewBox="0 0 400 104" role="img"></svg>
       <p class="note" id="dots-cap"></p>
       <dl class="nums">
+        <dt class="con-row warnmsg" id="r-warn" style="grid-column:1 / -1"></dt>
         <dt>Expected deaths over the period</dt><dd id="r-deaths"></dd>
         <dt>Recovery chance per death</dt><dd id="r-p"></dd>
         <dt>Expected identified remains</dt><dd id="r-lam"></dd>
         <dt>Chance of at least one</dt><dd id="r-pany"></dd>
+        <dt class="con-row">Recovery chance before behavior effects</dt><dd class="con-row" id="r-p0"></dd>
+        <dt class="con-row">Chance of nothing with no behavior effects</dt><dd class="con-row" id="r-nc"></dd>
       </dl>
     </div>
   </div>
@@ -187,9 +242,9 @@
   <h2 id="rev-h">Working backward from zero finds</h2>
   <p>Start from the fact that nothing has been identified, and ask what the assumptions would have to be for that to be unsurprising. Pick how unsurprising.</p>
   <p><label for="thr">Zero finds should have at least this chance: </label>
-    <select id="thr"><option value="0.5">50%</option><option value="0.1">10%</option><option value="0.05" selected>5%</option><option value="0.01">1%</option></select></p>
+    <select id="thr"><option value="0.95">95%</option><option value="0.75">75%</option><option value="0.5">50%</option><option value="0.25">25%</option><option value="0.1">10%</option><option value="0.05" selected>5%</option><option value="0.01">1%</option></select></p>
   <div class="scroll"><table id="rev-table"><thead><tr><th>Question</th><th class="n">Answer</th><th>Reading</th></tr></thead><tbody></tbody></table></div>
-  <h3>All four thresholds</h3>
+  <h3>All thresholds</h3>
   <div class="scroll"><table id="rev-all"><thead><tr><th class="n">Chance of zero finds</th><th class="n">Most expected finds</th><th class="n">Highest recovery chance per death</th><th class="n">One find per this many deaths</th><th class="n">Largest population</th></tr></thead><tbody></tbody></table></div>
   <p class="cap">These are bounds that follow from the model and the other inputs. They are not estimates of any real population.</p>
 </section>
@@ -200,6 +255,52 @@
   <p class="cap">Each cell is the chance of zero finds at that population and recovery chance, with the death rate, growth and years you set. Dark cells are combinations under which finding nothing would be close to impossible. The ring marks your scenario. Lines mark where the chance of zero finds is 50%, 5% and 1%.</p>
 </section>
 
+<section class="ref-only" aria-labelledby="ref-h">
+  <h2 id="ref-h">What refuge before death would have to do</h2>
+  <p>These charts take the refuge idea at face value. They show what it would need to achieve, alone and with concealment. They do not show that it happens.</p>
+  <div class="two">
+    <div><div class="chart"><h3>Expected identified finds under four scenarios</h3><div id="ch-four"></div></div>
+      <p class="cap" id="four-cap"></p></div>
+    <div><div class="chart"><h3>Where each death goes</h3><div id="ch-path"></div></div>
+      <p class="cap">Every death follows exactly one branch, so none is counted twice. The last column is the expected number identified from that branch.</p></div>
+  </div>
+  <div class="two" style="margin-top:1.2rem">
+    <div><div class="chart"><h3>Refuge frequency against effectiveness</h3><div id="ch-fe"></div></div>
+      <p class="cap">Chance of zero finds at each combination, with your concealment settings if that module is on. The line marks the threshold chosen under "Working backward".</p></div>
+    <div><div class="chart"><h3>Population against refuge frequency</h3><div id="ch-pf"></div></div>
+      <p class="cap">At your refuge effectiveness. Above the line, even this much refuge-seeking leaves zero finds less likely than the threshold.</p></div>
+  </div>
+  <div class="two" style="margin-top:1.2rem">
+    <div class="ref-cause-only"><div class="chart"><h3>Which deaths allow shelter-seeking</h3><div id="ch-cause"></div></div>
+      <p class="cap">Bar length is each cause's share of deaths. The orange part is the share that reaches a refuge. Sudden deaths leave little or none.</p></div>
+    <div><div class="chart"><h3>Which refuge assumption matters most</h3><div id="ch-rswing"></div></div>
+      <p class="cap" id="rswing-cap">The chance of zero finds when one input is set to its lowest and highest value, with the others held. The tick is your scenario.</p></div>
+  </div>
+  <h3>Working backward with refuge</h3>
+  <div class="scroll"><table id="ref-rev"><thead><tr><th class="n">Chance of zero finds</th><th class="n">Cut needed, refuge alone</th><th class="n">Frequency needed at your effectiveness</th><th class="n">Effectiveness needed at your frequency</th><th class="n">Frequency needed with your concealment</th></tr></thead><tbody></tbody></table></div>
+  <p class="cap">"None" means that chance is reached without refuge. "Out of reach" means refuge cannot do it with the other inputs fixed, which answers whether refuge alone can account for the absence. The table uses the simple multiplying rule. These are requirements, not estimates of behavior.</p>
+</section>
+
+<section class="con-only" aria-labelledby="con-h">
+  <h2 id="con-h">What concealment would have to do</h2>
+  <p>These charts take the concealment idea at face value and work out what it would need to achieve. They do not show that it happens. An assumption that explains missing evidence is not evidence for that assumption.</p>
+  <div class="two">
+    <div><div class="chart"><h3>Expected identified finds, with and without concealment</h3><div id="ch-cmp"></div></div>
+      <p class="cap" id="cmp-cap"></p></div>
+    <div><div class="chart"><h3>Which behavioral assumption matters most</h3><div id="ch-swing"></div></div>
+      <p class="cap">The chance of zero finds when one input is set to 0% and to 100%, with the others held where you put them. The tick is your scenario.</p></div>
+  </div>
+  <div class="two" style="margin-top:1.2rem">
+    <div><div class="chart"><h3>Share concealed against effectiveness</h3><div id="ch-ce"></div></div>
+      <p class="cap">Chance of zero finds at each combination. The line marks the threshold chosen under "Working backward". Combinations above and right of it reach that chance.</p></div>
+    <div><div class="chart"><h3>Population against successful concealment</h3><div id="ch-pc"></div></div>
+      <p class="cap">Successful concealment is the share by which the recovery chance falls. Larger populations need it closer to 100%.</p></div>
+  </div>
+  <h3>Working backward with concealment</h3>
+  <div class="scroll"><table id="con-rev"><thead><tr><th class="n">Chance of zero finds</th><th class="n">Cut needed in recovery chance</th><th class="n">Share concealed needed at your effectiveness</th><th class="n">Effectiveness needed at your share</th><th class="n">Population above which a 99% cut is needed</th></tr></thead><tbody></tbody></table></div>
+  <p class="cap">"None" means the baseline already reaches that chance. "Out of reach" means no value up to 100% gets there with the other inputs fixed. These are requirements that follow from the assumptions. They are not estimates of behavior.</p>
+</section>
+
 <section class="adv-only" aria-labelledby="sim-h">
   <h2 id="sim-h">Simulation with uncertain inputs</h2>
   <p>Nobody knows these inputs, so give each a range. Every run draws one value per input from its range, then plays out deaths and recoveries by chance.</p>
@@ -208,6 +309,15 @@
       <label class="radio"><span><input type="checkbox" id="auto-ranges" checked> Set ranges from the sliders (half to double; the overall recovery chance a tenth to ten times)</span></label>
       <div class="ranges" id="ranges"></div>
       <p class="note">Population and recovery chances are drawn evenly on a log scale, the others evenly. A different choice of distribution would change the results.</p>
+      <div class="ref-only" style="margin-top:0.8rem">
+        <label class="radio"><span><input type="checkbox" id="jit-on"> Cause-of-death shares are uncertain (cause model only)</span></label>
+        <p class="note">With this on, every run shifts each cause's share up or down at random and rescales them to 100%. In the cause model the two refuge ranges are multipliers on the "warning" and "cut in recovery" columns. They stand for differences in mobility, condition, terrain and individual choice, which are not sampled one by one.</p>
+      </div>
+      <div class="beh-only" style="margin-top:0.8rem">
+        <label class="radio"><span><input type="checkbox" id="grp-on"> Behavior differs between social groups</span></label>
+        <div class="ranges"><label for="grp-n">Number of groups</label><input id="grp-n" type="number" min="2" max="500" step="1" value="8"><span></span></div>
+        <p class="note">With this on, each group draws its own behavior from the ranges in every run. Other reasons behavior might vary (young against adults, solitary animals, deaths in places no one reaches, different country, remains exposed later) are not built as separate classes. Widen the range on awareness, retrieval, effectiveness or later exposure to stand for them.</p>
+      </div>
       <div class="ranges" style="margin-top:0.8rem">
         <label for="iters">Runs</label><input id="iters" type="number" min="1000" max="200000" step="1000" value="10000"><span></span>
         <label for="seed">Random seed</label><input id="seed" type="number" min="1" step="1" value="20270101"><span></span>
@@ -246,6 +356,81 @@
   <p class="cap">The last row is the one the argument turns on, and it is the one nobody has measured. Death rates in hunted or road-killed populations are higher than a remote, unhunted animal would have.</p>
 </section>
 
+<section aria-labelledby="than-h">
+  <h2 id="than-h">How real animals respond to their dead</h2>
+  <p>The concealment idea borrows from real behavior. The steps below are different things, listed from the commonly documented to the undocumented. Seeing one does not establish the next.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Behavior</th><th>What is documented</th><th>What it does not show</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Attending and inspecting the dead</td><td>Chimpanzees in a small captive group cared for a dying elderly female, checked her for signs of life, and her adult daughter stayed by the body all night. Eastern gorillas sat near, sniffed, groomed and stared at corpses in three recorded cases.</td><td>Any handling meant to dispose of the body. The chimpanzees later avoided the place where she died.</td><td><a href="https://doi.org/10.1016/j.cub.2010.02.010">Anderson, Gillies and Lock 2010</a>; <a href="https://doi.org/10.7717/peerj.6655">Porter and others 2019</a></td></tr>
+      <tr><td>Carrying dead infants</td><td>A review of 409 published cases in 50 primate species found that mothers in 80% of the species carried dead infants, most often great apes and Old World monkeys.</td><td>Carrying adults, or putting a body somewhere on purpose. Carried infants are eventually dropped or abandoned.</td><td><a href="https://doi.org/10.1098/rspb.2021.0590">Fernández-Fueyo and others 2021</a></td></tr>
+      <tr><td>Interest in bones</td><td>In field experiments, African elephants paid more attention to elephant skulls and ivory than to other objects or other species' skulls. They did not pick out the skulls of their own relatives.</td><td>Removal, burial or hiding of remains.</td><td><a href="https://doi.org/10.1098/rsbl.2005.0400">McComb, Baker and Moss 2006</a></td></tr>
+      <tr><td>Covering or burying</td><td>Five Asian elephant calves were found buried in tea-estate irrigation drains in northern Bengal, reported as burial by the herd. Elephants are also reported to cover bodies with vegetation.</td><td>The burials were not watched as they happened, and other elephant specialists question whether this is true burial. Either way it is not hiding from humans: the sites were on working tea estates.</td><td><a href="https://doi.org/10.11609/jott.8826.16.2.24615-24629">Kaswan and Roy 2024</a>; <a href="https://www.nationalgeographic.com/premium/article/asian-elephants-calves-burial-india">National Geographic report with outside comment</a></td></tr>
+      <tr><td>Deliberate burial by extinct humans</td><td>Re-excavation at La Chapelle-aux-Saints argued that a Neandertal was buried on purpose about 50,000 years ago. A later paper judged the same evidence ambiguous.</td><td>Agreement. Even for Neandertals, with skeletons in hand, intent is argued case by case.</td><td><a href="https://carta.anthropogeny.org/node/308990">Rendu and others 2014</a>; <a href="https://ro.uow.edu.au/smhpapers/2937">Dibble and others 2015</a></td></tr>
+      <tr><td>Deliberate burial by a small-brained hominin</td><td>Burial by <i>Homo naledi</i> was claimed in 2023. Reviewers said the evidence did not meet the field's standards, and a published reply found no scientific evidence for it.</td><td>That burial needs a large brain, or that it does not. The claim is unresolved.</td><td><a href="https://elifesciences.org/reviewed-preprints/89106/reviews">eLife reviews</a>; <a href="https://doi.org/10.1016/j.jhevol.2023.103464">Martinón-Torres and others 2023</a></td></tr>
+      <tr><td>Systematic concealment to prevent discovery</td><td><strong>Not documented in any non-human animal</strong> in the sources I found. A review of 200 years of primate records describes inspecting, guarding, carrying and dragging the dead, and no burial.</td><td></td><td><a href="https://doi.org/10.1111/brv.12512">Gonçalves and Carvalho 2019</a></td></tr>
+    </tbody></table></div>
+  <p class="cap">I did not find a study of bonobo or orangutan responses to death in this pass, so neither is listed. None of this supplies a number for the concealment inputs, and none should be read into them.</p>
+  <h3>What the concealment idea can and cannot do</h3>
+  <ul class="plainlist">
+    <li>It is a hypothetical mechanism. No one has observed a Sasquatch doing it.</li>
+    <li>Intelligence, social life, awareness of death and deliberate burial are separate traits. One does not imply the next, which is why there is no "intelligence" slider.</li>
+    <li>Eyewitness accounts of clever behavior cannot establish what the animal understands or how it treats its dead.</li>
+    <li>Concealment would lower the chance of discovery by an amount nobody knows.</li>
+    <li>Burial can protect bones from scavengers and weather. A buried body can be easier to find centuries later than one left on the surface. The "recovery after exposure" input lets you allow for this.</li>
+    <li>Raising the chance of zero finds does not raise the chance that the animal exists.</li>
+    <li>No remains is what you would see if there is no animal, a very rare one, poor preservation, little searching, or concealment. The absence alone cannot tell these apart.</li>
+  </ul>
+  <p>The risk is circular reasoning: remains are missing, so the animals must hide them, and the proof that they hide them is that remains are missing. An idea that can absorb any result cannot be tested. That does not make it useless to work through. Putting numbers on it shows how much it has to carry, and for large populations the answer is nearly everything.</p>
+  <h3>What evidence would test this hypothesis?</h3>
+  <ul class="plainlist">
+    <li><strong>Direct observation</strong> of an animal moving, covering or burying a body, recorded by more than one independent observer or camera.</li>
+    <li><strong>Diagnostic remains in a burial setting:</strong> bones or teeth of an unknown primate, identified by anatomy or DNA, in a pit or cache that excavation shows was dug or placed.</li>
+    <li><strong>Ruling out natural burial.</strong> Sediment, floods, cave falls and scavenger caching all bury bodies. The standard applied to Neandertal and <i>Homo naledi</i> claims applies here: natural processes are the starting assumption.</li>
+    <li><strong>Repeatability.</strong> More than one site, examined by independent teams, with material held where others can study it.</li>
+    <li><strong>What would count against it:</strong> surveys of caves, rock shelters and eroding ground in areas with many reports that keep finding remains of every other large mammal and none of this one. That would also count against the animal.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="sick-h">
+  <h2 id="sick-h">What is known about sick and dying animals</h2>
+  <p>Three separate things get run together in popular accounts: sickness behavior, which is well documented; seeking shelter, which is documented in some species; and choosing a hidden place in order to die, for which I found no study.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Study</th><th>Animals, sample and method</th><th>What it found</th><th>Limits</th><th>Can it set an input here?</th></tr></thead>
+    <tbody>
+      <tr><td>Hart 1988, as summarized in <a href="https://doi.org/10.3389/fnbeh.2021.672097">Hart and Hart 2021</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10071523">Dantzer 2023</a></td><td>Review. Domestic mammals including dogs, cats, horses, pigs, cattle and sheep.</td><td>Sick animals show a common pattern: lethargy, loss of appetite and less grooming. Hart argued this is an adaptive response that helps fight infection.</td><td>About illness, not death. Says nothing on where animals die.</td><td>No. It supports "moves less when sick" and gives no frequency.</td></tr>
+      <tr><td><a href="https://doi.org/10.1038/srep31790">Lopes, Block and König 2016</a></td><td>Free-living house mice given an immune challenge and tracked by radio-frequency tags.</td><td>Treated mice had fewer contacts with their group. The change came from their own behavior. The others did not avoid them.</td><td>A small rodent and a short, mild illness. Not about dying.</td><td>No number. It shows withdrawal can be the sick animal's own doing.</td></tr>
+      <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/33674468">Stockmaier and others 2021</a></td><td>Review across animals, humans included.</td><td>Infection changes social contact in both directions. Sick animals may withdraw, and healthy ones may avoid them or care for them.</td><td>A synthesis. No measure of shelter-seeking before death.</td><td>No.</td></tr>
+      <tr><td><a href="https://doi.org/10.1002/ece3.11418">Barrile and others 2024</a></td><td>Adult female mule deer with GPS collars in central Wyoming, 2018 to 2022. 91 deaths, 32 from chronic wasting disease and 27 from predation.</td><td>In the months before death, diseased deer moved more slowly and used lower ground closer to rivers.</td><td>One disease in one species. Low ground near rivers is not secluded, so this points away from "hides to die".</td><td>Direction only. Slow decline changed where deer died, and toward places people also use.</td></tr>
+      <tr><td><a href="https://doi.org/10.2981/wlb.00094">Korner-Nievergelt and others 2015</a></td><td>Method paper on carcass searches, mostly birds and bats at wind turbines.</td><td>The chance a dead animal is found is the product of three things: the share that fall in the searched area, how long carcasses last, and how well searchers spot them.</td><td>Organized searches of small plots. Not chance finds by the public.</td><td>Structure, yes. It is the same chain this page uses. Values, no.</td></tr>
+      <tr><td><a href="https://idfg.idaho.gov/blog/2017/09/wildlife-csi-panhandle-elk-mortality-study">Idaho Fish and Game 2017</a>; <a href="https://files.dnr.state.mn.us/wildlife/research/studies/moose/02.pdf">Minnesota moose calf study</a></td><td>Elk and moose with GPS collars. In the Minnesota study 25 of 34 collared calves died of natural causes in the first year.</td><td>A collar signals after hours without movement and sends its position, so biologists reach the carcass quickly.</td><td>These carcasses are found because of the collar.</td><td>No. Telemetry recovery says nothing about the chance that a passer-by finds an untracked animal.</td></tr>
+      <tr><td><a href="https://www.livescience.com/animals/elephants/do-elephant-graveyards-really-exist">Live Science on elephant graveyards</a></td><td>Journalism quoting elephant researchers.</td><td>Piles of elephant bones have been traced to drought, poaching, geology and poisoned water holes. Researchers call the graveyard a myth.</td><td>Not a study.</td><td>No. It is a caution against the folklore.</td></tr>
+      <tr><td>"Animals go off alone to die"</td><td>I found veterinary commentary and no study.</td><td>One veterinarian's view is that weak animals wander and cannot get back, which looks like leaving on purpose.</td><td>Opinion.</td><td>No.</td></tr>
+      <tr><td><strong>Unknown</strong></td><td colspan="4">How often any large mammal dies in a secluded place because of what it did beforehand, and how much less likely remains there are to be found by chance. I found no measurement of either. Both inputs on this page are scenario assumptions.</td></tr>
+    </tbody></table></div>
+  <h3>What the refuge idea can and cannot do</h3>
+  <ul class="plainlist">
+    <li>Withdrawing and moving less when sick is plausible for a large mammal. It is documented in several known species.</li>
+    <li>How often it happens, and how much it hides remains, would vary by species, individual, country and cause of death.</li>
+    <li>Seeking shelter does not mean the animal knows it is dying.</li>
+    <li>It has not been shown for Sasquatch.</li>
+    <li>Many deaths give no chance to seek shelter. A fall, a vehicle or a predator does not wait.</li>
+    <li>A secluded place can preserve remains. Caves and rock shelters are where much of the fossil record of large mammals comes from.</li>
+    <li>Refuge and concealment can overlap. A body in a refuge may be harder for its own group to find, or easier if they know where it went.</li>
+    <li>A mechanism that lowers the chance of discovery does not show that the animal exists.</li>
+    <li>Many mixes of population, death rate, preservation and behavior give the same chance of zero finds. The absence of remains cannot tell you which mix, if any, is true.</li>
+  </ul>
+  <h3>How Could This Hypothesis Be Tested?</h3>
+  <ul class="plainlist">
+    <li><strong>Telemetry on known animals.</strong> GPS collars already record where bears, wolves, mountain lions, deer and elk die. Comparing death sites with the animal's normal range, by cause of death, would measure refuge-seeking directly.</li>
+    <li><strong>Natural mortality sites.</strong> Recording cover, slope, distance to trails and visibility at each collared animal's death site would show whether slow deaths end in more secluded places than sudden ones.</li>
+    <li><strong>Carcass discovery trials.</strong> Placing marked carcasses or bone sets in different settings and recording how many the public reports would measure chance discovery, which is the number this page most needs.</li>
+    <li><strong>Access and search effort.</strong> Trail counters, hunter-effort records and maps of how far people walk from roads would turn "rarely visited" into a number.</li>
+    <li><strong>What that could give:</strong> reasonable comparison values for refuge frequency and effectiveness in bears and other large mammals.</li>
+    <li><strong>What would stay unknown:</strong> whether a hypothetical primate behaves like any of them. Without verified observations of the animal, every value here remains an assumption borrowed from other species.</li>
+  </ul>
+</section>
+
 <section aria-labelledby="meth-h">
   <h2 id="meth-h">How it is calculated</h2>
   <details open><summary>The formula model</summary>
@@ -262,6 +447,44 @@ chance of one or more = 1 − exp(−λ)</span>
   <details><summary>The seven stages</summary>
     <p>The recovery chance can be split into seven steps: the animal dies somewhere people can reach, identifiable remains last long enough, a person comes across them, sees they are unusual, collects or reports them, they reach a competent examiner, and the examination gives a firm identification. Each value is the chance of that step given all the earlier ones, so their product is the overall chance.</p>
   </details>
+  <details><summary>Refuge before death</summary>
+    <p>Off unless you turn it on. F is the share of deaths that happen in a refuge and E<sub>r</sub> the cut in the recovery chance there.</p>
+    <span class="eq">deaths in refuges         D × F
+deaths elsewhere         D × (1 − F)
+recovery chance inside   p × (1 − Er)
+effective chance         (1 − F) × p + F × p × (1 − Er)  =  p × (1 − F × Er)</span>
+    <p><strong>By cause of death.</strong> Each cause i has a share w<sub>i</sub> of deaths, which must add to 100%, and its own chance of warning, of attempting shelter and of reaching it. Their product is F<sub>i</sub>. Each cause also has its own cut.</p>
+    <span class="eq">F  = sum of  wi × Fi
+Er = sum of  wi × Fi × cut_i  ÷  F
+factor = sum of  wi × (1 − Fi × cut_i)  =  1 − F × Er</span>
+    <p><strong>By refuge type.</strong> Each type has a share of refuge deaths, a discovery multiplier and a preservation multiplier, both relative to an ordinary death site. E<sub>r</sub> is 1 minus the share-weighted product. It can be negative, which means refuges make eventual recovery more likely.</p>
+    <p><strong>With concealment.</strong> C is the share concealed and g the share of the recovery chance left after concealment, from the concealment section.</p>
+    <span class="eq">simple rule      p × (1 − F × Er) × [ (1 − C) + C × g ]
+
+four pathways    share                     recovery chance
+ outside, not concealed   (1 − F)(1 − C)        p
+ outside, concealed       (1 − F) C             p × g
+ inside, not concealed    F (1 − Cin)           p × (1 − Er)
+ inside, concealed        F Cin                 p × (1 − Er) × g × i
+ Cin = C × (concealment inside relative to outside)</span>
+    <p>The four shares add to 1 by construction. When the two extra inputs are 100% the pathways give the simple rule exactly. The simple rule is an assumption that the mechanisms do not affect each other.</p>
+  </details>
+  <details><summary>Deliberate concealment</summary>
+    <p>This part is off unless you turn it on, and with it off every result is the same as before. D is expected deaths and p the recovery chance per death before concealment.</p>
+    <span class="eq">share concealed            C = A × R × B        (detailed)   or entered directly (simple)
+left hidden                 C × (1 − X)
+exposed later               C × X
+factor                      f = (1 − C) + C × [ (1 − X) × (1 − E) + X × k ]
+effective recovery chance   p × f                with X = 0 this is p × (1 − C × E)
+expected finds              λ = D × p × f
+chance of zero finds        exp(−λ)</span>
+    <p>A is the chance other animals learn of a death, R the chance they retrieve the body given that, and B the chance they dispose of it on purpose given retrieval. Each is conditional on the one before, so multiplying them needs no assumption that they are unrelated. E is how far concealment cuts the recovery chance. X is the share of concealed remains that later come to the surface, and k is their recovery chance relative to p. The default k of 100% treats exposed remains like any others. Set it above 100% if you think burial preserves bone.</p>
+    <p>Deaths are never removed from the model. Concealed deaths still count as deaths and are followed down their own path in the funnel.</p>
+    <span class="eq">cut needed for zero finds to have chance q   = 1 − [ −ln(q) ÷ (D × p) ]     (0 if negative)
+share concealed needed at effectiveness E    = cut ÷ E                      (out of reach if above 100%)
+effectiveness needed at share C              = cut ÷ C</span>
+    <p>In the simulation each behavioral input takes a range. Refuge inputs take ranges too. With "behavior differs between social groups" on, each group draws its own values in every run and the population gets their average, which narrows the spread compared with one draw for everyone.</p>
+  </details>
   <details><summary>Working backward</summary>
     <span class="eq">most expected finds for zero to have chance q:  λmax = −ln(q)
 highest recovery chance  = λmax ÷ expected deaths
@@ -272,6 +495,7 @@ largest population       = λmax ÷ (m × p × sum over years of (1 + g)^(t − 
     <p>With every range collapsed to a single value, the simulation reproduces the formula model within sampling error. The built-in checks below test this.</p>
   </details>
   <details><summary>Where the model can be wrong</summary>
+    <p>The concealment inputs are the least knowable on the page. No animal is known to hide its dead from other species, so there is nothing to calibrate them against. Treat any result that depends on them as a statement about what would have to be true.</p>
     <p>Deaths may cluster, as in a hard winter or a disease outbreak, which makes results more variable than the model says. Recovery chance is not constant: more people, roads, cameras and DNA testing now than in 1975. Chances differ by region. A population spread thin behaves differently from a dense one. The model treats one overall chance per death, so it cannot represent any of this unless you change the inputs to reflect it.</p>
     <p>Absence of evidence does carry weight when the chance of detection is high. How much weight depends on inputs nobody has measured for this case.</p>
   </details>
@@ -343,6 +567,72 @@ var RM = (function () {
     return arg > 0 ? Math.log(arg) / Math.log1p(g) : Infinity;    /* a shrinking population may never reach K */
   }
 
+  /* Deliberate concealment (hypothetical). C = share of deaths concealed, E = how far concealment cuts the recovery chance,
+     X = share of concealed remains later exposed, k = recovery chance after exposure relative to baseline.
+     The factor is the share of the baseline recovery chance that is left: p_effective = p x factor. With X = 0 it is 1 - C x E. */
+  function concealFraction(A, R, B) { return clamp01(A) * clamp01(R) * clamp01(B); }
+  function concealFactor(C, E, X, k) {
+    C = clamp01(C); E = clamp01(E); X = clamp01(X || 0); k = (k == null) ? 1 : Math.max(0, k);
+    return (1 - C) + C * ((1 - X) * (1 - E) + X * k);
+  }
+  function effectiveP(p, C, E, X, k) { return clamp01(p * concealFactor(C, E, X, k)); }
+  /* Share by which the recovery chance must fall for zero finds to have chance q. 0 means the baseline already meets it. */
+  function requiredReduction(q, deaths, p) { var lam0 = deaths * p; return lam0 > 0 ? Math.max(0, 1 - maxExpected(q) / lam0) : 0; }
+  /* Share of deaths that must be concealed at effectiveness E (or effectiveness at share C). Above 1 means it cannot be reached. */
+  function neededOther(req, fixed) { if (req <= 0) return 0; return fixed > 0 ? req / fixed : Infinity; }
+  /* Refuge before death (hypothetical). F = share of deaths in a refuge, Er = cut in the recovery chance there.
+     Er below zero means the refuge makes eventual recovery more likely, as a dry cave can. */
+  function normShares(w) {
+    var s = 0, i; for (i = 0; i < w.length; i++) s += Math.max(0, w[i] || 0);
+    return { w: w.map(function (v) { return s > 0 ? Math.max(0, v || 0) / s : 0; }), sum: s, ok: Math.abs(s - 1) < 5e-4 };   /* within 0.05 of a point, to allow rounding */
+  }
+  /* Cause-of-death model: each cause has a share of deaths and its own chance of warning, attempt and reaching a refuge. */
+  function causeAggregate(w, warn, att, reach, red) {
+    var n = normShares(w), F = 0, FE = 0, Fi = [];
+    for (var i = 0; i < w.length; i++) { var f = clamp01(warn[i]) * clamp01(att[i]) * clamp01(reach[i]); Fi.push(f); F += n.w[i] * f; FE += n.w[i] * f * Math.max(-1, Math.min(1, red[i])); }
+    return { F: F, Er: F > 0 ? FE / F : 0, Fi: Fi, w: n.w, sum: n.sum, ok: n.ok };
+  }
+  /* Refuge types: each has a share of refuge deaths, a discovery multiplier and a preservation multiplier. */
+  function envReduction(share, disc, pres) {
+    var n = normShares(share), mlt = 0; for (var i = 0; i < share.length; i++) mlt += n.w[i] * Math.max(0, disc[i]) * Math.max(0, pres[i]);
+    return { Er: 1 - mlt, sum: n.sum, ok: n.ok };
+  }
+  /* Four pathways. C = share concealed after a death outside a refuge, rin = concealment inside a refuge relative to outside,
+     g = share of the recovery chance left after concealment, iota = adjustment when a death is both in a refuge and concealed.
+     With rin = 1 and iota = 1 the factor equals (1 - F x Er) x ((1 - C) + C x g), the simple multiplicative rule. */
+  function pathways(F, Er, C, rin, g, iota) {
+    F = clamp01(F); C = clamp01(C); var Cin = clamp01(C * (rin == null ? 1 : Math.max(0, rin))), r = Math.max(0, 1 - Er);
+    var probs = [(1 - F) * (1 - C), (1 - F) * C, F * (1 - Cin), F * Cin], det = [1, Math.max(0, g), r, Math.max(0, r * g * (iota == null ? 1 : Math.max(0, iota)))], f = 0;
+    for (var i = 0; i < 4; i++) f += probs[i] * det[i];
+    return { probs: probs, det: det, factor: f, Cin: Cin };
+  }
+  function gauss(rand) { var u = Math.max(rand(), 1e-12), v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  /* Behaviour for the simulation: the uncertain inputs as ranges, and the factor they give for one draw. */
+  function makeBehav(spec) {
+    var c = spec.con || null, r = spec.ref || null, names = [], ranges = [];
+    if (c) { if (c.detailed) { names.push('Awareness of death', 'Retrieval', 'Deliberate disposal'); ranges.push(c.A, c.R, c.B); } else { names.push('Share concealed'); ranges.push(c.C); }
+      names.push('Concealment effectiveness', 'Later exposure'); ranges.push(c.E, c.X); }
+    var nc = ranges.length;
+    if (r) { if (r.mode === 'cause') { names.push('Shelter-seeking multiplier', 'Refuge effect multiplier'); ranges.push(r.mulF, r.mulE); } else { names.push('Refuge frequency', 'Refuge effectiveness'); ranges.push(r.F, r.Er); } }
+    function factor(v, rand) {
+      var C = 0, g = 1, F = 0, Er = 0;
+      if (c) { if (c.detailed) { C = concealFraction(v[0], v[1], v[2]); g = (1 - clamp01(v[4])) * (1 - clamp01(v[3])) + clamp01(v[4]) * (c.k == null ? 1 : c.k); }
+        else { C = clamp01(v[0]); g = (1 - clamp01(v[2])) * (1 - clamp01(v[1])) + clamp01(v[2]) * (c.k == null ? 1 : c.k); } }
+      if (r) {
+        if (r.mode === 'cause') {
+          var w = r.w; if (rand && r.jitter > 0) w = w.map(function (x) { return x * Math.exp(r.jitter * gauss(rand)); });
+          var a = causeAggregate(w, r.warn.map(function (x) { return x * v[nc]; }), r.att, r.reach, r.red.map(function (x) { return x * v[nc + 1]; }));
+          F = a.F; Er = a.Er;
+        } else { F = clamp01(v[nc]); Er = Math.max(-1, Math.min(1, v[nc + 1])); }
+      }
+      return pathways(F, Er, C, spec.rin, g, spec.iota).factor;
+    }
+    return { names: names, ranges: ranges, factor: factor, groups: spec.groups || 1, raw: true };
+  }
+  function behavRanges(b) { return b ? (b.detailed ? [b.A, b.R, b.B, b.E, b.X] : [b.C, b.E, b.X]) : []; }
+  function behavNames(b) { return b ? (b.detailed ? ['Awareness of death', 'Retrieval', 'Deliberate disposal', 'Concealment effectiveness', 'Later exposure'] : ['Share concealed', 'Concealment effectiveness', 'Later exposure']) : []; }
+  function behavFactor(b, v) { return b.detailed ? concealFactor(concealFraction(v[0], v[1], v[2]), v[3], v[4], b.k) : concealFactor(v[0], v[1], v[2], b.k); }
+
   /* Random numbers: seeded, so a run can be repeated. */
   function rng(seed) {
     var a = (seed >>> 0) || 1;
@@ -412,13 +702,20 @@ var RM = (function () {
      when deaths are Poisson and each is recovered independently with the same probability. */
   function simulate(cfg, n, seed) {
     var rand = rng(seed), lam = new Array(n), deaths = new Array(n), rec = new Array(n), zero = 0, i, j;
-    var names = ['Population', 'Mortality', 'Growth'].concat(cfg.factors.map(function (f) { return f.name; }));
-    var ranges = [cfg.pop, cfg.mort, cfg.growth].concat(cfg.factors);
+    var B = cfg.behav ? (cfg.behav.factor ? cfg.behav : makeBehav({ con: cfg.behav, groups: cfg.behav.groups })) : null, br = B ? B.ranges : [], nf = cfg.factors.length, G = B ? Math.max(1, Math.round(B.groups || 1)) : 1;
+    var names = ['Population', 'Mortality', 'Growth'].concat(cfg.factors.map(function (f) { return f.name; }), B ? B.names : []);
+    var ranges = [cfg.pop, cfg.mort, cfg.growth].concat(cfg.factors, br);
     var draws = ranges.map(function () { return new Array(n); });
     for (i = 0; i < n; i++) {
       var N = draw(rand, cfg.pop), m = clamp01(draw(rand, cfg.mort)), g = draw(rand, cfg.growth), p = 1;
       draws[0][i] = N; draws[1][i] = m; draws[2][i] = g;
       for (j = 0; j < cfg.factors.length; j++) { var f = clamp01(draw(rand, cfg.factors[j])); draws[3 + j][i] = f; p *= f; }
+      if (B) {   /* with G > 1 each social group draws its own behaviour and the population is their average */
+        var fsum = 0, acc = br.map(function () { return 0; });
+        for (var gi = 0; gi < G; gi++) { var bv = br.map(function (rg) { return draw(rand, rg); }); fsum += B.factor(bv, rand); for (j = 0; j < bv.length; j++) acc[j] += bv[j]; }
+        for (j = 0; j < br.length; j++) draws[3 + nf + j][i] = acc[j] / G;
+        p = clamp01(p * fsum / G);
+      }
       var D = totalDeaths(N, m, g, cfg.years), l = D * p;
       var r = poisson(rand, l), u = poisson(rand, D - l);
       lam[i] = l; rec[i] = r; deaths[i] = r + u; if (r === 0) zero++;
@@ -443,9 +740,10 @@ var RM = (function () {
 
   /* One-at-a-time swing: expected recoveries with one input at its low or high end and the rest at their middle. */
   function tornado(cfg) {
-    var names = ['Population', 'Mortality', 'Growth'].concat(cfg.factors.map(function (f) { return f.name; }));
-    var ranges = [cfg.pop, cfg.mort, cfg.growth].concat(cfg.factors);
-    function lam(v) { var p = 1; for (var j = 3; j < v.length; j++) p *= clamp01(v[j]); return totalDeaths(v[0], clamp01(v[1]), v[2], cfg.years) * p; }
+    var B = cfg.behav ? (cfg.behav.factor ? cfg.behav : makeBehav({ con: cfg.behav, groups: cfg.behav.groups })) : null, br = B ? B.ranges : [], nf = cfg.factors.length;
+    var names = ['Population', 'Mortality', 'Growth'].concat(cfg.factors.map(function (f) { return f.name; }), B ? B.names : []);
+    var ranges = [cfg.pop, cfg.mort, cfg.growth].concat(cfg.factors, br);
+    function lam(v) { var p = 1; for (var j = 3; j < 3 + nf; j++) p *= clamp01(v[j]); if (B) p = clamp01(p * B.factor(v.slice(3 + nf))); return totalDeaths(v[0], clamp01(v[1]), v[2], cfg.years) * p; }
     var base = ranges.map(mid), out = [];
     ranges.forEach(function (r, j) {
       if (!(r.hi > r.lo)) return;
@@ -504,6 +802,65 @@ var RM = (function () {
     add('Sensitivity ranks the widest input first', sw.sens[0].name === 'p', sw.sens[0].name);
     var tor = tornado(wide);
     add('Tornado puts the widest input first', tor.bars[0].name === 'p', tor.bars[0].name);
+    /* Deliberate concealment */
+    [[0, 5, 0.006737947], [0.25, 3.75, 0.023517746], [0.5, 2.5, 0.082084999], [0.75, 1.25, 0.286504797], [0.9, 0.5, 0.60653066], [0.95, 0.25, 0.778800783], [0.99, 0.05, 0.951229425], [1, 0, 1]].forEach(function (c) {
+      var l = 5000 * effectiveP(0.001, c[0], 1, 0, 1);
+      add('Concealment ' + (c[0] * 100) + '% fully effective: ' + c[1] + ' expected finds', near(l, c[1], 1e-9) && near(pZero(l), c[2], 1e-8), l + ', ' + pZero(l));
+    });
+    var pe = effectiveP(0.001, 0.9, 0.5, 0, 1);
+    add('Concealment 90% at 50% effective: reduction 45%, chance 0.055%, 2.75 finds, P(zero) 6.3928%', near(1 - concealFactor(0.9, 0.5, 0, 1), 0.45) && near(pe, 0.00055) && near(5000 * pe, 2.75) && near(pZero(5000 * pe), 0.063927861, 1e-8), pZero(5000 * pe));
+    add('Concealment off or zero share leaves the calculator unchanged', concealFactor(0, 1, 0, 1) === 1 && effectiveP(0.001, 0, 0.7, 0.3, 1) === 0.001, concealFactor(0, 1, 0, 1));
+    add('Zero effectiveness leaves the calculator unchanged', near(concealFactor(0.8, 0, 0, 1), 1) && near(concealFactor(0.8, 0, 0.5, 1), 1), concealFactor(0.8, 0, 0, 1));
+    add('Zero deaths, zero population or zero baseline chance give no finds with concealment on', totalDeaths(2000, 0, 0, 50) * pe === 0 && totalDeaths(0, 0.05, 0, 50) * pe === 0 && effectiveP(0, 0.9, 0.5, 0, 1) === 0, 0);
+    add('Detailed mode: awareness 0.8 x retrieval 0.5 x disposal 0.5 conceals 20%', near(concealFraction(0.8, 0.5, 0.5), 0.2), concealFraction(0.8, 0.5, 0.5));
+    add('Later exposure: all concealed, fully effective, 20% exposed leaves 20% of the baseline chance', near(concealFactor(1, 1, 0.2, 1), 0.2), concealFactor(1, 1, 0.2, 1));
+    add('Later exposure of everything at the baseline chance cancels concealment', near(concealFactor(0.9, 1, 1, 1), 1), concealFactor(0.9, 1, 1, 1));
+    var req = requiredReduction(0.05, 5000, 0.001);
+    add('Reverse: reduction needed for a 5% chance of zero is 40.09%', near(req, 1 - (-Math.log(0.05)) / 5, 1e-12) && near(pZero(5 * (1 - req)), 0.05), req);
+    add('Reverse: no concealment needed when the baseline already meets the target', requiredReduction(0.001, 5000, 0.001) === 0 && neededOther(0, 0.5) === 0, requiredReduction(0.001, 5000, 0.001));
+    add('Reverse: target out of reach is reported (share above 100%)', neededOther(req, 0.3) > 1 && neededOther(req, 0) === Infinity, neededOther(req, 0.3));
+    add('Reverse: needed share at 80% effectiveness returns P(zero) = 5%', near(pZero(5000 * effectiveP(0.001, neededOther(req, 0.8), 0.8, 0, 1)), 0.05, 1e-9), neededOther(req, 0.8));
+    var fb = { pop: { lo: 2000, hi: 2000 }, mort: { lo: 0.05, hi: 0.05 }, growth: { lo: 0, hi: 0 }, years: 50, factors: [{ name: 'p', lo: 0.001, hi: 0.001 }],
+      behav: { detailed: false, C: { lo: 0.9, hi: 0.9 }, E: { lo: 0.5, hi: 0.5 }, X: { lo: 0, hi: 0 }, k: 1, groups: 1 } };
+    var sb = simulate(fb, 20000, 77), ex = Math.exp(-2.75);
+    add('Simulation with fixed concealment matches the formula', Math.abs(sb.pZeroSim - ex) < 4 * Math.sqrt(ex * (1 - ex) / 20000) && near(sb.pZeroAnalytic, ex, 1e-9), sb.pZeroSim);
+    var fo = JSON.parse(JSON.stringify(fixed)); fo.behav = { detailed: true, A: { lo: 0, hi: 0 }, R: { lo: 1, hi: 1 }, B: { lo: 1, hi: 1 }, E: { lo: 1, hi: 1 }, X: { lo: 0, hi: 0 }, k: 1, groups: 1 };
+    add('Simulation with concealment at zero matches the simulation without it', near(simulate(fo, 20000, 123).pZeroAnalytic, sim.pZeroAnalytic, 1e-12), '');
+    var fg = JSON.parse(JSON.stringify(fb)); fg.behav.C = { lo: 0, hi: 1 }; fg.behav.E = { lo: 1, hi: 1 }; fg.behav.groups = 1; var one = simulate(fg, 20000, 5);
+    fg.behav.groups = 200; var many = simulate(fg, 20000, 5);
+    add('Many social groups average out: spread from inputs shrinks', (1 - many.processShare) < (1 - one.processShare) && Math.abs(many.lambda.median - 2.5) < 0.1, one.processShare + ' vs ' + many.processShare);
+    add('Tornado includes behaviour and ranks the full-range share first', tornado(fg).bars[0].name === 'Share concealed', tornado(fg).bars[0].name);
+    /* Refuge before death */
+    [[0, 0, 5, 0.006737947], [0.25, 1, 3.75, 0.023517746], [0.5, 1, 2.5, 0.082084999], [0.6, 0.8, 2.6, 0.074273578], [0.75, 1, 1.25, 0.286504797], [0.9, 1, 0.5, 0.60653066], [1, 1, 0, 1]].forEach(function (c) {
+      var l = 5000 * 0.001 * pathways(c[0], c[1], 0, 1, 1, 1).factor;
+      add('Refuge ' + (c[0] * 100) + '% at ' + (c[1] * 100) + '% effective: ' + c[2] + ' expected finds', near(l, c[2], 1e-9) && near(pZero(l), c[3], 1e-8), l + ', ' + pZero(l));
+    });
+    var both = pathways(0.6, 0.8, 0.5, 1, 1 - 0.9, 1);
+    add('Refuge 60% at 80% with concealment 50% at 90%: cut 71.4%, chance 0.0286%, 1.43 finds, P(zero) 23.93%', near(1 - both.factor, 0.714) && near(0.001 * both.factor, 0.000286) && near(5000 * 0.001 * both.factor, 1.43) && near(pZero(1.43), 0.239308921, 1e-8), both.factor);
+    add('Simple multiplicative rule equals the four pathways when nothing interacts', near(both.factor, (1 - 0.6 * 0.8) * (1 - 0.5 * 0.9)), both.factor);
+    var sums = true; [[0.3, 0.5, 0.7, 0.4, 0.2, 1.5], [1, 1, 1, 2, 0, 0], [0, -0.5, 0.9, 0.1, 1, 1], [0.62, 0.8, 0.5, 3, 0.1, 0.3]].forEach(function (a) { var pw = pathways.apply(null, a), s = pw.probs[0] + pw.probs[1] + pw.probs[2] + pw.probs[3]; if (!near(s, 1, 1e-12)) sums = false; });
+    add('Pathway shares always sum to one, so no death is counted twice', sums, '');
+    add('Refuge off, zero frequency or zero effectiveness leaves the calculator unchanged', pathways(0, 0.8, 0, 1, 1, 1).factor === 1 && near(pathways(0.7, 0, 0, 1, 1, 1).factor, 1) && near(pathways(0, 0, 0.5, 1, 0.1, 1).factor, concealFactor(0.5, 0.9, 0, 1)), pathways(0.7, 0, 0, 1, 1, 1).factor);
+    add('Zero population, zero mortality or zero baseline chance give no finds with refuge on', totalDeaths(0, 0.05, 0, 50) * 0.001 * both.factor === 0 && totalDeaths(2000, 0, 0, 50) * 0.001 * both.factor === 0 && clamp01(0 * both.factor) === 0, 0);
+    add('Overlap: less concealment inside refuges raises expected finds', pathways(0.6, 0.8, 0.5, 0.2, 0.1, 1).factor > both.factor, pathways(0.6, 0.8, 0.5, 0.2, 0.1, 1).factor);
+    add('A refuge that preserves remains raises the recovery chance', pathways(0.5, -0.5, 0, 1, 1, 1).factor > 1 && near(pathways(0.5, -0.5, 0, 1, 1, 1).factor, 1.25), pathways(0.5, -0.5, 0, 1, 1, 1).factor);
+    var ca = causeAggregate([0.5, 0.5], [1, 0], [1, 1], [0.8, 1], [0.5, 0.5]);
+    add('Sudden deaths with no warning never reach a refuge', near(ca.Fi[1], 0) && near(ca.F, 0.4) && near(ca.Er, 0.5), ca.F);
+    add('Cause shares that do not sum to 100% are flagged and scaled', !causeAggregate([0.5, 0.3], [1, 1], [1, 1], [1, 1], [1, 1]).ok && near(causeAggregate([0.5, 0.3], [1, 1], [1, 1], [1, 1], [1, 1]).F, 1) && causeAggregate([0.5, 0.5], [1, 1], [1, 1], [1, 1], [1, 1]).ok, '');
+    var ev = envReduction([0.5, 0.5], [0.2, 0.5], [1, 3]);
+    add('Refuge types: a hard-to-reach site that preserves bone can come out easier to recover from', near(ev.Er, 1 - (0.5 * 0.2 + 0.5 * 1.5)) && envReduction([1], [0.5], [3]).Er < 0, ev.Er);
+    add('Changing population with refuge: closed form matches the yearly sum', near(totalDeaths(1500, 0.07, -0.02, 80) * 0.001 * both.factor, series(1500, 0.07, -0.02, 80)[79].cumDeaths * 0.001 * both.factor, 1e-10), '');
+    var rr = 1 - (1 - requiredReduction(0.05, 5000, 0.001));
+    add('Reverse: refuge frequency needed at 80% effectiveness returns P(zero) = 5%', near(pZero(5 * pathways(neededOther(rr, 0.8), 0.8, 0, 1, 1, 1).factor), 0.05, 1e-9), neededOther(rr, 0.8));
+    var fr = { pop: { lo: 2000, hi: 2000 }, mort: { lo: 0.05, hi: 0.05 }, growth: { lo: 0, hi: 0 }, years: 50, factors: [{ name: 'p', lo: 0.001, hi: 0.001 }],
+      behav: makeBehav({ con: { detailed: false, C: { lo: 0.5, hi: 0.5 }, E: { lo: 0.9, hi: 0.9 }, X: { lo: 0, hi: 0 }, k: 1 }, ref: { mode: 'simple', F: { lo: 0.6, hi: 0.6 }, Er: { lo: 0.8, hi: 0.8 } }, rin: 1, iota: 1, groups: 1 }) };
+    var sr2 = simulate(fr, 20000, 31), e2 = Math.exp(-1.43);
+    add('Simulation with fixed refuge and concealment matches the formula', Math.abs(sr2.pZeroSim - e2) < 4 * Math.sqrt(e2 * (1 - e2) / 20000) && near(sr2.pZeroAnalytic, e2, 1e-9), sr2.pZeroSim);
+    var fc2 = JSON.parse(JSON.stringify(fixed)); fc2.behav = makeBehav({ ref: { mode: 'cause', w: [0.5, 0.5], warn: [1, 0], att: [1, 1], reach: [0.8, 1], red: [0.5, 0.5], mulF: { lo: 1, hi: 1 }, mulE: { lo: 1, hi: 1 }, jitter: 0 }, groups: 1 });
+    add('Simulation with the cause-of-death model matches the formula', near(simulate(fc2, 5000, 3).pZeroAnalytic, Math.exp(-5 * (1 - 0.4 * 0.5)), 1e-9), '');
+    fc2.behav = makeBehav({ ref: { mode: 'cause', w: [0.5, 0.5], warn: [1, 0], att: [1, 1], reach: [0.8, 1], red: [0.5, 0.5], mulF: { lo: 1, hi: 1 }, mulE: { lo: 1, hi: 1 }, jitter: 0.5 }, groups: 1 });
+    var sj = simulate(fc2, 5000, 3);
+    add('Uncertain cause shares add spread from the inputs', sj.processShare < 1 && sj.lambda.lo < sj.lambda.hi, sj.processShare);
     return T;
   }
 
@@ -511,7 +868,7 @@ var RM = (function () {
     mortalityFromLifespan: mortalityFromLifespan, yearSum: yearSum, totalDeaths: totalDeaths, series: series, stageProduct: stageProduct,
     expectedRecoveries: expectedRecoveries, pZero: pZero, pAny: pAny, log10PZero: log10PZero, maxExpected: maxExpected,
     maxRecoveryProb: maxRecoveryProb, populationBound: populationBound, yearsBound: yearsBound, rng: rng, poisson: poisson,
-    simulate: simulate, tornado: tornado, quantile: quantile, selfTest: selfTest, clamp01: clamp01, mid: mid
+    simulate: simulate, tornado: tornado, normShares: normShares, causeAggregate: causeAggregate, envReduction: envReduction, pathways: pathways, makeBehav: makeBehav, concealFraction: concealFraction, concealFactor: concealFactor, effectiveP: effectiveP, requiredReduction: requiredReduction, neededOther: neededOther, quantile: quantile, selfTest: selfTest, clamp01: clamp01, mid: mid
   };
 })();
 
@@ -523,7 +880,15 @@ var RM = (function () {
   var NS = 'http://www.w3.org/2000/svg';
   var C = { navy: '#1F3A5F', rust: '#B4561A', moss: '#4C6152', rule: '#C9D2C6', spruce: '#16281F', pale: '#DDE5DA' };
   var DEF = { pop: 2000, years: 50, mm: 'rate', mort: 5, life: 20, growth: 0, range: 500000, p: 0.1, adv: 0, stages: 0,
-    s1: 50, s2: 20, s3: 10, s4: 50, s5: 50, s6: 80, s7: 50, mpres: 1, macc: 1, msearch: 1, env: 0, thr: 0.05 };
+    s1: 50, s2: 20, s3: 10, s4: 50, s5: 50, s6: 80, s7: 50, mpres: 1, macc: 1, msearch: 1, env: 0, thr: 0.05,
+    con: 0, cdet: 0, cs: 50, cA: 50, cR: 50, cB: 50, cE: 50, cX: 0, ck: 100, grp: 0, grpn: 8,
+    ref: 0, rmode: 0, rF: 50, rE: 50, renv: 0, rint: 0, rin: 100, riota: 100, rjit: 0,
+    cz: '20,90,50,50,50;20,80,50,50,50;10,50,50,50,50;10,70,50,50,50;10,0,50,50,50;10,5,50,50,50;10,5,50,50,50;10,30,50,50,50',
+    ez: '12.5,50,100;12.5,50,100;12.5,50,100;12.5,50,100;12.5,50,100;12.5,50,100;12.5,50,100;12.5,50,100' };
+  var CAUSES = ['Age-related decline', 'Chronic illness', 'Acute illness', 'Injury, death later', 'Sudden accident', 'Predation', 'Human-caused', 'Other'];
+  var REFS = ['Dense vegetation', 'Roots and fallen timber', 'Rock shelters', 'Caves and crevices', 'Remote mountains', 'Wooded wetlands', 'Dense conifer forest', 'Other rarely visited'];
+  var GRIDS = { cz: { rows: CAUSES, cols: [['Share of deaths %', 0, 100], ['Warning or opportunity %', 0, 100], ['Attempts shelter %', 0, 100], ['Reaches a refuge %', 0, 100], ['Cut in recovery there %', -100, 100]], head: 'Cause of death' },
+    ez: { rows: REFS, cols: [['Share of refuge deaths %', 0, 100], ['Discovery, % of ordinary', 0, 300], ['Preservation, % of ordinary', 0, 300]], head: 'Refuge type' } };
   var S = JSON.parse(JSON.stringify(DEF));
   var STAGES = [
     ['s1', 'Dies somewhere people can reach'], ['s2', 'Identifiable remains last long enough'], ['s3', 'A person comes across them'],
@@ -588,6 +953,30 @@ var RM = (function () {
   control('c-mpres', 'mpres', { label: 'Remains survival multiplier', min: 0.1, max: 10, log: true, unit: '×', help: 'Decay, scavenging, soil.' });
   control('c-macc', 'macc', { label: 'Accessibility multiplier', min: 0.1, max: 10, log: true, unit: '×' });
   control('c-msearch', 'msearch', { label: 'Human search effort multiplier', min: 0.1, max: 10, log: true, unit: '×' });
+  var r1 = function (v) { return Math.round(v * 10) / 10; };
+  control('c-cs', 'cs', { label: 'Share of deaths deliberately concealed', min: 0, max: 100, round: r1, unit: '%', help: 'Of all deaths, the share whose remains are moved, buried or hidden on purpose. Not established for Sasquatch.' });
+  control('c-cA', 'cA', { label: 'Awareness of death', min: 0, max: 100, round: r1, unit: '%', help: 'Share of deaths that other members of the population come to know about. Not established for Sasquatch.' });
+  control('c-cR', 'cR', { label: 'Retrieval of the body', min: 0, max: 100, round: r1, unit: '%', help: 'Chance the others find and retrieve the body, given that they know of the death. Not established for Sasquatch.' });
+  control('c-cB', 'cB', { label: 'Deliberate disposal', min: 0, max: 100, round: r1, unit: '%', help: 'Share of retrieved bodies that are then moved, buried or hidden on purpose. Not established for Sasquatch.' });
+  control('c-cE', 'cE', { label: 'Concealment effectiveness', min: 0, max: 100, round: r1, unit: '%', help: 'How far concealment cuts the chance that the remains are ever found and identified. 100% means never. Not established for Sasquatch.' });
+  control('c-cX', 'cX', { label: 'Later exposure', min: 0, max: 100, round: r1, unit: '%', help: 'Share of concealed remains that come to the surface during the period through erosion, flood, animals or construction. Optional.' });
+  control('c-ck', 'ck', { label: 'Recovery after exposure', min: 0, max: 200, round: Math.round, unit: '%', help: 'Recovery chance for exposed remains, as a share of the chance before concealment. 100% treats them like any other remains. Above 100% if burial preserved the bone.' });
+  control('c-rF', 'rF', { label: 'Refuge frequency', min: 0, max: 100, round: r1, unit: '%', help: 'Share of all deaths that happen in a sheltered or secluded place because of what the animal did beforehand. A scenario value, not an estimate.' });
+  control('c-rE', 'rE', { label: 'Refuge effectiveness', min: 0, max: 100, round: r1, unit: '%', help: 'How far dying there cuts the chance that remains are found and identified. A scenario value, not an estimate.' });
+  control('c-rin', 'rin', { label: 'Concealment inside a refuge, relative to outside', min: 0, max: 200, round: Math.round, unit: '%', help: 'Below 100% if the group is less likely to find a body in a refuge. Above 100% if they know where it went.' });
+  control('c-riota', 'riota', { label: 'Recovery when both apply, relative to multiplying', min: 0, max: 200, round: Math.round, unit: '%', help: 'For deaths that are in a refuge and also concealed. 100% multiplies the two cuts. Raise it if a concealed body in a sheltered spot is better preserved.' });
+  function grid(key) { return String(S[key]).split(';').map(function (r) { return r.split(',').map(function (v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }); }); }
+  function col(T, j, scale) { return T.map(function (r) { return (r[j] || 0) * scale; }); }
+  function buildGrid(key) {
+    var G = GRIDS[key], T = grid(key), h = '<table class="gridt"><thead><tr><th>' + G.head + '</th>' + G.cols.map(function (c) { return '<th class="n">' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>';
+    G.rows.forEach(function (name, i) { h += '<tr><td>' + name + '</td>' + G.cols.map(function (c, j) { return '<td class="n"><input type="number" step="any" min="' + c[1] + '" max="' + c[2] + '" id="g-' + key + '-' + i + '-' + j + '" aria-label="' + name + ': ' + c[0] + '"></td>'; }).join('') + '</tr>'; });
+    $('g-' + key).innerHTML = h + '</tbody></table>';
+    G.rows.forEach(function (name, i) { G.cols.forEach(function (c, j) {
+      $('g-' + key + '-' + i + '-' + j).addEventListener('input', function (e) { var v = parseFloat(e.target.value); if (!isFinite(v)) return; var T2 = grid(key); while (T2.length <= i) T2.push([]); T2[i][j] = Math.min(c[2], Math.max(c[1], v)); S[key] = T2.map(function (r) { return G.cols.map(function (_, q) { return r[q] || 0; }).join(','); }).join(';'); render(); });
+    }); });
+  }
+  function syncGrid(key) { var T = grid(key); GRIDS[key].rows.forEach(function (_, i) { GRIDS[key].cols.forEach(function (c, j) { var e = $('g-' + key + '-' + i + '-' + j); if (e && document.activeElement !== e) e.value = (T[i] && isFinite(T[i][j])) ? T[i][j] : 0; }); }); }
+  buildGrid('cz'); buildGrid('ez');
   ENVS.forEach(function (e, i) { var o = document.createElement('option'); o.value = i; o.textContent = e[0]; $('env').appendChild(o); });
 
   /* Derived quantities from the state. */
@@ -599,8 +988,17 @@ var RM = (function () {
       st[0] = RM.clamp01(st[0] * S.macc); st[1] = RM.clamp01(st[1] * S.mpres); st[2] = RM.clamp01(st[2] * S.msearch);
       p = RM.stageProduct(st);
     }
-    var deaths = RM.totalDeaths(S.pop, m, g, S.years);
-    return { m: m, g: g, p: p, st: st, deaths: deaths, lam: deaths * p, ser: RM.series(S.pop, m, g, S.years) };
+    var deaths = RM.totalDeaths(S.pop, m, g, S.years), p0 = p, con = !!S.con, ref = !!S.ref, A = S.cA / 100, R = S.cR / 100, B = S.cB / 100;
+    var C = con ? (S.cdet ? RM.concealFraction(A, R, B) : S.cs / 100) : 0, E = S.cE / 100, X = S.cX / 100, k = S.ck / 100, gc = con ? (1 - X) * (1 - E) + X * k : 1;
+    var F = 0, Er = 0, cause = null, envr = null, warn = '';
+    if (ref) {
+      if (S.rmode) { var Tc = grid('cz'); cause = RM.causeAggregate(col(Tc, 0, 0.01), col(Tc, 1, 0.01), col(Tc, 2, 0.01), col(Tc, 3, 0.01), col(Tc, 4, 0.01)); F = cause.F; Er = cause.Er;
+        if (!cause.ok) warn = 'Cause-of-death shares add to ' + sig(cause.sum * 100, 4) + '%, not 100%. Results use them scaled to 100%.'; }
+      else { F = S.rF / 100; if (S.renv) { var Te = grid('ez'); envr = RM.envReduction(col(Te, 0, 0.01), col(Te, 1, 0.01), col(Te, 2, 0.01)); Er = envr.Er; if (!envr.ok) warn = 'Refuge-type shares add to ' + sig(envr.sum * 100, 4) + '%, not 100%. Results use them scaled to 100%.'; } else Er = S.rE / 100; }
+    }
+    var pathMode = !!(ref && con && S.rint), pw = RM.pathways(F, Er, C, pathMode ? S.rin / 100 : 1, gc, pathMode ? S.riota / 100 : 1), f = pw.factor, fc = (1 - C) + C * gc, fr = 1 - F * Er;
+    p = (con || ref) ? RM.clamp01(p0 * f) : p0;
+    return { m: m, g: g, p: p, p0: p0, st: st, deaths: deaths, lam: deaths * p, lam0: deaths * p0, con: con, ref: ref, C: C, E: E, X: X, k: k, gc: gc, f: f, fc: fc, fr: fr, F: F, Er: Er, pw: pw, cause: cause, envr: envr, warn: warn, pathMode: pathMode, A: A, R: R, B: B, ser: RM.series(S.pop, m, g, S.years) };
   }
 
   /* Charts. */
@@ -628,8 +1026,9 @@ var RM = (function () {
       svg.appendChild(path);
     });
     if (o.series.length > 1) o.series.forEach(function (s, i) {
-      svg.appendChild(el('line', { x1: L + 8, x2: L + 28, y1: T + 9 + i * 16, y2: T + 9 + i * 16, stroke: s.color, 'stroke-width': 2.2, 'stroke-dasharray': s.dash || '' }));
-      svg.appendChild(el('text', { x: L + 33, y: T + 13 + i * 16, style: 'fill:' + C.spruce + ';paint-order:stroke;stroke:#fff;stroke-width:3px' }, [s.name]));
+      var lx = o.legendBottom ? L + iw - 168 : L + 8, ly = o.legendBottom ? T + ih - 12 - 16 * (o.series.length - 1 - i) : T + 9 + i * 16;
+      svg.appendChild(el('line', { x1: lx, x2: lx + 20, y1: ly, y2: ly, stroke: s.color, 'stroke-width': 2.2, 'stroke-dasharray': s.dash || '' }));
+      svg.appendChild(el('text', { x: lx + 25, y: ly + 4, style: 'fill:' + C.spruce + ';paint-order:stroke;stroke:#fff;stroke-width:3px' }, [s.name]));
     });
     $(host).replaceChildren(svg);
   }
@@ -668,6 +1067,152 @@ var RM = (function () {
     $(host).replaceChildren(svg);
   }
 
+  function gridHeat(host, o) {
+    var W = width(host), H = Math.min(360, Math.max(260, W * 0.72)), L = 58, R = 12, T = 10, B = 46, iw = W - L - R, ih = H - T - B, nx = 30, ny = 24;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.aria });
+    function mix(t) { var a = [237, 241, 234], b = [31, 58, 95]; return 'rgb(' + a.map(function (v, i) { return Math.round(b[i] + (v - b[i]) * t); }).join(',') + ')'; }
+    for (var i = 0; i < nx; i++) for (var j = 0; j < ny; j++) {
+      var fx = (i + 0.5) / nx, fy = (j + 0.5) / ny, lam = o.lam(fx, fy);
+      var c = el('rect', { x: (L + iw * i / nx).toFixed(1), y: (T + ih - ih * (j + 1) / ny).toFixed(1), width: (iw / nx + 0.6).toFixed(1), height: (ih / ny + 0.6).toFixed(1), fill: mix(Math.exp(-lam)) });
+      c.appendChild(el('title', {}, [o.tip(fx, fy) + ': chance of zero finds ' + pzText(lam)])); svg.appendChild(c);
+    }
+    if (o.contour) { var pts = []; for (var x = 0.005; x <= 1; x += 0.01) { var y = o.contour(x); if (y >= 0 && y <= 1) pts.push([L + iw * x, T + ih - ih * y]); }
+      if (pts.length > 1) { var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+        svg.appendChild(el('path', { d: d, fill: 'none', stroke: '#fff', 'stroke-width': 3.2 })); svg.appendChild(el('path', { d: d, fill: 'none', stroke: C.rust, 'stroke-width': 1.6 })); } }
+    o.xt.forEach(function (t) { svg.appendChild(el('text', { x: L + iw * t[0], y: T + ih + 16, 'text-anchor': 'middle' }, [t[1]])); });
+    o.yt.forEach(function (t) { svg.appendChild(el('text', { x: L - 8, y: T + ih - ih * t[0] + 4, 'text-anchor': 'end' }, [t[1]])); });
+    svg.appendChild(el('text', { x: L + iw / 2, y: H - 6, 'text-anchor': 'middle' }, [o.xlab]));
+    svg.appendChild(el('text', { x: 13, y: T + ih / 2, 'text-anchor': 'middle', transform: 'rotate(-90 13 ' + (T + ih / 2) + ')' }, [o.ylab]));
+    if (o.mark && o.mark[0] >= 0 && o.mark[0] <= 1 && o.mark[1] >= 0 && o.mark[1] <= 1) {
+      var mx = L + iw * o.mark[0], my = T + ih - ih * o.mark[1];
+      svg.appendChild(el('circle', { cx: mx, cy: my, r: 8, fill: 'none', stroke: '#fff', 'stroke-width': 4 })); svg.appendChild(el('circle', { cx: mx, cy: my, r: 8, fill: 'none', stroke: C.rust, 'stroke-width': 2.2 }));
+    }
+    $(host).replaceChildren(svg);
+  }
+  function conceal(M) {
+    if (!M.con) return;
+    var P0 = RM.clamp01(M.p0 * M.fr), L0 = M.deaths * P0;   /* base for concealment charts: refuge already applied, if on */
+    var q = +S.thr, req = RM.requiredReduction(q, M.deaths, P0), pcts = [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']];
+    /* side by side */
+    var host = 'ch-cmp', W = width(host), H = 150, L = 150, R = 70, mx = Math.max(L0, M.lam, 1e-9), svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Expected identified finds: ' + num(L0) + ' with no concealment, ' + num(M.lam) + ' with it.' });
+    [['No concealment', L0, C.navy], ['With concealment', M.lam, C.rust]].forEach(function (b, i) {
+      var y = 14 + i * 62; svg.appendChild(el('text', { x: L - 8, y: y + 20, 'text-anchor': 'end', style: 'fill:' + C.spruce }, [b[0]]));
+      svg.appendChild(el('rect', { x: L, y: y, width: Math.max(2, (W - L - R) * b[1] / mx), height: 30, fill: b[2] }));
+      svg.appendChild(el('text', { x: L + (W - L - R) * b[1] / mx + 6, y: y + 14, style: 'fill:' + C.spruce + ';font-weight:600' }, [num(b[1]) + ' finds']));
+      svg.appendChild(el('text', { x: L + (W - L - R) * b[1] / mx + 6, y: y + 29 }, ['zero: ' + pzText(b[1])]));
+    });
+    $(host).replaceChildren(svg);
+    $('cmp-cap').textContent = 'Concealment hides ' + sig(M.C * 100, 3) + '% of deaths and cuts the recovery chance by ' + sig((1 - M.fc) * 100, 3) + '%, from ' + pct(P0) + ' to ' + pct(M.p) + ' per death.' + (M.ref ? ' Refuge is already applied to both bars.' : '') + (M.fc > 1 ? ' Here it raises the chance, because exposed remains are set to be easier to recover than ordinary ones.' : '');
+    /* swing */
+    var keys = S.cdet ? [['cA', 'Awareness of death'], ['cR', 'Retrieval'], ['cB', 'Deliberate disposal']] : [['cs', 'Share concealed']];
+    keys.push(['cE', 'Effectiveness']); if (S.cX > 0) keys.push(['cX', 'Later exposure']);
+    function pzWith(k, v) { var save = S[k]; S[k] = v; var r = RM.pZero(model().lam); S[k] = save; return r; }
+    var bars = keys.map(function (k) { return { name: k[1], a: pzWith(k[0], 0), b: pzWith(k[0], 100) }; }).sort(function (x, y) { return Math.abs(y.b - y.a) - Math.abs(x.b - x.a); });
+    var h2 = 'ch-swing', W2 = width(h2), L2 = 150, R2 = 14, rh = 30, H2 = bars.length * rh + 40, iw2 = W2 - L2 - R2, now = RM.pZero(M.lam);
+    var s2 = el('svg', { viewBox: '0 0 ' + W2 + ' ' + H2, role: 'img', 'aria-label': 'Swing in the chance of zero finds for each behavioral input. Largest: ' + bars[0].name + ', from ' + pct(Math.min(bars[0].a, bars[0].b)) + ' to ' + pct(Math.max(bars[0].a, bars[0].b)) + '.' });
+    pcts.forEach(function (t) { s2.appendChild(el('line', { x1: L2 + iw2 * t[0], x2: L2 + iw2 * t[0], y1: 4, y2: H2 - 34, stroke: C.rule })); s2.appendChild(el('text', { x: L2 + iw2 * t[0], y: H2 - 18, 'text-anchor': 'middle' }, [t[1]])); });
+    s2.appendChild(el('text', { x: L2 + iw2 / 2, y: H2 - 3, 'text-anchor': 'middle' }, ['chance of zero finds']));
+    bars.forEach(function (b, i) {
+      var lo = Math.min(b.a, b.b), hi = Math.max(b.a, b.b), y = 8 + i * rh, r = el('rect', { x: L2 + iw2 * lo, y: y, width: Math.max(2, iw2 * (hi - lo)), height: rh - 12, fill: C.navy });
+      r.appendChild(el('title', {}, [b.name + ': ' + pct(b.a) + ' at 0%, ' + pct(b.b) + ' at 100%'])); s2.appendChild(r);
+      s2.appendChild(el('text', { x: L2 - 8, y: y + 13, 'text-anchor': 'end', style: 'fill:' + C.spruce }, [b.name]));
+    });
+    s2.appendChild(el('line', { x1: L2 + iw2 * now, x2: L2 + iw2 * now, y1: 4, y2: H2 - 34, stroke: C.rust, 'stroke-width': 2 }));
+    $(h2).replaceChildren(s2);
+    /* heatmaps */
+    gridHeat('ch-ce', { xlab: 'share of deaths concealed', ylab: 'effectiveness', xt: pcts, yt: pcts, mark: [M.C, M.E],
+      lam: function (c, e) { return M.deaths * RM.effectiveP(P0, c, e, M.X, M.k); }, tip: function (c, e) { return Math.round(c * 100) + '% concealed, ' + Math.round(e * 100) + '% effective'; },
+      contour: req > 0 ? function (c) { return M.X < 1 ? 1 - (1 - req / c - M.X * M.k) / (1 - M.X) : -1; } : null,
+      aria: 'Grid of the chance of zero finds by share concealed and effectiveness. Your scenario: ' + pzText(M.lam) + '.' });
+    var S1 = M.m * RM.yearSum(M.g, S.years) * P0;
+    gridHeat('ch-pc', { xlab: 'successful concealment (cut in recovery chance)', ylab: 'population', xt: pcts, yt: [[0, '10'], [0.25, '100'], [0.5, '1,000'], [0.75, '10,000'], [1, '100,000']], mark: [1 - M.fc, (Math.log10(S.pop) - 1) / 4],
+      lam: function (x, y) { return Math.pow(10, 1 + 4 * y) * S1 * (1 - x); }, tip: function (x, y) { return 'Population ' + num(Math.pow(10, 1 + 4 * y)) + ', cut ' + Math.round(x * 100) + '%'; },
+      contour: S1 > 0 ? function (x) { return x < 1 ? (Math.log10(-Math.log(q) / (S1 * (1 - x))) - 1) / 4 : 2; } : null,
+      aria: 'Grid of the chance of zero finds by population and cut in recovery chance.' });
+    /* reverse table */
+    function show(v) { return v === 0 ? 'None' : v > 1 ? 'Out of reach' : sig(v * 100, 3) + '%'; }
+    function eNeed(rq) { if (rq <= 0) return 0; if (!(M.C > 0) || M.X >= 1) return Infinity; return Math.max(1e-12, (rq / M.C - M.X * (1 - M.k)) / (1 - M.X)); }
+    $('con-rev').tBodies[0].innerHTML = THR.map(function (t) {
+      var rq = RM.requiredReduction(t, M.deaths, P0), eEff = M.E * (1 - M.X) + (1 - M.k) * M.X, n99 = S1 > 0 ? -Math.log(t) / (0.01 * S1) : Infinity;
+      return '<tr' + (t === q ? ' style="font-weight:600"' : '') + '><td class="n">' + Math.round(t * 100) + '%</td><td class="n">' + (rq === 0 ? 'None' : sig(rq * 100, 3) + '%') + '</td><td class="n">' + show(RM.neededOther(rq, eEff)) + '</td><td class="n">' + show(eNeed(rq)) + '</td><td class="n">' + num(n99) + '</td></tr>';
+    }).join('');
+  }
+  function swingBars(host, keys, M) {
+    function pzWith(k, v) { var save = S[k]; S[k] = v; var r = RM.pZero(model().lam); S[k] = save; return r; }
+    var bars = keys.map(function (k) { return { name: k[1], a: pzWith(k[0], k[2]), b: pzWith(k[0], k[3]), lo: k[2], hi: k[3] }; }).sort(function (x, y) { return Math.abs(y.b - y.a) - Math.abs(x.b - x.a); });
+    var W = width(host), L = 190, R = 14, rh = 30, H = bars.length * rh + 40, iw = W - L - R, now = RM.pZero(M.lam), ticks = [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']];
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Swing in the chance of zero finds for each input. Largest: ' + bars[0].name + ', from ' + pct(Math.min(bars[0].a, bars[0].b)) + ' to ' + pct(Math.max(bars[0].a, bars[0].b)) + '.' });
+    ticks.forEach(function (tk) { svg.appendChild(el('line', { x1: L + iw * tk[0], x2: L + iw * tk[0], y1: 4, y2: H - 34, stroke: C.rule })); svg.appendChild(el('text', { x: L + iw * tk[0], y: H - 18, 'text-anchor': 'middle' }, [tk[1]])); });
+    svg.appendChild(el('text', { x: L + iw / 2, y: H - 3, 'text-anchor': 'middle' }, ['chance of zero finds']));
+    bars.forEach(function (b, i) {
+      var lo = Math.min(b.a, b.b), hi = Math.max(b.a, b.b), y = 8 + i * rh, r = el('rect', { x: L + iw * lo, y: y, width: Math.max(2, iw * (hi - lo)), height: rh - 12, fill: C.navy });
+      r.appendChild(el('title', {}, [b.name + ': ' + pct(b.a) + ' at ' + b.lo + '%, ' + pct(b.b) + ' at ' + b.hi + '%'])); svg.appendChild(r);
+      svg.appendChild(el('text', { x: L - 8, y: y + 13, 'text-anchor': 'end', style: 'fill:' + C.spruce }, [b.name]));
+    });
+    svg.appendChild(el('line', { x1: L + iw * now, x2: L + iw * now, y1: 4, y2: H - 34, stroke: C.rust, 'stroke-width': 2 }));
+    $(host).replaceChildren(svg);
+  }
+  function refuge(M) {
+    if (!M.ref) return;
+    var q = +S.thr, D = M.deaths, Pc = RM.clamp01(M.p0 * M.fc), pcts = [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']];
+    /* four scenarios */
+    var sc = [['No behavior effects', D * M.p0, C.navy], ['Refuge only', D * RM.clamp01(M.p0 * M.fr), C.rust], ['Concealment only' + (M.con ? '' : ' (off)'), D * Pc, C.moss], ['Both' + (M.con ? '' : ' (concealment off)'), M.lam, C.spruce]];
+    var host = 'ch-four', W = width(host), L = 190, R = 110, rh = 46, H = sc.length * rh + 6, mx = Math.max.apply(null, sc.map(function (s) { return s[1]; }).concat([1e-9]));
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Expected identified finds: ' + sc.map(function (s) { return s[0] + ' ' + num(s[1]); }).join(', ') + '.' });
+    sc.forEach(function (s, i) {
+      var y = 6 + i * rh, w = Math.max(2, (W - L - R) * s[1] / mx);
+      svg.appendChild(el('text', { x: L - 8, y: y + 20, 'text-anchor': 'end', style: 'fill:' + C.spruce }, [s[0]]));
+      svg.appendChild(el('rect', { x: L, y: y, width: w, height: 30, fill: s[2] }));
+      svg.appendChild(el('text', { x: L + w + 6, y: y + 14, style: 'fill:' + C.spruce + ';font-weight:600' }, [num(s[1]) + ' finds']));
+      svg.appendChild(el('text', { x: L + w + 6, y: y + 29 }, ['zero: ' + pzText(s[1])]));
+    });
+    $(host).replaceChildren(svg);
+    $('four-cap').textContent = sig(M.F * 100, 3) + '% of deaths happen in a refuge, where the recovery chance is ' + (M.Er >= 0 ? 'cut by ' + sig(M.Er * 100, 3) + '%' : 'raised by ' + sig(-M.Er * 100, 3) + '%') + '. Altogether the recovery chance goes from ' + pct(M.p0) + ' to ' + pct(M.p) + ' per death' + (M.pathMode ? ', using the four pathways.' : M.con ? ', multiplying the two effects.' : '.');
+    /* pathway diagram */
+    var h2 = 'ch-path', W2 = width(h2), leaves = M.con ? [0, 1, 2, 3] : [0, 2], rowH = 50, H2 = Math.max(leaves.length * rowH + 10, 130), bw = Math.min(170, W2 * 0.31), x1 = 2, x2 = (W2 - bw) / 2, x3 = W2 - bw - 2;
+    var s2 = el('svg', { viewBox: '0 0 ' + W2 + ' ' + H2, role: 'img', 'aria-label': 'Deaths split by refuge and concealment: ' + leaves.map(function (i) { return ['outside and not concealed', 'outside and concealed', 'inside and not concealed', 'inside and concealed'][i] + ' ' + num(D * M.pw.probs[i]) + ' deaths, ' + num(D * M.pw.probs[i] * M.pw.det[i] * M.p0) + ' identified'; }).join('; ') + '.' });
+    function box(x, y, a, b, fill) { s2.appendChild(el('rect', { x: x, y: y - 19, width: bw, height: 38, fill: fill || '#fff', stroke: C.moss })); s2.appendChild(el('text', { x: x + 6, y: y - 4, style: 'fill:' + C.spruce + ';font-weight:600;font-size:11.5px' }, [a])); s2.appendChild(el('text', { x: x + 6, y: y + 11, style: 'font-size:11.5px' }, [b])); }
+    function link(xa, ya, xb, yb) { s2.appendChild(el('path', { d: 'M' + xa + ' ' + ya + ' C' + (xa + xb) / 2 + ' ' + ya + ' ' + (xa + xb) / 2 + ' ' + yb + ' ' + xb + ' ' + yb, fill: 'none', stroke: C.moss, 'stroke-width': 1.2 })); }
+    var per = leaves.length / 2, yOut = 5 + rowH * per / 2, yIn = 5 + rowH * per + rowH * per / 2, yAll = H2 / 2;
+    link(x1 + bw, yAll, x2, yOut); link(x1 + bw, yAll, x2, yIn);
+    box(x1, yAll, 'All deaths', num(D)); box(x2, yOut, 'Outside a refuge', num(D * (M.pw.probs[0] + M.pw.probs[1]))); box(x2, yIn, 'Inside a refuge', num(D * (M.pw.probs[2] + M.pw.probs[3])));
+    leaves.forEach(function (i, n) { var y = 5 + rowH * n + rowH / 2; link(x2 + bw, i < 2 ? yOut : yIn, x3, y);
+      box(x3, y, (M.con ? (i % 2 ? 'Concealed: ' : 'Not concealed: ') : '') + num(D * M.pw.probs[i]), 'identified: ' + num(D * M.pw.probs[i] * M.pw.det[i] * M.p0), i % 2 || i > 1 ? C.pale : '#fff'); });
+    $(h2).replaceChildren(s2);
+    /* heatmaps */
+    var req = RM.requiredReduction(q, D, Pc), erc = Math.max(0, Math.min(1, M.Er));
+    gridHeat('ch-fe', { xlab: 'refuge frequency', ylab: 'refuge effectiveness', xt: pcts, yt: pcts, mark: [M.F, erc],
+      lam: function (f, e) { return D * Pc * (1 - f * e); }, tip: function (f, e) { return Math.round(f * 100) + '% in refuges, ' + Math.round(e * 100) + '% effective'; },
+      contour: req > 0 ? function (f) { return req / f; } : null, aria: 'Grid of the chance of zero finds by refuge frequency and effectiveness. Your scenario: ' + pzText(M.lam) + '.' });
+    var S1 = M.m * RM.yearSum(M.g, S.years) * Pc;
+    gridHeat('ch-pf', { xlab: 'refuge frequency', ylab: 'population', xt: pcts, yt: [[0, '10'], [0.25, '100'], [0.5, '1,000'], [0.75, '10,000'], [1, '100,000']], mark: [M.F, (Math.log10(S.pop) - 1) / 4],
+      lam: function (x, y) { return Math.pow(10, 1 + 4 * y) * S1 * Math.max(0, 1 - x * M.Er); }, tip: function (x, y) { return 'Population ' + num(Math.pow(10, 1 + 4 * y)) + ', ' + Math.round(x * 100) + '% in refuges'; },
+      contour: S1 > 0 ? function (x) { var d = 1 - x * M.Er; return d > 0 ? (Math.log10(-Math.log(q) / (S1 * d)) - 1) / 4 : 2; } : null, aria: 'Grid of the chance of zero finds by population and refuge frequency.' });
+    /* cause breakdown */
+    document.querySelectorAll('.ref-cause-only').forEach(function (e) { e.style.display = M.cause ? '' : 'none'; });
+    if (M.cause) {
+      var h3 = 'ch-cause', W3 = width(h3), L3 = 150, R3 = 124, r3 = 26, H3 = CAUSES.length * r3 + 4, mw = Math.max.apply(null, M.cause.w.concat([1e-9]));
+      var s3 = el('svg', { viewBox: '0 0 ' + W3 + ' ' + H3, role: 'img', 'aria-label': 'Share of deaths by cause and the part reaching a refuge. Overall ' + sig(M.F * 100, 3) + '% of deaths reach a refuge.' });
+      CAUSES.forEach(function (name, i) {
+        var y = 4 + i * r3, full = (W3 - L3 - R3) * M.cause.w[i] / mw, part = full * M.cause.Fi[i];
+        s3.appendChild(el('text', { x: L3 - 8, y: y + 14, 'text-anchor': 'end', style: 'fill:' + C.spruce }, [name]));
+        s3.appendChild(el('rect', { x: L3, y: y, width: Math.max(0, full), height: r3 - 8, fill: C.navy })); s3.appendChild(el('rect', { x: L3, y: y, width: Math.max(0, part), height: r3 - 8, fill: C.rust }));
+        s3.appendChild(el('text', { x: L3 + full + 6, y: y + 14 }, [sig(M.cause.w[i] * 100, 3) + '%, ' + sig(M.cause.Fi[i] * 100, 2) + '% reach']));
+      });
+      $(h3).replaceChildren(s3);
+    }
+    /* swing */
+    var keys = []; if (!S.rmode) { keys.push(['rF', 'Refuge frequency', 0, 100]); if (!S.renv) keys.push(['rE', 'Refuge effectiveness', 0, 100]); }
+    if (M.pathMode) keys.push(['rin', 'Concealment inside refuges', 0, 200], ['riota', 'Recovery when both apply', 0, 200]);
+    if (M.con) { keys.push(['cE', 'Concealment effectiveness', 0, 100]); if (!S.cdet) keys.push(['cs', 'Share concealed', 0, 100]); }
+    if (keys.length) swingBars('ch-rswing', keys, M); else $('ch-rswing').replaceChildren(document.createTextNode('In the cause-of-death model the inputs are the table values. Change a row to see its effect.'));
+    /* reverse */
+    function show(v) { return v === 0 ? 'None' : v > 1 ? 'Out of reach' : sig(v * 100, 3) + '%'; }
+    $('ref-rev').tBodies[0].innerHTML = THR.map(function (th) {
+      var r0 = RM.requiredReduction(th, D, M.p0), r1x = RM.requiredReduction(th, D, Pc);
+      return '<tr' + (th === q ? ' style="font-weight:600"' : '') + '><td class="n">' + Math.round(th * 100) + '%</td><td class="n">' + (r0 === 0 ? 'None' : sig(r0 * 100, 3) + '%') + '</td><td class="n">' + show(RM.neededOther(r0, M.Er)) + '</td><td class="n">' + show(RM.neededOther(r0, M.F)) + '</td><td class="n">' + (M.con ? show(RM.neededOther(r1x, M.Er)) : 'Concealment off') + '</td></tr>';
+    }).join('');
+  }
   function dots(M) {
     var svg = $('dots'), pz = RM.pZero(M.lam), k = Math.round(pz * 1000), cols = 50, rows = 20, kids = [];
     for (var i = 0; i < 1000; i++) kids.push(el('circle', { cx: 4 + (i % cols) * 8, cy: 4 + Math.floor(i / cols) * 5, r: 1.7, fill: i < k ? C.rust : C.rule }));
@@ -679,24 +1224,42 @@ var RM = (function () {
 
   function funnel(M) {
     var rows = [['Deaths', M.deaths]];
-    if (M.st) { var v = M.deaths; STAGES.forEach(function (s, i) { v *= M.st[i]; rows.push([s[1], v]); }); }
+    if (M.ref) {
+      var PL = ['Outside a refuge, not concealed', 'Outside a refuge, concealed', 'Inside a refuge, not concealed', 'Inside a refuge, concealed'];
+      [[0, 1, 'Died outside a refuge'], [2, 3, 'Died inside a refuge']].forEach(function (grp) {
+        rows.push([grp[2]], ['Deaths', M.deaths * (M.pw.probs[grp[0]] + M.pw.probs[grp[1]]), 1]);
+        grp.slice(0, 2).forEach(function (i) { if (!M.con && (i === 1 || i === 3)) return;
+          if (M.con) rows.push([i % 2 ? 'Then concealed' : 'Not concealed', M.deaths * M.pw.probs[i], 1]);
+          rows.push([M.con ? 'Identified, ' + (i % 2 ? 'concealed' : 'not concealed') : 'Identified from this path', Math.min(M.deaths * M.pw.probs[i], M.deaths * M.pw.probs[i] * M.pw.det[i] * M.p0), 1]); });
+      });
+      rows.push(['All paths'], ['Identified remains in total', M.lam]);
+    } else if (M.con) {
+      if (S.cdet) rows.push(['Others become aware', M.deaths * M.A, 1], ['Body retrieved', M.deaths * M.A * M.R, 1], ['Deliberately disposed of', M.deaths * M.C, 1]);
+      var dc = M.deaths * M.C, du = M.deaths * (1 - M.C), inner = (1 - M.X) * (1 - M.E) + M.X * M.k;
+      rows.push(['Concealed path'], ['Concealed deaths', dc, 1], ['Stay hidden', dc * (1 - M.X), 1], ['Exposed later', dc * M.X, 1], ['Identified from this path', Math.min(dc, dc * inner * M.p0), 1]);
+      rows.push(['Unconcealed path'], ['Deaths not concealed', du, 1]);
+      if (M.st) { var w = du; STAGES.forEach(function (s, i) { w *= M.st[i]; rows.push([s[1], w, 1]); }); } else rows.push(['Identified from this path', du * M.p0, 1]);
+      rows.push(['Both paths'], ['Identified remains in total', M.lam]);
+    } else if (M.st) { var v = M.deaths; STAGES.forEach(function (s, i) { v *= M.st[i]; rows.push([s[1], v]); }); }
     else rows.push(['Identified remains', M.lam]);
     var top = Math.max(M.deaths, 1), floor = 1e-4, span = Math.log10(top / floor);
     $('funnel').innerHTML = rows.map(function (r) {
+      if (r.length === 1) return '<div class="head">' + r[0] + '</div>';
       var w = r[1] > 0 ? Math.max(0.5, 100 * Math.log10(Math.max(r[1], floor) / floor) / span) : 0;
-      return '<div class="row"><span>' + r[0] + '</span><span><span class="bar" style="display:block;width:' + w.toFixed(1) + '%"></span></span><span class="v">' + num(r[1]) + '</span></div>';
+      return '<div class="row' + (r[2] ? ' sub' : '') + '"><span>' + r[0] + '</span><span><span class="bar" style="display:block;width:' + w.toFixed(1) + '%"></span></span><span class="v">' + num(r[1]) + '</span></div>';
     }).join('');
   }
 
+  var THR = [0.95, 0.75, 0.5, 0.25, 0.1, 0.05, 0.01];
   function reverse(M) {
     var q = +S.thr, K = RM.maxExpected(q), pm = RM.maxRecoveryProb(q, M.deaths), nb = RM.populationBound(q, M.m, M.g, S.years, M.p), yb = RM.yearsBound(q, S.pop, M.m, M.g, M.p);
     var qt = Math.round(q * 100) + '%';
     var rows = [
-      ['With this population, death rate and period, how low must the recovery chance be?', pct(pm), 'At most one identified find per ' + num(1 / pm) + ' deaths. Your setting is ' + pct(M.p) + (M.p <= pm ? ', which is inside the bound.' : ', which is above it.')],
+      ['With this population, death rate and period, how low must the ' + (M.con ? 'effective ' : '') + 'recovery chance be?', pct(pm), 'At most one identified find per ' + num(1 / pm) + ' deaths. Your setting is ' + pct(M.p) + (M.p <= pm ? ', which is inside the bound.' : ', which is above it.')],
       ['With this recovery chance, how large could the population be?', num(nb), 'Your setting is ' + num(S.pop) + (S.pop <= nb ? ', inside the bound.' : ', above it.')],
       ['With this population and recovery chance, how many years could pass?', isFinite(yb) ? num(yb) + ' yr' : 'no limit', isFinite(yb) ? 'Your setting is ' + S.years + ' years' + (S.years <= yb ? ', inside the bound.' : ', beyond it.') : 'The population shrinks too fast to ever reach the bound.']];
     $('rev-table').tBodies[0].innerHTML = rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="n"><strong>' + r[1] + '</strong></td><td>' + r[2] + '</td></tr>'; }).join('');
-    $('rev-all').tBodies[0].innerHTML = [0.5, 0.1, 0.05, 0.01].map(function (t) {
+    $('rev-all').tBodies[0].innerHTML = THR.map(function (t) {
       var p = RM.maxRecoveryProb(t, M.deaths);
       return '<tr' + (t === q ? ' style="font-weight:600"' : '') + '><td class="n">' + Math.round(t * 100) + '%</td><td class="n">' + sig(RM.maxExpected(t), 3) + '</td><td class="n">' + pct(p) + '</td><td class="n">' + num(1 / p) + '</td><td class="n">' + num(RM.populationBound(t, M.m, M.g, S.years, M.p)) + '</td></tr>';
     }).join('');
@@ -711,8 +1274,17 @@ var RM = (function () {
       { key: 'mort', name: 'Mortality', label: 'Yearly death rate, %', lo: M.m * 50, hi: Math.min(100, M.m * 200), scale: 0.01 },
       { key: 'growth', name: 'Growth', label: 'Yearly growth, %', lo: S.growth - 0.5, hi: S.growth + 0.5, scale: 0.01 }];
     function pr(key, name, label, v, f) { return { key: key, name: name, label: label + ', %', lo: v * 100 / f, hi: Math.min(100, v * 100 * f), log: true, scale: 0.01 }; }
+    function br(key, name, v, on) { return { key: key, name: name, label: name + ', %', lo: on ? Math.max(0, v - 20) : v, hi: on ? Math.min(100, v + 20) : v, scale: 0.01 }; }
+    if (M.con) {
+      if (S.cdet) defs.push(br('bA', 'Awareness of death', S.cA, 1), br('bR', 'Retrieval', S.cR, 1), br('bB', 'Deliberate disposal', S.cB, 1)); else defs.push(br('bC', 'Share concealed', S.cs, 1));
+      defs.push(br('bE', 'Concealment effectiveness', S.cE, 1), br('bX', 'Later exposure', S.cX, S.cX > 0));
+    }
+    if (M.ref) {
+      if (S.rmode) defs.push({ key: 'fmF', name: 'Shelter-seeking multiplier', label: 'Shelter-seeking, × table values', lo: 0.5, hi: 1.5, scale: 1 }, { key: 'fmE', name: 'Refuge effect multiplier', label: 'Refuge effect, × table values', lo: 0.5, hi: 1.5, scale: 1 });
+      else defs.push(br('fF', 'Refuge frequency', M.F * 100, 1), br('fE', 'Refuge effectiveness', Math.max(0, M.Er * 100), 1));
+    }
     if (M.st) defs.push(pr('pres', 'Remains preservation', 'Remains last (stage 2)', M.st[1], 2), pr('disc', 'Human discovery', 'Person finds them (stage 3)', M.st[2], 2), pr('ident', 'Scientific identification', 'Firm identification (stage 7)', M.st[6], 2));
-    else defs.push(pr('p', 'Recovery chance', 'Recovery chance per death', M.p, 10));
+    else defs.push(pr('p', 'Recovery chance', 'Recovery chance per death' + (M.con ? ' before concealment' : ''), M.p0, 10));
     return defs;
   }
   var RV = {};
@@ -736,11 +1308,18 @@ var RM = (function () {
       var fixed = M.st[0] * M.st[3] * M.st[4] * M.st[5];
       factors = [by.pres, by.disc, by.ident, { name: 'Other stages (fixed)', lo: fixed, hi: fixed }];
     } else factors = [by.p];
-    return { pop: by.pop, mort: by.mort, growth: by.growth, years: S.years, factors: factors };
+    var behav = null;
+    if (M.con || M.ref) {
+      var Tc = grid('cz');
+      behav = RM.makeBehav({ con: M.con ? { detailed: !!S.cdet, A: by.bA, R: by.bR, B: by.bB, C: by.bC, E: by.bE, X: by.bX, k: M.k } : null,
+        ref: M.ref ? (S.rmode ? { mode: 'cause', w: col(Tc, 0, 0.01), warn: col(Tc, 1, 0.01), att: col(Tc, 2, 0.01), reach: col(Tc, 3, 0.01), red: col(Tc, 4, 0.01), mulF: by.fmF, mulE: by.fmE, jitter: S.rjit ? 0.5 : 0 } : { mode: 'simple', F: by.fF, Er: by.fE }) : null,
+        rin: M.pathMode ? S.rin / 100 : 1, iota: M.pathMode ? S.riota / 100 : 1, groups: S.grp ? Math.max(2, Math.round(S.grpn)) : 1 });
+    }
+    return { pop: by.pop, mort: by.mort, growth: by.growth, years: S.years, factors: factors, behav: behav };
   }
   function drawTornado(M) {
     if (!S.adv) return;
-    var t = RM.tornado(simConfig(M)), host = 'ch-tor', W = width(host), rowH = 30, L = 150, R = 16, T = 8, B = 36, H = T + B + rowH * Math.max(1, t.bars.length), iw = W - L - R;
+    var t = RM.tornado(simConfig(M)), host = 'ch-tor', W = width(host), rowH = 30, L = 176, R = 16, T = 8, B = 36, H = T + B + rowH * Math.max(1, t.bars.length), iw = W - L - R;
     var vals = [t.base].concat.apply([t.base], t.bars.map(function (b) { return [b.lo, b.hi]; })).filter(function (v) { return v > 0; });
     var a = Math.floor(Math.log10(Math.min.apply(null, vals))), b = Math.ceil(Math.log10(Math.max.apply(null, vals))); if (a === b) b = a + 1;
     function X(v) { return L + iw * (Math.log10(Math.max(v, Math.pow(10, a))) - a) / (b - a); }
@@ -789,10 +1368,28 @@ var RM = (function () {
   function rowsOut(M) {
     var rows = [['item', 'value', 'kind'], ['Population size', S.pop, 'assumption'], ['Observation period (years)', S.years, 'assumption'],
       ['Yearly death rate', M.m, S.mm === 'life' ? 'derived from life expectancy ' + S.life + ' yr' : 'assumption'], ['Yearly growth', M.g, 'assumption'], ['Range (sq mi)', S.range, 'assumption, display only'],
-      ['Recovery chance per death', M.p, M.st ? 'product of seven stages' : 'assumption']];
+      ['Recovery chance per death' + (M.con ? ' before concealment' : ''), M.p0, M.st ? 'product of seven stages' : 'assumption']];
+    if (M.con) {
+      if (S.cdet) rows.push(['Awareness of death', M.A, 'assumption, hypothetical'], ['Retrieval of the body', M.R, 'assumption, hypothetical'], ['Deliberate disposal', M.B, 'assumption, hypothetical']);
+      rows.push(['Share of deaths concealed', M.C, S.cdet ? 'derived: awareness x retrieval x disposal' : 'assumption, hypothetical'], ['Concealment effectiveness', M.E, 'assumption, hypothetical'], ['Later exposure', M.X, 'assumption, hypothetical'], ['Recovery after exposure, relative to baseline', M.k, 'assumption, hypothetical'],
+        ['Cut in recovery chance from concealment', 1 - M.fc, 'derived'], ['Expected concealed deaths', M.deaths * M.C, 'result'], ['Expected identified remains with no concealment', M.lam0, 'result'], ['Chance of zero finds with no concealment', RM.pZero(M.lam0), 'result']);
+    }
     if (M.st) STAGES.forEach(function (s, i) { rows.push(['Stage ' + (i + 1) + ': ' + s[1], M.st[i], 'assumption (after multipliers)']); });
     rows.push(['Expected deaths', M.deaths, 'result'], ['Expected identified remains', M.lam, 'result'], ['Chance of zero finds', RM.pZero(M.lam), 'result'], ['log10 chance of zero finds', RM.log10PZero(M.lam), 'result'], ['Chance of at least one find', RM.pAny(M.lam), 'result']);
-    [0.5, 0.1, 0.05, 0.01].forEach(function (t) { rows.push(['Highest recovery chance for zero finds to have chance ' + t, RM.maxRecoveryProb(t, M.deaths), 'bound'], ['Largest population for zero finds to have chance ' + t, RM.populationBound(t, M.m, M.g, S.years, M.p), 'bound']); });
+    if (M.ref) {
+      rows.push(['Refuge model', S.rmode ? 'by cause of death' : (S.renv ? 'simple, effectiveness from refuge types' : 'simple'), 'setting'], ['Refuge frequency', M.F, S.rmode ? 'derived from the cause table' : 'assumption, hypothetical'], ['Refuge effectiveness (cut in recovery chance)', M.Er, (S.rmode || S.renv) ? 'derived' : 'assumption, hypothetical'], ['Cut in recovery chance from refuge', 1 - M.fr, 'derived']);
+      if (S.rmode) grid('cz').forEach(function (r, i) { rows.push(['Cause: ' + CAUSES[i] + ' (share, warning, attempt, reach, cut; %)', r.join(' / '), 'assumption, illustrative']); });
+      if (!S.rmode && S.renv) grid('ez').forEach(function (r, i) { rows.push(['Refuge type: ' + REFS[i] + ' (share, discovery, preservation; %)', r.join(' / '), 'assumption, illustrative']); });
+      if (M.warn) rows.push(['Warning', M.warn, 'check']);
+      ['Outside a refuge, not concealed', 'Outside a refuge, concealed', 'Inside a refuge, not concealed', 'Inside a refuge, concealed'].forEach(function (n, i) { rows.push(['Pathway share: ' + n, M.pw.probs[i], 'derived'], ['Pathway expected identified: ' + n, M.deaths * M.pw.probs[i] * M.pw.det[i] * M.p0, 'result']); });
+      rows.push(['How refuge and concealment combine', M.pathMode ? 'four pathways (inside-refuge concealment ' + S.rin + '%, both-apply recovery ' + S.riota + '%)' : 'multiplied', 'setting'],
+        ['Expected identified remains, refuge only', M.deaths * RM.clamp01(M.p0 * M.fr), 'result'], ['Expected identified remains, concealment only', M.deaths * RM.clamp01(M.p0 * M.fc), 'result']);
+    }
+    if (M.con || M.ref) rows.push(['Total cut in recovery chance from behavior', 1 - M.f, 'derived'], ['Effective recovery chance per death', M.p, 'derived']);
+    THR.forEach(function (t) {
+      rows.push(['Highest recovery chance for zero finds to have chance ' + t, RM.maxRecoveryProb(t, M.deaths), 'bound'], ['Largest population for zero finds to have chance ' + t, RM.populationBound(t, M.m, M.g, S.years, M.p), 'bound']);
+      if (M.con || M.ref) rows.push(['Cut in recovery chance needed for zero finds to have chance ' + t, RM.requiredReduction(t, M.deaths, M.p0), 'bound']);
+    });
     if (lastSim) rows.push(['Simulation: chance of zero finds', lastSim.pZeroAnalytic, 'simulation, ' + lastSim.n + ' runs, seed ' + lastSim.seed], ['Simulation: median deaths', lastSim.deaths.median, 'simulation'], ['Simulation: median finds', lastSim.rec.median, 'simulation'], ['Simulation: finds 2.5%', lastSim.rec.lo, 'simulation'], ['Simulation: finds 97.5%', lastSim.rec.hi, 'simulation']);
     return rows;
   }
@@ -818,13 +1415,31 @@ var RM = (function () {
       var i = kv.indexOf('='); if (i < 1) return; var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
       if (!(k in DEF)) return;
       if (k === 'mm') { if (v === 'rate' || v === 'life') S.mm = v; return; }
+      if (k === 'cz' || k === 'ez') { if (/^[0-9.,;\-]+$/.test(v) && v.split(';').length === 8) S[k] = v; return; }
       var n = parseFloat(v); if (isFinite(n)) S[k] = n;
     });
   }
 
   function render() {
     var M = model();
-    document.body.classList.toggle('adv', !!S.adv);
+    document.body.classList.toggle('adv', !!S.adv); document.body.classList.toggle('con', !!S.con); document.body.classList.toggle('ref', !!S.ref);
+    $('ref-on').checked = !!S.ref; $('ref-body').style.display = S.ref ? '' : 'none';
+    document.querySelectorAll('input[name=rmode]').forEach(function (r) { r.checked = (+r.value) === (S.rmode ? 1 : 0); });
+    document.querySelectorAll('input[name=rint]').forEach(function (r) { r.checked = (+r.value) === (S.rint ? 1 : 0); });
+    $('ref-simple').style.display = S.rmode ? 'none' : ''; $('ref-cause').style.display = S.rmode ? '' : 'none';
+    $('renv-on').checked = !!S.renv; $('env-wrap').style.display = S.renv ? '' : 'none'; CT.rE.wrap.classList.toggle('off', !!S.renv); CT.rE.r.disabled = CT.rE.n.disabled = !!S.renv;
+    $('ref-int').style.display = (S.ref && S.con) ? '' : 'none'; CT.rin.wrap.style.display = CT.riota.wrap.style.display = S.rint ? '' : 'none';
+    syncGrid('cz'); syncGrid('ez'); $('jit-on').checked = !!S.rjit;
+    $('cause-sum').textContent = M.cause ? 'Shares add to ' + sig(M.cause.sum * 100, 4) + '%.' + (M.cause.ok ? '' : ' They must add to 100%.') : ''; $('cause-sum').className = 'note' + (M.cause && !M.cause.ok ? ' warnmsg' : '');
+    $('env-sum').textContent = M.envr ? 'Shares add to ' + sig(M.envr.sum * 100, 4) + '%.' + (M.envr.ok ? '' : ' They must add to 100%.') + ' Effectiveness from this mix: ' + sig(M.envr.Er * 100, 3) + '%.' : ''; $('env-sum').className = 'note' + (M.envr && !M.envr.ok ? ' warnmsg' : '');
+    $('ref-derived').textContent = S.ref ? 'In effect: ' + sig(M.F * 100, 3) + '% of deaths in a refuge, recovery chance there ' + (M.Er >= 0 ? 'cut by ' + sig(M.Er * 100, 3) + '%.' : 'raised by ' + sig(-M.Er * 100, 3) + '%.') : '';
+    $('r-warn').textContent = M.warn; $('r-warn').style.display = M.warn ? '' : 'none';
+    $('con-on').checked = !!S.con; $('con-body').style.display = S.con ? '' : 'none';
+    document.querySelectorAll('input[name=cdet]').forEach(function (r) { r.checked = (+r.value) === (S.cdet ? 1 : 0); });
+    CT.cs.wrap.style.display = S.cdet ? 'none' : ''; ['cA', 'cR', 'cB'].forEach(function (k) { CT[k].wrap.style.display = S.cdet ? '' : 'none'; });
+    CT.ck.wrap.style.display = S.cX > 0 ? '' : 'none';
+    $('con-derived').textContent = S.cdet ? 'Share of deaths concealed: ' + sig(M.C * 100, 3) + '% (awareness × retrieval × disposal).' : '';
+    $('grp-on').checked = !!S.grp; $('grp-n').value = S.grpn; $('grp-n').disabled = !S.grp;
     $('mode-basic').setAttribute('aria-pressed', String(!S.adv)); $('mode-adv').setAttribute('aria-pressed', String(!!S.adv));
     Object.keys(CT).forEach(function (k) { CT[k].show(); });
     var life = S.mm === 'life'; CT.mort.wrap.style.display = life ? 'none' : ''; CT.life.wrap.style.display = life ? '' : 'none';
@@ -843,11 +1458,12 @@ var RM = (function () {
       oi ? 'If these assumptions were true, going ' + S.years + ' years with nothing identified would happen ' + oi + ' times. That is a strike against this set of assumptions.' :
         'If these assumptions were true, going ' + S.years + ' years with nothing identified would be ordinary. That fits a rare, hard-to-find animal and it fits no animal at all.';
     $('r-deaths').textContent = num(M.deaths); $('r-p').textContent = pct(M.p) + (M.p > 0 ? ' (1 in ' + num(1 / M.p) + ')' : ''); $('r-lam').textContent = num(M.lam); $('r-pany').textContent = pct(RM.pAny(M.lam));
-    dots(M); funnel(M); reverse(M);
+    $('r-p0').textContent = pct(M.p0); $('r-nc').textContent = pzText(M.lam0);
+    dots(M); funnel(M); reverse(M); conceal(M); refuge(M);
     var Y = S.years;
     lineChart('ch-pop', { xmax: Y, series: [{ name: 'Population', y: M.ser.map(function (r) { return r.pop; }), color: C.navy }], aria: 'Population by year, from ' + num(M.ser[0].pop) + ' to ' + num(M.ser[Y - 1].pop) + '.' });
     lineChart('ch-deaths', { xmax: Y, series: [{ name: 'running total', y: M.ser.map(function (r) { return r.cumDeaths; }), color: C.navy }, { name: 'each year', y: M.ser.map(function (r) { return r.deaths; }), color: C.rust, dash: '5 4' }], aria: 'Deaths each year and running total, reaching ' + num(M.deaths) + '.' });
-    lineChart('ch-cum', { xmax: Y, ymax: 1, yfmt: function (v) { return Math.round(v * 100) + '%'; }, series: [{ name: 'At least one find', y: M.ser.map(function (r) { return RM.pAny(r.cumDeaths * M.p); }), color: C.rust }], aria: 'Chance of at least one identified find by each year, reaching ' + pct(RM.pAny(M.lam)) + '.' });
+    lineChart('ch-cum', { xmax: Y, ymax: 1, legendBottom: true, yfmt: function (v) { return Math.round(v * 100) + '%'; }, series: [{ name: (M.con || M.ref) ? 'with behavior effects' : 'At least one find', y: M.ser.map(function (r) { return RM.pAny(r.cumDeaths * M.p); }), color: C.rust }].concat((M.con || M.ref) ? [{ name: 'without them', y: M.ser.map(function (r) { return RM.pAny(r.cumDeaths * M.p0); }), color: C.navy, dash: '5 4' }] : []), aria: 'Chance of at least one identified find by each year, reaching ' + pct(RM.pAny(M.lam)) + '.' });
     heat(M);
     if (S.adv) { drawRanges(M); drawTornado(M); }
     textOut(M);
@@ -856,6 +1472,17 @@ var RM = (function () {
   $('mode-basic').addEventListener('click', function () { S.adv = 0; render(); });
   $('mode-adv').addEventListener('click', function () { S.adv = 1; render(); });
   document.querySelectorAll('input[name=mm]').forEach(function (r) { r.addEventListener('change', function () { S.mm = r.value; render(); }); });
+  $('ref-on').addEventListener('change', function (e) { S.ref = e.target.checked ? 1 : 0; render(); });
+  document.querySelectorAll('input[name=rmode]').forEach(function (r) { r.addEventListener('change', function () { S.rmode = +r.value; render(); }); });
+  document.querySelectorAll('input[name=rint]').forEach(function (r) { r.addEventListener('change', function () { S.rint = +r.value; render(); }); });
+  $('renv-on').addEventListener('change', function (e) { S.renv = e.target.checked ? 1 : 0; render(); });
+  $('jit-on').addEventListener('change', function (e) { S.rjit = e.target.checked ? 1 : 0; render(); });
+  $('cause-scale').addEventListener('click', function () { var T = grid('cz'), s = 0; T.forEach(function (r) { s += Math.max(0, r[0] || 0); }); if (!(s > 0)) return;
+    S.cz = T.map(function (r) { r[0] = Math.round(Math.max(0, r[0] || 0) / s * 10000) / 100; return r.join(','); }).join(';'); render(); });
+  $('con-on').addEventListener('change', function (e) { S.con = e.target.checked ? 1 : 0; render(); });
+  document.querySelectorAll('input[name=cdet]').forEach(function (r) { r.addEventListener('change', function () { S.cdet = +r.value; render(); }); });
+  $('grp-on').addEventListener('change', function (e) { S.grp = e.target.checked ? 1 : 0; render(); });
+  $('grp-n').addEventListener('change', function (e) { var n = parseInt(e.target.value, 10); S.grpn = isFinite(n) ? Math.min(500, Math.max(2, n)) : 8; render(); });
   $('use-stages').addEventListener('change', function (e) { S.stages = e.target.checked ? 1 : 0; render(); });
   $('env').addEventListener('change', function (e) { S.env = +e.target.value; render(); });
   $('thr').addEventListener('change', function (e) { S.thr = +e.target.value; render(); });
