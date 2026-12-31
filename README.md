@@ -94,6 +94,15 @@ of the paper. The math is in `scripts/missing_remains_math.js`; `node scripts/mi
 The reference table of real-animal values links each value to its source. The page is built by pasting the math
 file into the page's first script block.
 
+## The report map (added December 31, 2026)
+
+`docs/map.html` is a public map of the mapped BFRO reports, live at https://bigfoot.erikbilicki.com/map.html.
+`docs/data/bfro_points.json` holds report number, position, event year, class, state, county and season for 4,045
+reports, and no report text. Event years are taken from each report's BFRO page where the page gives one.
+`docs/data/recent.json` holds 40 newer reports found by web search, with summaries written by Claude. NAWAC reports
+are left out of both files. `docs/vendor/leaflet` is Leaflet 1.9.4 under its BSD 2-Clause license. Map tiles come from
+OpenStreetMap. State outlines are from Natural Earth.
+
 ## Version 0.9 (December 31, 2026)
 
 Added after a fourth AI review, of version 0.8. Details are in Supplement S19.
