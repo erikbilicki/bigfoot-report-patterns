@@ -149,4 +149,12 @@ for layer, year in FIA_YEARS.items():
 step("10. Missouri confirmed mountain lion records", lambda: arcgis(MO, "agency/mo_mountain_lion_confirmed.csv"))
 for k in (5269, 5270, 5271, 5272, 5280):
     step("11. North Carolina bear harvest table %d" % k, lambda k=k: save("agency/nc_%d.pdf" % k, "https://www.ncwildlife.gov/media/%d/download" % k))
+def gap_range():
+    meta = json.loads(get("https://www.sciencebase.gov/catalog/item/59f5e250e4b063d5d307dde5?format=json"))
+    url = next(x["url"] for x in meta["files"] if x["name"].endswith("Range_2001v1.zip"))
+    return save("gap/mABBEx_CONUS_Range_2001v1.zip", url)
+
+
+step("12. USGS GAP black bear range (unzip before use)", gap_range)
+step("13. Annual NLCD 2021 land cover raster, 1.4 GB (unzip before use)", lambda: save("nlcd/Annual_NLCD_LndCov_2021_CU_C1V1.zip", "https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_LndCov_2021_CU_C1V1.zip"))
 print("Done. See DATA.md for the three inputs that are not fetched here.")

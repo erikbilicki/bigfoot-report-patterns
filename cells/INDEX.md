@@ -119,3 +119,23 @@ Code of each analysis cell, in the order it ran, without its output. Paths are t
 | 113.py | Compositional land cover model, wider duplicate candidates between the two databases, and package versions | succeeded |
 | 114.py | Agreement between the two databases after adding the duplicates found by the wider search and manual review | succeeded |
 | 115.py | Full spatial model, second run: intrinsic CAR neighbor effect by MCMC with step diagnostics | succeeded |
+| 116.py | Spatial model, main priors: scaled intrinsic CAR, zero sum within each state, 4 chains of 2,000 draws after 2,000 warm-up | cancelled |
+| 117.py | Spatial model, tighter priors (coefficients Normal(0,1), neighbor scale HalfNormal(0.5)): prior sensitivity run, 4 chains of 1,000 draws | cancelled |
+| 118.py | Read BFRO's public report pages for the filing date ("Submitted by ... on ...") and time-of-day field | succeeded |
+| 119.py | Version 0.9 checks, part 1: forest inventory audit, forest by population interaction, state spread test, | succeeded |
+| 120.py | Version 0.9 checks, part 2: left-out forest counties against satellite cover, agreement between the two collections | failed |
+| 121.py | Version 0.9 checks, part 2: left-out forest counties against satellite cover, agreement between the two collections | failed |
+| 122.py | Version 0.9 checks, part 2 continued (the first lines ran in the cell before): forest model with the zero-forest counties restored, | succeeded |
+| 123.py | USGS GAP black bear known range (2001 conditions): share of each county's area inside the range; and a first look at the land cover raster | failed |
+| 124.py | USGS GAP black bear known range (2001 conditions): share of each county's area inside the range; and a first look at the land cover raster | succeeded |
+| 125.py | Forest edge by county from the 2021 land cover raster (30 m): script .cache/forest_edge.py, kept with the archive as scripts/forest_edge.py | succeeded |
+| 126.py | Forest edge and black bear range as county predictors of BFRO reports (land cover county model, state terms, errors clustered by state) | failed |
+| 127.py | Forest edge and black bear range as county predictors of BFRO reports: script .cache/edge_bear_models.py (kept with the archive as scripts/edge_bear_models.py) | succeeded |
+| 128.py | Trial run on the pages read so far (script .cache/filing_dates.py); the full run follows when every page is in | succeeded |
+| 129.py | Figure 3 redrawn for version 0.9: third row is now the full duplicate review (117 shared reports), intervals for the triangles from one-degree blocks | succeeded |
+| 130.py | Sample table: how many BFRO reports each analysis uses, and why | succeeded |
+| 131.py | Figure 3, social-media version only: same values as the paper figure drawn for version 0.9, with the plot area raised so the legend clears the axis label | succeeded |
+| 132.py | Spatial model, main priors, second design: scaled intrinsic CAR with an exact zero mean within each state, 4 chains run one at a time (1,000 warm-up + 1,000 draws each) | succeeded |
+| 133.py | Spatial model, tighter priors (coefficients Normal(0,1), neighbor scale HalfNormal(0.5)): prior sensitivity run of the second design | cancelled |
+| 134.py | Retry the 48 BFRO pages whose connection was reset (one request per second, two tries each), then run the date analysis on every page read | succeeded |
+| 135.py | Map of the county neighbor effect from the spatial model (main priors, exact zero mean within each state), and what it goes with | succeeded |

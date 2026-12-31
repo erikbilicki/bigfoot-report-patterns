@@ -1,0 +1,564 @@
+{
+ "rows": [
+  {
+   "id": "v9-01",
+   "group": "Forest inventory audit",
+   "label": "Forest multiplier per standard deviation, as in the paper (zero-forest counties left out)",
+   "value": 1.957,
+   "expected": null,
+   "n": 2950,
+   "p": 1.1011581465200243e-34,
+   "reading": "95% interval 1.76 to 2.18 clustered by state; one standard deviation is 27.8 points; 3863 reports"
+  },
+  {
+   "id": "v9-02",
+   "group": "Forest inventory audit",
+   "label": "Forest multiplier per standard deviation, with zero-forest counties kept at 0%",
+   "value": 1.957,
+   "expected": null,
+   "n": 2950,
+   "p": 1.1011581465200243e-34,
+   "reading": "95% interval 1.76 to 2.18 clustered by state; one standard deviation is 27.8 points; 3863 reports"
+  },
+  {
+   "id": "v9-03",
+   "group": "Forest inventory audit",
+   "label": "Counties left out of the forest model",
+   "value": 159.0,
+   "expected": null,
+   "n": 3109,
+   "p": null,
+   "reading": "0 have an inventory row with zero forest acres; 0 have a row with no sampled area; 159 have no row; they hold 7 reports"
+  },
+  {
+   "id": "v9-04",
+   "group": "Forest by population interaction",
+   "label": "Interaction multiplier (population x forest, both standardized)",
+   "value": 1.104,
+   "expected": 1.0,
+   "n": 2950,
+   "p": 0.017472807943391726,
+   "reading": "95% interval 1.02 to 1.20 clustered by state; forest multiplier per SD is 1.77 at one SD below average population, 1.95 at average, 2.16 at one SD above; AIC 7501.8 against 7510.4"
+  },
+  {
+   "id": "v9-05",
+   "group": "State ratios against chance",
+   "label": "Washington",
+   "value": 4.139,
+   "expected": 1.0,
+   "n": 35,
+   "p": 0.0,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.55 and 1.63; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-06",
+   "group": "State ratios against chance",
+   "label": "Illinois",
+   "value": 3.447,
+   "expected": 1.0,
+   "n": 101,
+   "p": 0.0,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.63 and 1.44; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-07",
+   "group": "State ratios against chance",
+   "label": "Ohio",
+   "value": 3.356,
+   "expected": 1.0,
+   "n": 88,
+   "p": 0.0,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.67 and 1.37; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-08",
+   "group": "State ratios against chance",
+   "label": "Florida",
+   "value": 1.996,
+   "expected": 1.0,
+   "n": 66,
+   "p": 0.0,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.67 and 1.38; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-09",
+   "group": "State ratios against chance",
+   "label": "Michigan",
+   "value": 1.111,
+   "expected": 1.0,
+   "n": 83,
+   "p": 0.251,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.70 and 1.36; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-10",
+   "group": "State ratios against chance",
+   "label": "Wisconsin",
+   "value": 0.793,
+   "expected": 1.0,
+   "n": 72,
+   "p": 0.1365,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.66 and 1.40; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-11",
+   "group": "State ratios against chance",
+   "label": "Minnesota",
+   "value": 0.548,
+   "expected": 1.0,
+   "n": 84,
+   "p": 0.0105,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.60 and 1.55; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-12",
+   "group": "State ratios against chance",
+   "label": "Vermont",
+   "value": 0.147,
+   "expected": 1.0,
+   "n": 14,
+   "p": 0.0005,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.37 and 1.84; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-13",
+   "group": "State ratios against chance",
+   "label": "Maine",
+   "value": 0.121,
+   "expected": 1.0,
+   "n": 16,
+   "p": 0.0,
+   "reading": "Observed over expected reports, model with people, land and forest and no state terms; under that model 95% of simulated ratios fall between 0.45 and 1.77; p is the one-sided simulated share as extreme"
+  },
+  {
+   "id": "v9-14",
+   "group": "State ratios against chance",
+   "label": "Likelihood ratio test of state terms",
+   "value": 735.118,
+   "expected": null,
+   "n": 2950,
+   "p": 6.087081759344419e-125,
+   "reading": "chi-square on 46 degrees of freedom; SD of log state ratios 0.80 observed against a simulated median of 0.30 and maximum of 1.01 in 2,000 draws"
+  },
+  {
+   "id": "v9-15",
+   "group": "Compositional model, floor on small shares",
+   "label": "Woody wetlands, floor 0.001%",
+   "value": 1.054,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.03765875738084738,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 1.00 to 1.11 clustered by state; 12 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-16",
+   "group": "Compositional model, floor on small shares",
+   "label": "Open water, floor 0.001%",
+   "value": 1.107,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 7.21339349138132e-06,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 1.06 to 1.16 clustered by state; 1 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-17",
+   "group": "Compositional model, floor on small shares",
+   "label": "Woody wetlands, floor 0.010%",
+   "value": 1.052,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.05399997976236804,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 1.00 to 1.11 clustered by state; 84 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-18",
+   "group": "Compositional model, floor on small shares",
+   "label": "Open water, floor 0.010%",
+   "value": 1.105,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 1.2415610049050388e-05,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 1.06 to 1.15 clustered by state; 13 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-19",
+   "group": "Compositional model, floor on small shares",
+   "label": "Woody wetlands, floor 0.100%",
+   "value": 1.044,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.1425292979572746,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 0.99 to 1.11 clustered by state; 462 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-20",
+   "group": "Compositional model, floor on small shares",
+   "label": "Open water, floor 0.100%",
+   "value": 1.095,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.0003579000016603827,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 1.04 to 1.15 clustered by state; 177 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-21",
+   "group": "Compositional model, floor on small shares",
+   "label": "Woody wetlands, floor 0.500%",
+   "value": 1.064,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.05908853465528388,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 1.00 to 1.14 clustered by state; 1113 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-22",
+   "group": "Compositional model, floor on small shares",
+   "label": "Open water, floor 0.500%",
+   "value": 1.09,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.0042148346247642896,
+   "reading": "Multiplier per doubling of the share relative to the other six parts; 95% interval 1.03 to 1.16 clustered by state; 840 counties had this part at or below the floor"
+  },
+  {
+   "id": "v9-23",
+   "group": "Compositional model, substitution",
+   "label": "Ten points of other land replaced by deciduous forest",
+   "value": 1.173,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 2.2952119652725696e-09,
+   "reading": "From the median county composition (9.8% of this cover, 82.3% other land); 95% interval 1.11 to 1.24 clustered by state"
+  },
+  {
+   "id": "v9-24",
+   "group": "Compositional model, substitution",
+   "label": "Ten points of other land replaced by evergreen forest",
+   "value": 1.354,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 1.0105157196415185e-05,
+   "reading": "From the median county composition (2.1% of this cover, 82.3% other land); 95% interval 1.18 to 1.55 clustered by state"
+  },
+  {
+   "id": "v9-25",
+   "group": "Compositional model, substitution",
+   "label": "Ten points of other land replaced by woody wetlands",
+   "value": 1.224,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.009542596756461469,
+   "reading": "From the median county composition (1.6% of this cover, 82.3% other land); 95% interval 1.05 to 1.43 clustered by state"
+  },
+  {
+   "id": "v9-26",
+   "group": "Compositional model, substitution",
+   "label": "Ten points of other land replaced by open water",
+   "value": 1.426,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 6.526797978510828e-07,
+   "reading": "From the median county composition (1.4% of this cover, 82.3% other land); 95% interval 1.24 to 1.64 clustered by state"
+  },
+  {
+   "id": "v9-27",
+   "group": "Leave one division out, error measures",
+   "label": "Mean absolute error, reports per county",
+   "value": 25.95,
+   "expected": 4.534,
+   "n": 3100,
+   "p": null,
+   "reading": "County-weighted mean over nine held-out census divisions; expected column is the model with people and land only; land cover model better in 0 of 9 divisions; mean absolute error if every county got its division mean: 1.375"
+  },
+  {
+   "id": "v9-28",
+   "group": "Leave one division out, error measures",
+   "label": "Share of counties inside the 95% predictive interval",
+   "value": 0.935,
+   "expected": 0.949,
+   "n": 3100,
+   "p": null,
+   "reading": "County-weighted mean over nine held-out census divisions; expected column is the model with people and land only; land cover model better in 3 of 9 divisions; mean absolute error if every county got its division mean: 1.375"
+  },
+  {
+   "id": "v9-29",
+   "group": "Leave one division out, error measures",
+   "label": "Any report or none: area under the curve",
+   "value": 0.606,
+   "expected": 0.493,
+   "n": 3100,
+   "p": null,
+   "reading": "County-weighted mean over nine held-out census divisions; expected column is the model with people and land only; land cover model better in 7 of 9 divisions; mean absolute error if every county got its division mean: 1.375"
+  },
+  {
+   "id": "v9-30",
+   "group": "Leave one division out, error measures",
+   "label": "Mean log score",
+   "value": -1.902,
+   "expected": -1.921,
+   "n": 3100,
+   "p": null,
+   "reading": "County-weighted mean over nine held-out census divisions; expected column is the model with people and land only; land cover model better in 5 of 9 divisions; mean absolute error if every county got its division mean: 1.375"
+  },
+  {
+   "id": "v9-31",
+   "group": "Fit before 2000, compare from 2000 on, error measures",
+   "label": "land cover: mean absolute error, reports per county",
+   "value": 0.77,
+   "expected": 1.067,
+   "n": 3100,
+   "p": null,
+   "reading": "Predictions scaled by the ratio of totals (1.80); expected column is the error of giving every county the mean; 95% predictive coverage 0.971; share of zero counties 0.66 observed, 0.65 predicted; any-report AUC 0.775; log score -1.083. Land cover and population are measured after many of the events, so this is a retrospective check, not a forecast"
+  },
+  {
+   "id": "v9-32",
+   "group": "Fit before 2000, compare from 2000 on, error measures",
+   "label": "people and land only: mean absolute error, reports per county",
+   "value": 0.87,
+   "expected": 1.067,
+   "n": 3100,
+   "p": null,
+   "reading": "Predictions scaled by the ratio of totals (1.80); expected column is the error of giving every county the mean; 95% predictive coverage 0.971; share of zero counties 0.66 observed, 0.66 predicted; any-report AUC 0.730; log score -1.142. Land cover and population are measured after many of the events, so this is a retrospective check, not a forecast"
+  },
+  {
+   "id": "v9-33",
+   "group": "Forest inventory audit",
+   "label": "Left-out counties, Virginia independent cities and counties: median satellite forest share (percent)",
+   "value": 14.611,
+   "expected": 25.2,
+   "n": 34,
+   "p": null,
+   "reading": "34 of them are in the land cover model; 90th percentile 34.7; 12 percent have under 5 percent forest; 1 reports"
+  },
+  {
+   "id": "v9-34",
+   "group": "Forest inventory audit",
+   "label": "Left-out counties, Connecticut: median satellite forest share (percent)",
+   "value": NaN,
+   "expected": 25.2,
+   "n": 9,
+   "p": null,
+   "reading": "0 of them are in the land cover model; 90th percentile nan; 0 percent have under 5 percent forest; 0 reports"
+  },
+  {
+   "id": "v9-35",
+   "group": "Forest inventory audit",
+   "label": "Left-out counties, other states: median satellite forest share (percent)",
+   "value": 0.047,
+   "expected": 25.2,
+   "n": 116,
+   "p": null,
+   "reading": "116 of them are in the land cover model; 90th percentile 0.8; 99 percent have under 5 percent forest; 6 reports"
+  },
+  {
+   "id": "v9-36",
+   "group": "Forest inventory audit",
+   "label": "Forest multiplier per standard deviation with the low-forest counties restored",
+   "value": 2.065,
+   "expected": 1.957,
+   "n": 3065,
+   "p": 3.29883745065007e-36,
+   "reading": "115 counties with no inventory row and under 5 percent satellite forest entered at their satellite share; expected column is the paper value on 2950 counties; 95 percent interval 1.84 to 2.31 clustered by state; one standard deviation is 28.3 points"
+  },
+  {
+   "id": "v9-37",
+   "group": "Forest inventory audit",
+   "label": "Curved forest effect with the low-forest counties restored: 75 to 90 percent step",
+   "value": 1.044,
+   "expected": 1.07,
+   "n": 3065,
+   "p": null,
+   "reading": "Steps 10 to 25: 1.90; 25 to 50: 2.15; 50 to 75: 1.46; paper values 1.81, 2.05, 1.47 and 1.07"
+  },
+  {
+   "id": "v9-38",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: none removed; all counties",
+   "value": 0.543,
+   "expected": null,
+   "n": 470,
+   "p": null,
+   "reading": "0 NAWAC reports removed (0 percent); 95 percent interval 0.466 to 0.620 resampling counties, 0.431 to 0.635 resampling one-degree blocks"
+  },
+  {
+   "id": "v9-39",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: none removed; counties with a report in either",
+   "value": 0.255,
+   "expected": null,
+   "n": 234,
+   "p": null,
+   "reading": "95 percent interval 0.119 to 0.378 resampling counties, 0.087 to 0.398 resampling one-degree blocks; among the 111 counties with reports in both: 0.432"
+  },
+  {
+   "id": "v9-40",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: 74 by wording; all counties",
+   "value": 0.476,
+   "expected": null,
+   "n": 470,
+   "p": null,
+   "reading": "74 NAWAC reports removed (16 percent); 95 percent interval 0.390 to 0.556 resampling counties, 0.360 to 0.571 resampling one-degree blocks"
+  },
+  {
+   "id": "v9-41",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: 74 by wording; counties with a report in either",
+   "value": 0.161,
+   "expected": null,
+   "n": 234,
+   "p": null,
+   "reading": "95 percent interval 0.021 to 0.292 resampling counties, -0.024 to 0.309 resampling one-degree blocks; among the 98 counties with reports in both: 0.309"
+  },
+  {
+   "id": "v9-42",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 8 clear (25 miles, 2 years); all counties",
+   "value": 0.475,
+   "expected": null,
+   "n": 470,
+   "p": null,
+   "reading": "82 NAWAC reports removed (18 percent); 95 percent interval 0.387 to 0.555 resampling counties, 0.361 to 0.574 resampling one-degree blocks"
+  },
+  {
+   "id": "v9-43",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 8 clear (25 miles, 2 years); counties with a report in either",
+   "value": 0.155,
+   "expected": null,
+   "n": 234,
+   "p": null,
+   "reading": "95 percent interval 0.017 to 0.278 resampling counties, -0.032 to 0.304 resampling one-degree blocks; among the 98 counties with reports in both: 0.300"
+  },
+  {
+   "id": "v9-44",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 4 probable; all counties",
+   "value": 0.474,
+   "expected": null,
+   "n": 470,
+   "p": null,
+   "reading": "86 NAWAC reports removed (19 percent); 95 percent interval 0.388 to 0.556 resampling counties, 0.359 to 0.575 resampling one-degree blocks"
+  },
+  {
+   "id": "v9-45",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 4 probable; counties with a report in either",
+   "value": 0.155,
+   "expected": null,
+   "n": 234,
+   "p": null,
+   "reading": "95 percent interval 0.017 to 0.280 resampling counties, -0.032 to 0.301 resampling one-degree blocks; among the 98 counties with reports in both: 0.311"
+  },
+  {
+   "id": "v9-46",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 21 clear by title, any year; all counties",
+   "value": 0.448,
+   "expected": null,
+   "n": 470,
+   "p": null,
+   "reading": "107 NAWAC reports removed (24 percent); 95 percent interval 0.358 to 0.533 resampling counties, 0.334 to 0.546 resampling one-degree blocks"
+  },
+  {
+   "id": "v9-47",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 21 clear by title, any year; counties with a report in either",
+   "value": 0.117,
+   "expected": null,
+   "n": 234,
+   "p": null,
+   "reading": "95 percent interval -0.017 to 0.255 resampling counties, -0.064 to 0.278 resampling one-degree blocks; among the 93 counties with reports in both: 0.257"
+  },
+  {
+   "id": "v9-48",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 10 probable; all counties",
+   "value": 0.441,
+   "expected": null,
+   "n": 470,
+   "p": null,
+   "reading": "117 NAWAC reports removed (26 percent); 95 percent interval 0.350 to 0.527 resampling counties, 0.329 to 0.536 resampling one-degree blocks"
+  },
+  {
+   "id": "v9-49",
+   "group": "Agreement after the full duplicate review",
+   "label": "Shared reports removed: plus 10 probable; counties with a report in either",
+   "value": 0.103,
+   "expected": null,
+   "n": 234,
+   "p": null,
+   "reading": "95 percent interval -0.034 to 0.229 resampling counties, -0.077 to 0.255 resampling one-degree blocks; among the 92 counties with reports in both: 0.234"
+  },
+  {
+   "id": "v9-50",
+   "group": "Two-part comparison of the collections",
+   "label": "Presence: odds of any NAWAC report in a county where BFRO has any, alone",
+   "value": 4.863,
+   "expected": 1.0,
+   "n": 470,
+   "p": 2.827401505393615e-13,
+   "reading": "117 shared reports removed; 95 percent interval 3.18 to 7.43; 139 counties with any NAWAC report, 187 with any BFRO report, 92 with both"
+  },
+  {
+   "id": "v9-51",
+   "group": "Two-part comparison of the collections",
+   "label": "Presence: odds of any NAWAC report in a county where BFRO has any, with people, land and land cover held fixed",
+   "value": 2.38,
+   "expected": 1.0,
+   "n": 470,
+   "p": 0.0005999184544458818,
+   "reading": "117 shared reports removed; 95 percent interval 1.45 to 3.91; 139 counties with any NAWAC report, 187 with any BFRO report, 92 with both"
+  },
+  {
+   "id": "v9-52",
+   "group": "Two-part comparison of the collections",
+   "label": "Intensity: NAWAC reports beyond the first, per doubling of BFRO count plus one",
+   "value": 1.601,
+   "expected": 1.0,
+   "n": 139,
+   "p": 3.6917426869026807e-06,
+   "reading": "Counties with at least one NAWAC report; Poisson model with robust errors, people, land and land cover held fixed; 95 percent interval 1.31 to 1.95"
+  },
+  {
+   "id": "v9-53",
+   "group": "County outliers against a simulated reference",
+   "label": "Counties above their own 97.5 percent predictive bound",
+   "value": 61.0,
+   "expected": 43.0,
+   "n": 3100,
+   "p": 1.0,
+   "reading": "Expected column is the median over 200 data sets simulated from the fitted model and refitted; 95 percent range 32 to 52; 44.8 expected from whole-number counts with the model taken as known; 2.5 percent of counties is 78; p is the share of simulations with this few or fewer"
+  },
+  {
+   "id": "v9-54",
+   "group": "County outliers against a simulated reference",
+   "label": "Tuolumne County, CA: shrunken ratio",
+   "value": 4.388,
+   "expected": null,
+   "n": 35,
+   "p": null,
+   "reading": "95 percent interval 3.09 to 5.91 with the fitted model taken as known; 2.87 to 6.19 when the model is refitted to 200 simulated data sets"
+  },
+  {
+   "id": "v9-55",
+   "group": "County outliers against a simulated reference",
+   "label": "Skamania County, WA: shrunken ratio",
+   "value": 3.053,
+   "expected": null,
+   "n": 42,
+   "p": null,
+   "reading": "95 percent interval 2.22 to 4.02 with the fitted model taken as known; 1.99 to 4.39 when the model is refitted to 200 simulated data sets"
+  },
+  {
+   "id": "v9-56",
+   "group": "County outliers against a simulated reference",
+   "label": "Collier County, FL: shrunken ratio",
+   "value": 2.575,
+   "expected": null,
+   "n": 18,
+   "p": null,
+   "reading": "95 percent interval 1.57 to 3.83 with the fitted model taken as known; 1.49 to 4.08 when the model is refitted to 200 simulated data sets"
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "rows": [
+  {
+   "id": "v9d-01",
+   "group": "BFRO pages",
+   "label": "Pages read",
+   "value": 3911.0,
+   "expected": 3911,
+   "n": 3911,
+   "p": null,
+   "reading": "3827 with a filing date, 3865 with an event year, 3505 with a month, 2037 with an exact day that parses"
+  },
+  {
+   "id": "v9d-02",
+   "group": "Event year: data file against BFRO page",
+   "label": "Share of reports whose file year equals the page year (percent)",
+   "value": 85.796,
+   "expected": 100.0,
+   "n": 3865,
+   "p": null,
+   "reading": "549 differ; 223 by 10 years or more; in 535 the file is later than the page; among those that differ the file year equals the filing year in 249 and the year after in 92"
+  },
+  {
+   "id": "v9d-03",
+   "group": "Event year: data file against BFRO page",
+   "label": "Exact dates in the file that match the page (percent)",
+   "value": 82.541,
+   "expected": 100.0,
+   "n": 1747,
+   "p": null,
+   "reading": "File dates not on the 1st or 15th of a month for which the page gives a parsable exact day; 1747 of 2741 such file dates could be checked"
+  },
+  {
+   "id": "v9d-04",
+   "group": "Years from event to filing",
+   "label": "Share filed in the year of the event (percent)",
+   "value": 34.47,
+   "expected": null,
+   "n": 3783,
+   "p": null,
+   "reading": "Filing year from the page minus event year from the page; median 2 years, mean 8.8, 90th percentile 27"
+  },
+  {
+   "id": "v9d-05",
+   "group": "Years from event to filing",
+   "label": "Share 1 to 4 years later (percent)",
+   "value": 23.13,
+   "expected": null,
+   "n": 3783,
+   "p": null,
+   "reading": "Filing year from the page minus event year from the page; median 2 years, mean 8.8, 90th percentile 27"
+  },
+  {
+   "id": "v9d-06",
+   "group": "Years from event to filing",
+   "label": "Share 5 to 9 years later (percent)",
+   "value": 8.988,
+   "expected": null,
+   "n": 3783,
+   "p": null,
+   "reading": "Filing year from the page minus event year from the page; median 2 years, mean 8.8, 90th percentile 27"
+  },
+  {
+   "id": "v9d-07",
+   "group": "Years from event to filing",
+   "label": "Share 10 to 19 years later (percent)",
+   "value": 12.609,
+   "expected": null,
+   "n": 3783,
+   "p": null,
+   "reading": "Filing year from the page minus event year from the page; median 2 years, mean 8.8, 90th percentile 27"
+  },
+  {
+   "id": "v9d-08",
+   "group": "Years from event to filing",
+   "label": "Share 20 or more years later (percent)",
+   "value": 20.804,
+   "expected": null,
+   "n": 3783,
+   "p": null,
+   "reading": "Filing year from the page minus event year from the page; median 2 years, mean 8.8, 90th percentile 27"
+  },
+  {
+   "id": "v9d-09",
+   "group": "Event year: data file against BFRO page",
+   "label": "Share of reports dated 2003 to 2005: page event year (percent)",
+   "value": 11.41,
+   "expected": 15.4,
+   "n": 3865,
+   "p": null,
+   "reading": "Expected column is the share by the data file year; by filing year it is 19.0 percent"
+  },
+  {
+   "id": "v9d-10",
+   "group": "Event year: data file against BFRO page",
+   "label": "Share of reports with an event before 1995: page event year (percent)",
+   "value": 32.212,
+   "expected": 27.0,
+   "n": 3865,
+   "p": null,
+   "reading": "Expected column is the share by the data file year; 0.7 percent have a page event year before 1970 and fall outside the study window"
+  },
+  {
+   "id": "v9d-11",
+   "group": "Calendar tests on page dates",
+   "label": "data file dates, not on the 1st or 15th (as in the paper): Saturday share (percent)",
+   "value": 24.225,
+   "expected": 14.3,
+   "n": 2741,
+   "p": 2.499559095369589e-48,
+   "reading": "95% interval 22.6 to 25.9; Sunday 14.0; p is the test across seven days"
+  },
+  {
+   "id": "v9d-12",
+   "group": "Calendar tests on page dates",
+   "label": "data file dates, not on the 1st or 15th (as in the paper): October share (percent)",
+   "value": 13.024,
+   "expected": 8.5,
+   "n": 2741,
+   "p": 1.6384214125581873e-52,
+   "reading": "February 4.1; p is the test across twelve months"
+  },
+  {
+   "id": "v9d-13",
+   "group": "Calendar tests on page dates",
+   "label": "data file dates, not on the 1st or 15th (as in the paper): full-moon share (percent)",
+   "value": 13.718,
+   "expected": 12.5,
+   "n": 2741,
+   "p": 0.23866919334125786,
+   "reading": "95% interval 12.5 to 15.1; p is the test across eight phases; phase computed from the date with a mean lunar month"
+  },
+  {
+   "id": "v9d-14",
+   "group": "Calendar tests on page dates",
+   "label": "file date identical to the page date: Saturday share (percent)",
+   "value": 26.491,
+   "expected": 14.3,
+   "n": 1442,
+   "p": 4.0155701265215925e-38,
+   "reading": "95% interval 24.2 to 28.8; Sunday 15.0; p is the test across seven days"
+  },
+  {
+   "id": "v9d-15",
+   "group": "Calendar tests on page dates",
+   "label": "file date identical to the page date: October share (percent)",
+   "value": 13.662,
+   "expected": 8.5,
+   "n": 1442,
+   "p": 8.661358569571899e-37,
+   "reading": "February 3.7; p is the test across twelve months"
+  },
+  {
+   "id": "v9d-16",
+   "group": "Calendar tests on page dates",
+   "label": "file date identical to the page date: full-moon share (percent)",
+   "value": 12.552,
+   "expected": 12.5,
+   "n": 1442,
+   "p": 0.8927169549833412,
+   "reading": "95% interval 10.9 to 14.4; p is the test across eight phases; phase computed from the date with a mean lunar month"
+  },
+  {
+   "id": "v9d-17",
+   "group": "Calendar tests on page dates",
+   "label": "page dates, every report with an exact day: Saturday share (percent)",
+   "value": 24.73,
+   "expected": 14.3,
+   "n": 2034,
+   "p": 1.9997046911258534e-39,
+   "reading": "95% interval 22.9 to 26.7; Sunday 14.4; p is the test across seven days"
+  },
+  {
+   "id": "v9d-18",
+   "group": "Calendar tests on page dates",
+   "label": "page dates, every report with an exact day: October share (percent)",
+   "value": 13.569,
+   "expected": 8.5,
+   "n": 2034,
+   "p": 2.382741470382769e-58,
+   "reading": "February 3.4; p is the test across twelve months"
+  },
+  {
+   "id": "v9d-19",
+   "group": "Calendar tests on page dates",
+   "label": "page dates, every report with an exact day: full-moon share (percent)",
+   "value": 12.291,
+   "expected": 12.5,
+   "n": 2034,
+   "p": 0.08055263636197244,
+   "reading": "95% interval 10.9 to 13.8; p is the test across eight phases; phase computed from the date with a mean lunar month"
+  },
+  {
+   "id": "v9d-20",
+   "group": "Calendar tests on page dates",
+   "label": "page dates, events from 1995 on: Saturday share (percent)",
+   "value": 23.561,
+   "expected": 14.3,
+   "n": 1668,
+   "p": 1.0783604314383844e-25,
+   "reading": "95% interval 21.5 to 25.7; Sunday 15.2; p is the test across seven days"
+  },
+  {
+   "id": "v9d-21",
+   "group": "Calendar tests on page dates",
+   "label": "page dates, events from 1995 on: October share (percent)",
+   "value": 12.83,
+   "expected": 8.5,
+   "n": 1668,
+   "p": 2.6386506507333954e-40,
+   "reading": "February 3.5; p is the test across twelve months"
+  },
+  {
+   "id": "v9d-22",
+   "group": "Calendar tests on page dates",
+   "label": "page dates, events from 1995 on: full-moon share (percent)",
+   "value": 13.01,
+   "expected": 12.5,
+   "n": 1668,
+   "p": 0.10671395383906081,
+   "reading": "95% interval 11.4 to 14.7; p is the test across eight phases; phase computed from the date with a mean lunar month"
+  },
+  {
+   "id": "v9d-23",
+   "group": "Filing dates",
+   "label": "filing dates (when the report was submitted): Saturday share (percent)",
+   "value": 10.87,
+   "expected": 14.3,
+   "n": 3827,
+   "p": 2.9422920626980806e-10,
+   "reading": "95% interval 9.9 to 11.9; Sunday 15.8; p is the test across seven days"
+  },
+  {
+   "id": "v9d-24",
+   "group": "Filing dates",
+   "label": "filing dates (when the report was submitted): October share (percent)",
+   "value": 8.832,
+   "expected": 8.5,
+   "n": 3827,
+   "p": 1.2826518079826105e-13,
+   "reading": "February 8.7; p is the test across twelve months"
+  },
+  {
+   "id": "v9d-25",
+   "group": "Filing dates",
+   "label": "filing dates (when the report was submitted): full-moon share (percent)",
+   "value": 12.83,
+   "expected": 12.5,
+   "n": 3827,
+   "p": 0.6543508560067957,
+   "reading": "95% interval 11.8 to 13.9; p is the test across eight phases; phase computed from the date with a mean lunar month"
+  },
+  {
+   "id": "v9d-26",
+   "group": "Calendar tests on page dates",
+   "label": "Month given on the page, all reports with one: October share (percent)",
+   "value": 13.882,
+   "expected": 8.5,
+   "n": 3465,
+   "p": null,
+   "reading": "July 12.5, August 12.6, February 3.5"
+  },
+  {
+   "id": "v9d-27",
+   "group": "Tests in time: data file year against page year",
+   "label": "data file year: within-state latitude drift (rank correlation)",
+   "value": 0.03,
+   "expected": 0.0,
+   "n": 3851,
+   "p": 0.06561349400406823,
+   "reading": ""
+  },
+  {
+   "id": "v9d-28",
+   "group": "Tests in time: data file year against page year",
+   "label": "data file year: within-state longitude drift (rank correlation)",
+   "value": 0.011,
+   "expected": 0.0,
+   "n": 3851,
+   "p": 0.4798961176696101,
+   "reading": ""
+  },
+  {
+   "id": "v9d-29",
+   "group": "Tests in time: data file year against page year",
+   "label": "data file year: national longitude trend (rank correlation)",
+   "value": 0.098,
+   "expected": 0.0,
+   "n": 3851,
+   "p": 9.96758909118872e-10,
+   "reading": ""
+  },
+  {
+   "id": "v9d-30",
+   "group": "Tests in time: data file year against page year",
+   "label": "data file year: quarter-degree cells with five or more reports that span four or more decades",
+   "value": 36.0,
+   "expected": 40.8,
+   "n": 95,
+   "p": 0.252,
+   "reading": "Expected column is the mean of 1,000 shuffles of decades within states; two-sided p; western share of reports by decade {1970: 0.33, 1980: 0.35, 1990: 0.41, 2000: 0.37, 2010: 0.23, 2020: 0.35}"
+  },
+  {
+   "id": "v9d-31",
+   "group": "Tests in time: data file year against page year",
+   "label": "page year: within-state latitude drift (rank correlation)",
+   "value": 0.031,
+   "expected": 0.0,
+   "n": 3823,
+   "p": 0.05804551077630402,
+   "reading": ""
+  },
+  {
+   "id": "v9d-32",
+   "group": "Tests in time: data file year against page year",
+   "label": "page year: within-state longitude drift (rank correlation)",
+   "value": -0.002,
+   "expected": 0.0,
+   "n": 3823,
+   "p": 0.9219243234211285,
+   "reading": ""
+  },
+  {
+   "id": "v9d-33",
+   "group": "Tests in time: data file year against page year",
+   "label": "page year: national longitude trend (rank correlation)",
+   "value": 0.083,
+   "expected": 0.0,
+   "n": 3823,
+   "p": 2.9052076587893597e-07,
+   "reading": ""
+  },
+  {
+   "id": "v9d-34",
+   "group": "Tests in time: data file year against page year",
+   "label": "page year: quarter-degree cells with five or more reports that span four or more decades",
+   "value": 40.0,
+   "expected": 42.4,
+   "n": 95,
+   "p": 0.61,
+   "reading": "Expected column is the mean of 1,000 shuffles of decades within states; two-sided p; western share of reports by decade {1970: 0.32, 1980: 0.33, 1990: 0.39, 2000: 0.39, 2010: 0.24, 2020: 0.35}"
+  },
+  {
+   "id": "v9d-35",
+   "group": "Tests in time: data file year against page year",
+   "label": "Liberty County, Texas: reports dated 2004 to 2005 by page event year",
+   "value": 3.0,
+   "expected": 8,
+   "n": 9,
+   "p": null,
+   "reading": "Expected column is the count by the data file year; 8 were filed in 2004 to 2005"
+  }
+ ]
+}

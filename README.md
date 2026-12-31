@@ -84,3 +84,25 @@ Code (`scripts/`, `cells/`, `fetch_data.py`) is released under the MIT License; 
 The paper, supplement, figures, result tables and site text (`paper/`, `figures/`, `results/`, `docs/`) are released under Creative Commons Attribution 4.0 International (CC BY 4.0); see `LICENSE-CC-BY.md`.
 
 Neither license covers the third-party data this work draws on. Each source keeps its own terms, listed in `DATA.md`.
+
+## Version 0.9 (December 31, 2026)
+
+Added after a fourth AI review, of version 0.8. Details are in Supplement S19.
+
+- `scripts/filing_dates.py` reads the event date and filing date from each report's own page on bfro.net
+  (3,911 pages, one request per second; the pages are not stored here). The year in the geocoded file
+  differs from the page's event year for 14% of reports. Calendar and drift tests were rerun on page dates.
+  Cluster, burst, era and persistence tests still use file dates and are provisional.
+- `scripts/forest_edge.py` counts wooded and forest-edge pixels per county from the 2021 Annual NLCD raster
+  (30 m, 1.4 GB, fetched by `fetch_data.py`). It needs `rasterio`, `shapely` and `pyproj`.
+- `scripts/edge_bear_models.py` adds county forest edge and USGS GAP black bear range to the county models.
+- `scripts/spatial_model_v9.py` is the spatial model with an exact zero mean within each state and its diagnostics.
+  It does not yet meet an r_hat of 1.01 for every term; a first design (cells 116 and 117) was stopped unfinished,
+  the fitted run is cell 132, and a prior-sensitivity run (cell 133) stalled and was stopped.
+- `results/derived/` holds two county tables computed from public-domain USGS data: forest edge pixel counts
+  and the share of each county inside black bear range.
+- `results/eighth_pass_*.json` hold the new result rows.
+- The NAWAC case numbers judged to match a BFRO report are not in this archive, because NAWAC's list is read and not
+  republished. Cells 114 and 119 to 121 read them from a local file. The list is available on request and will be
+  published if NAWAC agrees. The search code that finds the candidates is in cells 113 and 119.
+- Four statements of version 0.8 were corrected: see Supplement S8 and S19.

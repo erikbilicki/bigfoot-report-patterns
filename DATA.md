@@ -19,6 +19,9 @@ terms are, as understood in December 2026. Check each source's own terms before 
 | Missouri Department of Conservation, Confirmed Mountain Lion Sightings map service, https://gisblue.mdc.mo.gov/arcgis/rest/services/Terrestrial/MO_Mountain_Lion_Sightings/MapServer | Agency comparison (section 4.11) | Query layer 0 of the service for all records | Public agency records; not copied here, fetch from the source |
 | North Carolina Wildlife Resources Commission, Coastal and Mountain Bear Harvest 1996-2025 tables, https://www.ncwildlife.gov/media/5270/download and https://www.ncwildlife.gov/media/5271/download | Agency comparison (section 4.11) | Download the two PDF tables and read the county rows | Public agency records; not copied here, fetch from the source |
 | A later public copy of the BFRO file (github.com/soderquista/bigfoot-sightings) | Supplement S2 | See the repository | See the repository |
+| BFRO report pages (bfro.net/GDB/show_report.asp?id=N) | Event date and filing date of each report (version 0.9) | `scripts/filing_dates.py`, one request per second | Reports belong to BFRO; pages are read, not stored here |
+| USGS Annual NLCD Collection 1, 2021 land cover, https://doi.org/10.5066/P94UXNTS | County forest edge (version 0.9) | `fetch_data.py` | US government work, no restrictions |
+| USGS Gap Analysis Project, American black bear range map, https://doi.org/10.5066/F7QV3KNF | County bear range (version 0.9) | `fetch_data.py` | CC0 |
 
 GBIF asks that data use be cited. The citation GBIF returned for this dataset was:
 iNaturalist contributors, iNaturalist (2026). iNaturalist Research-grade Observations.

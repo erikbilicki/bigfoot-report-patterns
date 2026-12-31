@@ -1,0 +1,214 @@
+{
+ "rows": [
+  {
+   "id": "v9e-01",
+   "group": "Forest edge",
+   "label": "Model with wooded only: wooded share",
+   "value": 2.742,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 3.5232812897942875e-61,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 2.43 to 3.09 clustered by state; model AIC 7379.0"
+  },
+  {
+   "id": "v9e-02",
+   "group": "Forest edge",
+   "label": "Model with edge only: edge share",
+   "value": 2.457,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 1.2630111975125329e-20,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 2.03 to 2.97 clustered by state; model AIC 7523.9"
+  },
+  {
+   "id": "v9e-03",
+   "group": "Forest edge",
+   "label": "Model with wooded and edge: wooded share",
+   "value": 2.219,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 3.9018052908659974e-25,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 1.91 to 2.58 clustered by state; model AIC 7357.3"
+  },
+  {
+   "id": "v9e-04",
+   "group": "Forest edge",
+   "label": "Model with wooded and edge: edge share",
+   "value": 1.35,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 0.0039022078857871697,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 1.10 to 1.66 clustered by state; model AIC 7357.3"
+  },
+  {
+   "id": "v9e-05",
+   "group": "Forest edge",
+   "label": "Model with wooded, developed edge, farm edge, other edge: wooded share",
+   "value": 2.244,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 1.0410254910667688e-15,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 1.84 to 2.73 clustered by state; model AIC 7374.2"
+  },
+  {
+   "id": "v9e-06",
+   "group": "Forest edge",
+   "label": "Model with wooded, developed edge, farm edge, other edge: edge next to developed land",
+   "value": 1.219,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 0.04673957256167155,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 1.00 to 1.48 clustered by state; model AIC 7374.2"
+  },
+  {
+   "id": "v9e-07",
+   "group": "Forest edge",
+   "label": "Model with wooded, developed edge, farm edge, other edge: edge next to crops or pasture",
+   "value": 1.094,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 0.16926893971704904,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 0.96 to 1.24 clustered by state; model AIC 7374.2"
+  },
+  {
+   "id": "v9e-08",
+   "group": "Forest edge",
+   "label": "Model with wooded, developed edge, farm edge, other edge: other edge",
+   "value": 1.051,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 0.5458198076349441,
+   "reading": "Multiplier per standard deviation on a square-root scale, with population, land area, relief, city distance and state held fixed; 95% interval 0.89 to 1.23 clustered by state; model AIC 7374.2"
+  },
+  {
+   "id": "v9e-09",
+   "group": "Forest edge",
+   "label": "Squared wooded term with edge in the model",
+   "value": -0.06,
+   "expected": -0.146,
+   "n": 3099,
+   "p": 0.43013999509512624,
+   "reading": "Coefficient on the square of standardized wooded share; expected column is the value without edge in the model (p 0.0031); a negative value is a flattening; AIC 7358.0 with edge, 7360.3 without"
+  },
+  {
+   "id": "v9e-10",
+   "group": "Forest edge",
+   "label": "Six land covers plus three kinds of edge: edge next to developed land",
+   "value": 1.477,
+   "expected": null,
+   "n": 3099,
+   "p": 0.00011906725916092372,
+   "reading": "95% interval 1.21 to 1.80 clustered by state; expected column is the value without edge terms; AIC 7421.7 against 7449.9"
+  },
+  {
+   "id": "v9e-11",
+   "group": "Forest edge",
+   "label": "Six land covers plus three kinds of edge: edge next to crops or pasture",
+   "value": 1.122,
+   "expected": null,
+   "n": 3099,
+   "p": 0.12918658613780834,
+   "reading": "95% interval 0.97 to 1.30 clustered by state; expected column is the value without edge terms; AIC 7421.7 against 7449.9"
+  },
+  {
+   "id": "v9e-12",
+   "group": "Forest edge",
+   "label": "Six land covers plus three kinds of edge: other edge",
+   "value": 1.077,
+   "expected": null,
+   "n": 3099,
+   "p": 0.37883875084390506,
+   "reading": "95% interval 0.91 to 1.27 clustered by state; expected column is the value without edge terms; AIC 7421.7 against 7449.9"
+  },
+  {
+   "id": "v9e-13",
+   "group": "Forest edge",
+   "label": "Six land covers plus three kinds of edge: woody wetlands",
+   "value": 1.16,
+   "expected": 1.302,
+   "n": 3099,
+   "p": 0.012095990384393431,
+   "reading": "95% interval 1.03 to 1.30 clustered by state; expected column is the value without edge terms; AIC 7421.7 against 7449.9"
+  },
+  {
+   "id": "v9e-14",
+   "group": "Forest edge",
+   "label": "Six land covers plus three kinds of edge: open water",
+   "value": 1.137,
+   "expected": 1.154,
+   "n": 3099,
+   "p": 2.081816698713034e-05,
+   "reading": "95% interval 1.07 to 1.21 clustered by state; expected column is the value without edge terms; AIC 7421.7 against 7449.9"
+  },
+  {
+   "id": "v9e-15",
+   "group": "Bear range",
+   "label": "Counties with none of their area in black bear range: share of reports (percent)",
+   "value": 36.641,
+   "expected": 58.3,
+   "n": 1907,
+   "p": null,
+   "reading": "Expected column is their share of people; 45.8 percent of land; 1418 reports; 0.75 reports per 100,000 people"
+  },
+  {
+   "id": "v9e-16",
+   "group": "Bear range",
+   "label": "Counties with some, under half of their area in black bear range: share of reports (percent)",
+   "value": 12.067,
+   "expected": 17.6,
+   "n": 334,
+   "p": null,
+   "reading": "Expected column is their share of people; 19.3 percent of land; 467 reports; 0.82 reports per 100,000 people"
+  },
+  {
+   "id": "v9e-17",
+   "group": "Bear range",
+   "label": "Counties with half or more of their area in black bear range: share of reports (percent)",
+   "value": 26.176,
+   "expected": 14.2,
+   "n": 343,
+   "p": null,
+   "reading": "Expected column is their share of people; 17.4 percent of land; 1013 reports; 2.18 reports per 100,000 people"
+  },
+  {
+   "id": "v9e-18",
+   "group": "Bear range",
+   "label": "Counties with all of their area in black bear range: share of reports (percent)",
+   "value": 25.116,
+   "expected": 9.9,
+   "n": 515,
+   "p": null,
+   "reading": "Expected column is their share of people; 17.4 percent of land; 972 reports; 3.03 reports per 100,000 people"
+  },
+  {
+   "id": "v9e-19",
+   "group": "Bear range",
+   "label": "Reports in a county wholly inside bear range against one wholly outside, land cover model with state terms",
+   "value": 1.622,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 2.4692672352106248e-05,
+   "reading": "95% interval 1.30 to 2.03 clustered by state; AIC 7426.2 against 7449.9 without the range term"
+  },
+  {
+   "id": "v9e-20",
+   "group": "Bear range",
+   "label": "Reports in a county wholly inside bear range against one wholly outside, land cover model without state terms",
+   "value": 1.607,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 0.024802247588173846,
+   "reading": "95% interval 1.06 to 2.43 clustered by state; AIC 8077.3 against 8101.6 without the range term"
+  },
+  {
+   "id": "v9e-21",
+   "group": "Bear range",
+   "label": "Reports in a county wholly inside bear range against one wholly outside, people and land only, with state terms",
+   "value": 3.16,
+   "expected": 1.0,
+   "n": 3099,
+   "p": 1.6098547960308007e-07,
+   "reading": "95% interval 2.05 to 4.86 clustered by state"
+  }
+ ]
+}

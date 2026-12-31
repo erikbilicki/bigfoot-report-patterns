@@ -1,0 +1,174 @@
+{
+ "rows": [
+  {
+   "id": "v9s-01",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Deciduous forest",
+   "value": 1.812,
+   "expected": 1.922,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 1.59 to 2.05; r_hat 1.010; bulk effective draws 246; tail 594; Monte Carlo error 0.0076"
+  },
+  {
+   "id": "v9s-02",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Evergreen forest",
+   "value": 1.828,
+   "expected": 1.715,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 1.66 to 2.03; r_hat 1.014; bulk effective draws 227; tail 640; Monte Carlo error 0.0063"
+  },
+  {
+   "id": "v9s-03",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Mixed forest",
+   "value": 1.027,
+   "expected": 1.091,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 0.93 to 1.14; r_hat 1.002; bulk effective draws 284; tail 650; Monte Carlo error 0.0031"
+  },
+  {
+   "id": "v9s-04",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Woody wetlands",
+   "value": 1.333,
+   "expected": 1.302,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 1.17 to 1.52; r_hat 1.043; bulk effective draws 236; tail 497; Monte Carlo error 0.0058"
+  },
+  {
+   "id": "v9s-05",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Open marsh",
+   "value": 0.956,
+   "expected": 1.0,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 0.86 to 1.06; r_hat 1.016; bulk effective draws 304; tail 712; Monte Carlo error 0.0030"
+  },
+  {
+   "id": "v9s-06",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Open water",
+   "value": 1.131,
+   "expected": 1.154,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 1.05 to 1.21; r_hat 1.011; bulk effective draws 508; tail 934; Monte Carlo error 0.0018"
+  },
+  {
+   "id": "v9s-07",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Population (log)",
+   "value": 1.49,
+   "expected": 1.517,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 1.37 to 1.62; r_hat 1.014; bulk effective draws 294; tail 772; Monte Carlo error 0.0038"
+  },
+  {
+   "id": "v9s-08",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Land area (log)",
+   "value": 1.901,
+   "expected": 1.765,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 1.71 to 2.11; r_hat 1.022; bulk effective draws 252; tail 735; Monte Carlo error 0.0064"
+  },
+  {
+   "id": "v9s-09",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Local relief (log)",
+   "value": 1.098,
+   "expected": 1.158,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 0.97 to 1.25; r_hat 1.039; bulk effective draws 153; tail 296; Monte Carlo error 0.0058"
+  },
+  {
+   "id": "v9s-10",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "City distance",
+   "value": 1.005,
+   "expected": 1.01,
+   "n": 3100,
+   "p": null,
+   "reading": "95% credible interval 0.93 to 1.09; r_hat 1.032; bulk effective draws 366; tail 1000; Monte Carlo error 0.0021"
+  },
+  {
+   "id": "v9s-11",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Spread of the neighbor effect across counties (log scale)",
+   "value": 0.7,
+   "expected": null,
+   "n": 3100,
+   "p": null,
+   "reading": "95% interval 0.62 to 0.78; sigma 0.98 (0.84 to 1.10); dispersion 0.131 against 0.536 without"
+  },
+  {
+   "id": "v9s-12",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Posterior predictive check: share of counties with no report",
+   "value": 0.563,
+   "expected": 0.566,
+   "n": 3100,
+   "p": 0.6375,
+   "reading": "replicated 95% range 0.547 to 0.585 over 400 draws; p column is the share of replicates at or above the observed value"
+  },
+  {
+   "id": "v9s-13",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Posterior predictive check: largest county count",
+   "value": 60.0,
+   "expected": 72.0,
+   "n": 3100,
+   "p": 0.77,
+   "reading": "replicated 95% range 43.000 to 143.050 over 400 draws; p column is the share of replicates at or above the observed value"
+  },
+  {
+   "id": "v9s-14",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Posterior predictive check: 99th percentile of counts",
+   "value": 13.0,
+   "expected": 14.0,
+   "n": 3100,
+   "p": 0.885,
+   "reading": "replicated 95% range 12.000 to 16.000 over 400 draws; p column is the share of replicates at or above the observed value"
+  },
+  {
+   "id": "v9s-15",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Posterior predictive check: standard deviation of counts",
+   "value": 3.065,
+   "expected": 3.313,
+   "n": 3100,
+   "p": 0.775,
+   "reading": "replicated 95% range 2.815 to 4.399 over 400 draws; p column is the share of replicates at or above the observed value"
+  },
+  {
+   "id": "v9s-16",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Share of counties inside their 95% predictive interval",
+   "value": 0.999,
+   "expected": 0.95,
+   "n": 3100,
+   "p": null,
+   "reading": "in-sample"
+  },
+  {
+   "id": "v9s-17",
+   "group": "Spatial model, main priors (scaled intrinsic CAR, exact zero mean within each state)",
+   "label": "Residual Moran I, six nearest counties",
+   "value": -0.026,
+   "expected": null,
+   "n": 3100,
+   "p": 0.995,
+   "reading": "9078 adjacency pairs; 4 chains of 1000 draws after 1000 warm-up; divergent 0"
+  }
+ ]
+}

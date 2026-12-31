@@ -1,6 +1,8 @@
 # Agreement between the two databases after adding the duplicates found by the wider search and manual review
 # status: succeeded | started: 2026-12-31T13:26:26.347Z
 
+import json as _json, os as _os
+MATCHED = _json.load(open(_os.environ['CS_WORKDIR'] + '/.cache/nawac_matched_cases.json'))   # NAWAC case numbers judged to match a BFRO report; kept out of the public archive, available on request
 import os, json, numpy as np, pandas as pd, scipy.stats as st
 from matplotlib.path import Path
 C = os.environ['CS_WORKDIR'] + '/.cache/'; R = '/home/claude/results/'; rng = np.random.default_rng(20270104)
@@ -17,7 +19,7 @@ b = ball[ball.state.isin(FOUR.values())].copy(); b['fips'] = [county_of(x, y) fo
 nw = pd.DataFrame(json.load(open(R + 'nawac_history.json'))['rows']); nw = nw[nw.state.isin(FOUR.values())].copy(); nw['case'] = nw.id.str.replace('nawac-', ''); nw['fips'] = [county_of(x, y) for x, y in zip(nw.lon, nw.lat)]; nw = nw.dropna(subset=['fips'])
 IX = pd.read_csv(C + 'county_model_table.csv', dtype={'fips': str}); IX = IX[IX.fips.str[:2].isin(FOUR)].fips.values
 dup = set(json.load(open(C + 'nawac_bfro_duplicates.json'))['likely_duplicates'])
-clear = ['01050017', '02080023', '01070001', '01020040', '01010003', '01050014', '01050019', '01020059']; probable = ['01020024', '01050036', '03190002', '01060006']
+clear = MATCHED['clear_first_review']; probable = MATCHED['probable_first_review']
 print('reviewed cases present in the NAWAC table: clear %d of %d, probable %d of %d | already in the 74: %d' % (nw.case.isin(clear).sum(), len(clear), nw.case.isin(probable).sum(), len(probable), len(dup & set(clear + probable))))
 best = pd.read_csv(C + 'dup_candidates_wide.csv', dtype={'case': str}); print('candidate cases reviewed by hand (score 3 or more): %d of %d with any BFRO report within 25 miles and 2 years' % ((best.score >= 3).sum(), len(best)))
 yd = best[best.case.isin(clear + probable)]; print('year gap between the two databases for the %d added cases: %s' % (len(yd), (yd.byear - yd.nyear).value_counts().sort_index().to_dict()))
