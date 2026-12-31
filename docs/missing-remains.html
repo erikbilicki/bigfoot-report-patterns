@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Remains: a hypothetical population and evidence detection simulator</title>
+<meta name="claude:search" content="The Missing Remains is an interactive calculator about a hypothetical population of a large unknown mammal. You set population size, death rate, years and the chance that a death leads to identified remains, and it shows how likely it is that nothing would have been found. It has sliders, a reverse calculator, a heatmap, a Monte Carlo simulation and a table of sourced values for bears, wolves, mountain lions and apes. Also called a missing bones or absence of evidence calculator.">
+<meta name="description" content="If a breeding population of a large unknown mammal existed, how surprising would it be that no remains have been identified? An interactive calculator that makes the assumptions explicit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --lichen:#EDF1EA; --plate:#FFFFFF; --spruce:#16281F; --moss:#4C6152; --navy:#1F3A5F; --rust:#B4561A; --rule:#C9D2C6; --pale:#DDE5DA; --measure:66ch; }
+  * { box-sizing: border-box; }
+  html { font-size: 17px; }
+  body { margin:0; background:var(--lichen); color:var(--spruce); font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  a { color:var(--navy); text-underline-offset:0.18em; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid var(--rust); outline-offset:2px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 1.4rem; }
+  header.top { border-bottom:1px solid var(--rule); padding:3.2rem 0 2.4rem; }
+  .back { font-size:0.93rem; }
+  h1 { font-family:Bitter,Georgia,serif; font-weight:800; letter-spacing:-0.015em; font-size:clamp(2rem,5vw,3.4rem); line-height:1.05; margin:0.9rem 0 0; }
+  .sub { font-family:Bitter,Georgia,serif; font-size:1.3rem; margin:0.7rem 0 0; color:var(--moss); }
+  .standfirst { max-width:60ch; margin:1.2rem 0 0; font-size:1.08rem; }
+  h2 { font-family:Bitter,Georgia,serif; font-weight:600; font-size:1.55rem; line-height:1.2; margin:0 0 0.8rem; }
+  h3 { font-family:Bitter,Georgia,serif; font-weight:600; font-size:1.1rem; margin:1.6rem 0 0.5rem; }
+  section { padding:3rem 0 0; }
+  p { max-width:var(--measure); margin:0 0 0.9rem; }
+  .note { color:var(--moss); font-size:0.93rem; }
+  .first { background:var(--spruce); color:#EEF3EC; margin-top:2.4rem; padding:1.6rem 0 1.4rem; }
+  .first h2 { color:#fff; font-size:1.25rem; }
+  .first ul { margin:0; padding-left:1.1rem; max-width:72ch; } .first li { margin-bottom:0.35rem; }
+
+  .modes { display:inline-flex; border:1px solid var(--spruce); margin:0 0 1.4rem; }
+  .modes button { font:inherit; padding:0.45rem 1rem; border:0; background:transparent; color:var(--spruce); cursor:pointer; }
+  .modes button[aria-pressed="true"] { background:var(--spruce); color:#fff; }
+  .bench { display:grid; grid-template-columns:minmax(0,11fr) minmax(0,9fr); gap:2.2rem; align-items:start; }
+  .plate { background:var(--plate); border:1px solid var(--rule); padding:1.3rem 1.3rem 1.1rem; }
+  .result { position:sticky; top:1rem; }
+  fieldset { border:0; border-top:2px solid var(--spruce); margin:0 0 1.4rem; padding:0.9rem 0 0; }
+  legend { font-family:Bitter,Georgia,serif; font-weight:600; font-size:1.1rem; padding:0 0.6rem 0 0; }
+  .ctl { display:grid; grid-template-columns:minmax(0,1fr) 8.2rem; gap:0.2rem 0.9rem; align-items:center; padding:0.55rem 0; border-bottom:1px solid var(--rule); }
+  .ctl label { font-weight:600; } .ctl .help { grid-column:1 / -1; color:var(--moss); font-size:0.9rem; }
+  .ctl input[type=range] { width:100%; accent-color:var(--navy); grid-column:1; }
+  .numwrap { display:flex; align-items:center; gap:0.3rem; grid-column:2; grid-row:1 / span 2; }
+  .numwrap input { width:100%; font:inherit; font-variant-numeric:tabular-nums; padding:0.3rem 0.4rem; border:1px solid var(--moss); background:#fff; color:var(--spruce); text-align:right; }
+  .numwrap span { color:var(--moss); font-size:0.9rem; min-width:1.4rem; }
+  .ctl.off { opacity:0.5; }
+  .radio { display:flex; gap:1.2rem; flex-wrap:wrap; padding:0.5rem 0; border-bottom:1px solid var(--rule); }
+  .derived { font-size:0.93rem; color:var(--moss); padding:0.5rem 0; }
+  select, .btn { font:inherit; padding:0.4rem 0.7rem; border:1px solid var(--spruce); background:#fff; color:var(--spruce); cursor:pointer; }
+  .btn.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .btns { display:flex; flex-wrap:wrap; gap:0.6rem; margin:0.6rem 0; }
+
+  .big { font-family:Bitter,Georgia,serif; font-weight:800; font-size:clamp(2.4rem,6vw,3.6rem); line-height:1; color:var(--rust); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .biglabel { font-weight:600; margin:0 0 0.3rem; }
+  .plain-read { margin:0.7rem 0 0.9rem; }
+  .dots { display:block; width:100%; height:auto; margin:0.4rem 0 0.2rem; }
+  dl.nums { display:grid; grid-template-columns:1fr auto; gap:0.3rem 1rem; margin:0.9rem 0 0; border-top:1px solid var(--rule); padding-top:0.8rem; }
+  dl.nums dt { color:var(--moss); } dl.nums dd { margin:0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+
+  .chart { background:var(--plate); border:1px solid var(--rule); padding:0.9rem 0.9rem 0.5rem; margin:0 0 0.5rem; }
+  .chart h3 { margin:0 0 0.4rem; font-size:1rem; }
+  .chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .chart text { font-family:"Public Sans",system-ui,sans-serif; font-size:12px; fill:var(--moss); }
+  .cap { font-size:0.9rem; color:var(--moss); max-width:var(--measure); margin:0.3rem 0 1.4rem; }
+  .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem; align-items:start; }
+  table { border-collapse:collapse; width:100%; background:var(--plate); border:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:0.5rem 0.7rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th { font-weight:600; background:var(--pale); }
+  td.n, th.n { text-align:right; }
+  .scroll { overflow-x:auto; }
+  .funnel div.row { display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr) 6.5rem; gap:0.7rem; align-items:center; padding:0.28rem 0; font-size:0.95rem; }
+  .funnel .bar { height:1.05rem; background:var(--navy); min-width:2px; } .funnel .row:last-child .bar { background:var(--rust); }
+  .funnel .v { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+  .ranges { display:grid; grid-template-columns:minmax(0,1fr) 7rem 7rem; gap:0.4rem 0.7rem; align-items:center; }
+  .ranges input { font:inherit; width:100%; padding:0.3rem 0.4rem; border:1px solid var(--moss); text-align:right; font-variant-numeric:tabular-nums; }
+  .ranges .h { font-size:0.9rem; color:var(--moss); }
+  details { max-width:var(--measure); border-bottom:1px solid var(--rule); padding:0.8rem 0; }
+  summary { cursor:pointer; font-weight:600; }
+  code, .eq { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9rem; }
+  .eq { display:block; background:var(--plate); border-left:3px solid var(--navy); padding:0.5rem 0.8rem; margin:0.5rem 0 0.9rem; max-width:var(--measure); overflow-x:auto; white-space:pre; }
+  textarea { width:100%; max-width:var(--measure); height:9rem; font-family:ui-monospace,Menlo,monospace; font-size:0.82rem; border:1px solid var(--moss); padding:0.5rem; }
+  .tag { display:inline-block; font-size:0.8rem; padding:0.05rem 0.45rem; border:1px solid var(--moss); color:var(--moss); margin-left:0.4rem; vertical-align:middle; }
+  .adv-only { display:none; } body.adv .adv-only { display:block; }
+  #tests li.fail { color:var(--rust); font-weight:600; }
+  footer { margin-top:4rem; padding:2rem 0 3rem; border-top:1px solid var(--rule); color:var(--moss); font-size:0.9rem; }
+  .mini { display:none; }
+  @media (max-width:900px) { .mini { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--spruce); color:#fff; padding:0.5rem 1rem; gap:0.6rem; justify-content:space-between; align-items:baseline; font-size:0.93rem; } .mini b { font-family:Bitter,Georgia,serif; font-size:1.15rem; font-variant-numeric:tabular-nums; } footer { padding-bottom:5rem; } .bench, .two { grid-template-columns:1fr; } .result { position:static; } .three { grid-template-columns:1fr; } }
+  @media (max-width:640px) { html { font-size:16px; } .ctl { grid-template-columns:minmax(0,1fr) 7rem; } .funnel div.row { grid-template-columns:minmax(0,9rem) minmax(0,1fr) 5.2rem; } }
+  @media print { .mini { display:none !important; } .btns, .modes, input[type=range] { display:none; } .result { position:static; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="https://bigfoot.erikbilicki.com/">Back to the Bigfoot report patterns study</a>
+  <h1>The Missing Remains</h1>
+  <p class="sub">How meaningful is the absence of physical evidence?</p>
+  <p class="standfirst">A breeding population of large mammals produces deaths, and deaths leave bones. No remains of an unknown North American ape have been identified. This page lets you set the assumptions and see how surprising that absence would be under them.</p>
+</div></header>
+
+<div class="first"><div class="wrap">
+  <h2>What this calculator does and does not say</h2>
+  <ul>
+    <li>It does not assume the animal exists, and it does not give a probability that it does.</li>
+    <li>Every population number here is hypothetical. No default is an estimate for Bigfoot.</li>
+    <li>A low chance of finding nothing counts against the set of assumptions you entered. Change one and the answer changes.</li>
+    <li>A high chance of finding nothing is not evidence that the animal exists. An animal that does not exist also leaves no remains.</li>
+  </ul>
+</div></div>
+
+<div class="wrap">
+<section aria-labelledby="calc-h">
+  <h2 id="calc-h">Set the assumptions</h2>
+  <div class="modes" role="group" aria-label="Level of detail">
+    <button type="button" id="mode-basic" aria-pressed="true">Basic</button>
+    <button type="button" id="mode-adv" aria-pressed="false">Advanced</button>
+  </div>
+  <div class="bench">
+    <div>
+      <fieldset><legend>The hypothetical population</legend><div id="c-pop"></div><div id="c-years"></div>
+        <div class="radio" role="radiogroup" aria-label="How deaths are set">
+          <label><input type="radio" name="mm" value="rate" checked> Enter a yearly death rate</label>
+          <label><input type="radio" name="mm" value="life"> Derive it from life expectancy</label>
+        </div>
+        <div id="c-mort"></div><div id="c-life"></div>
+        <p class="derived" id="mort-derived"></p>
+        <div id="c-growth"></div><div id="c-range"></div>
+        <p class="derived" id="range-derived"></p>
+      </fieldset>
+      <fieldset><legend>Recovery of remains</legend>
+        <div id="c-p"></div>
+        <div class="adv-only">
+          <label class="radio"><span><input type="checkbox" id="use-stages"> Build the recovery chance from seven stages</span></label>
+          <div id="stages"></div>
+          <p class="note">Each stage is the chance of that step given that every earlier step happened. Multiplying such chances is exact and does not assume the steps are unrelated. What is unknown is the values themselves: for a hypothetical animal they are guesses, and they would differ by place and decade.</p>
+          <h3>Setting <span class="tag">hypothetical</span></h3>
+          <p><label for="env">Kind of country </label><select id="env"></select></p>
+          <p class="note" id="env-note"></p>
+          <div id="c-mpres"></div><div id="c-macc"></div><div id="c-msearch"></div>
+          <p class="note">Choosing a setting changes no number. No measured recovery rates exist for these settings, so the three multipliers start at 1 and are yours to move. They apply to stages 2, 1 and 3.</p>
+        </div>
+      </fieldset>
+      <div class="btns">
+        <button class="btn" type="button" id="reset">Reset to defaults</button>
+        <button class="btn" type="button" id="share">Copy a link to this scenario</button>
+        <button class="btn" type="button" id="csv">Download results (CSV)</button>
+        <button class="btn" type="button" id="summary">Download summary</button>
+        <button class="btn" type="button" id="copyres">Copy results as text</button>
+      </div>
+      <p class="note" id="share-msg" role="status"></p>
+    </div>
+
+    <div class="plate result" aria-live="polite">
+      <p class="biglabel">Chance that no remains were identified</p>
+      <div class="big" id="r-pzero"></div>
+      <p class="plain-read" id="r-read"></p>
+      <svg class="dots" id="dots" viewBox="0 0 400 104" role="img"></svg>
+      <p class="note" id="dots-cap"></p>
+      <dl class="nums">
+        <dt>Expected deaths over the period</dt><dd id="r-deaths"></dd>
+        <dt>Recovery chance per death</dt><dd id="r-p"></dd>
+        <dt>Expected identified remains</dt><dd id="r-lam"></dd>
+        <dt>Chance of at least one</dt><dd id="r-pany"></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="funnel-h">
+  <h2 id="funnel-h">From deaths to identified specimens</h2>
+  <div class="plate funnel" id="funnel"></div>
+  <p class="cap">Expected counts over the whole period. Bar lengths are on a log scale, because the last bars would vanish on an ordinary one.</p>
+</section>
+
+<section aria-labelledby="time-h">
+  <h2 id="time-h">Over time</h2>
+  <div class="three">
+    <div class="chart"><h3>Population</h3><div id="ch-pop"></div></div>
+    <div class="chart"><h3>Deaths: each year and running total</h3><div id="ch-deaths"></div></div>
+    <div class="chart"><h3>Chance of at least one identified find so far</h3><div id="ch-cum"></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="rev-h">
+  <h2 id="rev-h">Working backward from zero finds</h2>
+  <p>Start from the fact that nothing has been identified, and ask what the assumptions would have to be for that to be unsurprising. Pick how unsurprising.</p>
+  <p><label for="thr">Zero finds should have at least this chance: </label>
+    <select id="thr"><option value="0.5">50%</option><option value="0.1">10%</option><option value="0.05" selected>5%</option><option value="0.01">1%</option></select></p>
+  <div class="scroll"><table id="rev-table"><thead><tr><th>Question</th><th class="n">Answer</th><th>Reading</th></tr></thead><tbody></tbody></table></div>
+  <h3>All four thresholds</h3>
+  <div class="scroll"><table id="rev-all"><thead><tr><th class="n">Chance of zero finds</th><th class="n">Most expected finds</th><th class="n">Highest recovery chance per death</th><th class="n">One find per this many deaths</th><th class="n">Largest population</th></tr></thead><tbody></tbody></table></div>
+  <p class="cap">These are bounds that follow from the model and the other inputs. They are not estimates of any real population.</p>
+</section>
+
+<section aria-labelledby="heat-h">
+  <h2 id="heat-h">Population against recovery chance</h2>
+  <div class="chart"><div id="ch-heat"></div></div>
+  <p class="cap">Each cell is the chance of zero finds at that population and recovery chance, with the death rate, growth and years you set. Dark cells are combinations under which finding nothing would be close to impossible. The ring marks your scenario. Lines mark where the chance of zero finds is 50%, 5% and 1%.</p>
+</section>
+
+<section class="adv-only" aria-labelledby="sim-h">
+  <h2 id="sim-h">Simulation with uncertain inputs</h2>
+  <p>Nobody knows these inputs, so give each a range. Every run draws one value per input from its range, then plays out deaths and recoveries by chance.</p>
+  <div class="two">
+    <div>
+      <label class="radio"><span><input type="checkbox" id="auto-ranges" checked> Set ranges from the sliders (half to double; the overall recovery chance a tenth to ten times)</span></label>
+      <div class="ranges" id="ranges"></div>
+      <p class="note">Population and recovery chances are drawn evenly on a log scale, the others evenly. A different choice of distribution would change the results.</p>
+      <div class="ranges" style="margin-top:0.8rem">
+        <label for="iters">Runs</label><input id="iters" type="number" min="1000" max="200000" step="1000" value="10000"><span></span>
+        <label for="seed">Random seed</label><input id="seed" type="number" min="1" step="1" value="20270101"><span></span>
+      </div>
+      <div class="btns"><button class="btn primary" type="button" id="run">Run the simulation</button></div>
+    </div>
+    <div class="plate" id="sim-out" aria-live="polite"><p class="note">Not run yet.</p></div>
+  </div>
+  <div class="two" style="margin-top:1.4rem">
+    <div><div class="chart"><h3>Identified finds per simulated history</h3><div id="ch-hist"></div></div>
+      <p class="cap">The first bar is the share of simulated histories with nothing found.</p></div>
+    <div><div class="chart"><h3>Which assumption moves the answer most</h3><div id="ch-tor"></div></div>
+      <p class="cap">Expected finds when one input sits at the low or high end of its range and the rest sit in the middle. The longest bar is the assumption that matters most.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="ref-h">
+  <h2 id="ref-h">What is known for real animals</h2>
+  <p>These values are measured, and each links to its source. They are here to help you judge whether an input is reasonable for a large mammal. None of them is a value for the hypothetical animal.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Animal</th><th>Measured value</th><th>Where and how</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>American black bear</td><td>Yearly death rate about 17% (females) and 26% (males), subadults and adults</td><td>Age structures of North American populations, most of them hunted</td><td><a href="https://journalhosting.ucalgary.ca/index.php/arctic/article/download/65203/49117/185233">Bunnell and Tait 1985, Arctic 38(4)</a></td></tr>
+      <tr><td>American black bear</td><td>Oldest known wild bear: 39 years</td><td>Minnesota, died of natural causes in 2013</td><td><a href="https://myfwc.com/wildlifehabitats/managed/bear/facts/life-expectancy">Florida Fish and Wildlife Conservation Commission</a></td></tr>
+      <tr><td>Brown and grizzly bear</td><td>Yearly death rate about 17% (females) and 23% (males), subadults and adults</td><td>Same study and same caution: mostly hunted populations</td><td><a href="https://journalhosting.ucalgary.ca/index.php/arctic/article/download/65203/49117/185233">Bunnell and Tait 1985</a></td></tr>
+      <tr><td>Mountain lion</td><td>Adult yearly survival 0.81, so a death rate near 19%</td><td>58 radio-collared animals, greater Los Angeles, 2002 to 2019</td><td><a href="https://core.ac.uk/download/478907356.pdf">Benson and others, survival of mountain lions in a metropolitan area</a></td></tr>
+      <tr><td>Mountain lion</td><td>Yearly survival 56% for collared animals</td><td>Fragmented southern California, 13 years, no hunting</td><td><a href="https://escholarship.org/content/qt7605f85f/qt7605f85f.pdf?t=o3vln5">eScholarship copy of the study</a></td></tr>
+      <tr><td>Gray wolf</td><td>Adult yearly survival 78%</td><td>756 collared-wolf records, Superior National Forest, Minnesota, 1968 to 2018</td><td><a href="https://wolf.org/wp-content/uploads/2021/07/WolfMortalitySNF.pdf">Barber-Meyer, Wheeldon and Mech</a> (data: <a href="https://doi.org/10.5066/P9KVM4IH">doi:10.5066/P9KVM4IH</a>)</td></tr>
+      <tr><td>Gray wolf</td><td>Yearly survival 0.67 overall</td><td>150 radio-tagged wolves in Minnesota over 16 years</td><td><a href="https://doi.org/10.3389/fevo.2022.826358">doi:10.3389/fevo.2022.826358</a></td></tr>
+      <tr><td>Chimpanzee</td><td>Life expectancy at birth under 15 years; about 15 more years for those reaching maturity</td><td>Five wild study sites, 278 deaths</td><td><a href="https://doi.org/10.1006/jhev.2001.0469">Hill and others 2001, doi:10.1006/jhev.2001.0469</a></td></tr>
+      <tr><td>Chimpanzee</td><td>Life expectancy at birth 32.8 years</td><td>Ngogo, Uganda, a community with good food supply and no large predators</td><td><a href="https://www.pubmed.gov/28366199/">Wood and others 2017</a></td></tr>
+      <tr><td>Gorilla</td><td>Life expectancy at birth 17.9 years (SD 2.9)</td><td>As summarized in a study of wild mountain gorillas</td><td><a href="https://www.utupub.fi/bitstreams/19a76cf9-663a-4ef5-b84f-1593670d1435/download">Postreproductive lifespan in wild mountain gorillas</a></td></tr>
+      <tr><td>Large mammal carcasses</td><td>Found by scavengers in 30 hours on average; fully consumed in 81 hours on average</td><td>Camera traps on placed carcasses, temperate forest, Lithuania. This is soft tissue. Bones last longer.</td><td><a href="https://doi.org/10.6001/biologija.2026.72.2.2">doi:10.6001/biologija.2026.72.2.2</a></td></tr>
+      <tr><td>Any large mammal</td><td><strong>Unknown:</strong> the chance that a person finds, reports and has identified the remains of an animal that died of natural causes</td><td>I found no study that measures this. Hunter kills and roadkill are counted, but they are a different route and are not a stand-in.</td><td>None</td></tr>
+    </tbody></table></div>
+  <p class="cap">The last row is the one the argument turns on, and it is the one nobody has measured. Death rates in hunted or road-killed populations are higher than a remote, unhunted animal would have.</p>
+</section>
+
+<section aria-labelledby="meth-h">
+  <h2 id="meth-h">How it is calculated</h2>
+  <details open><summary>The formula model</summary>
+    <p>The population starts at N and changes by a fixed share g each year. Each year a share m of it dies. Each death is recovered and identified with chance p.</p>
+    <span class="eq">deaths in year t      = N × (1 + g)^(t − 1) × m
+expected deaths       = sum over all years
+expected finds  (λ)   = expected deaths × p
+chance of zero finds  = exp(−λ)
+chance of one or more = 1 − exp(−λ)</span>
+    <p>With no growth this reduces to N × m × years × p. The last two lines treat finds as a Poisson count, which fits when deaths are many and each has a small, separate chance of being recovered.</p>
+    <p>If you derive the death rate from life expectancy, the page uses m = 1 ÷ life expectancy at birth. That holds for a population of steady size and age mix. The two inputs are never used together.</p>
+    <p>Range size does not enter the chance. It is used only to show density, since the same population spread over more land may be harder to find. If you believe that, lower the recovery chance.</p>
+  </details>
+  <details><summary>The seven stages</summary>
+    <p>The recovery chance can be split into seven steps: the animal dies somewhere people can reach, identifiable remains last long enough, a person comes across them, sees they are unusual, collects or reports them, they reach a competent examiner, and the examination gives a firm identification. Each value is the chance of that step given all the earlier ones, so their product is the overall chance.</p>
+  </details>
+  <details><summary>Working backward</summary>
+    <span class="eq">most expected finds for zero to have chance q:  λmax = −ln(q)
+highest recovery chance  = λmax ÷ expected deaths
+largest population       = λmax ÷ (m × p × sum over years of (1 + g)^(t − 1))</span>
+  </details>
+  <details><summary>The simulation</summary>
+    <p>Each run draws population, death rate, growth and the uncertain recovery chances from their ranges, computes expected deaths, then draws the number of recovered and unrecovered deaths as two Poisson counts. That is exact when deaths are a Poisson count and each is recovered separately with the same chance. The spread in results has two sources, reported separately: not knowing the inputs, and chance in how events fall out even when the inputs are fixed.</p>
+    <p>With every range collapsed to a single value, the simulation reproduces the formula model within sampling error. The built-in checks below test this.</p>
+  </details>
+  <details><summary>Where the model can be wrong</summary>
+    <p>Deaths may cluster, as in a hard winter or a disease outbreak, which makes results more variable than the model says. Recovery chance is not constant: more people, roads, cameras and DNA testing now than in 1975. Chances differ by region. A population spread thin behaves differently from a dense one. The model treats one overall chance per death, so it cannot represent any of this unless you change the inputs to reflect it.</p>
+    <p>Absence of evidence does carry weight when the chance of detection is high. How much weight depends on inputs nobody has measured for this case.</p>
+  </details>
+  <details><summary>Built-in checks</summary>
+    <div class="btns"><button class="btn" type="button" id="run-tests">Run the checks</button></div>
+    <p id="tests-sum" role="status"></p><ul id="tests" class="note"></ul>
+  </details>
+  <details><summary>Results as text</summary>
+    <p class="note">The same content as the downloads, in case your browser blocks them.</p>
+    <textarea id="astext" readonly aria-label="Results as text"></textarea>
+  </details>
+</section>
+</div>
+
+<div class="mini" aria-hidden="true"><span>Chance that nothing was identified</span><b id="mini-pz"></b></div>
+<footer><div class="wrap">
+  <p>Part of the Bigfoot report patterns study by Erik Bilicki. The calculator is illustrative. Its defaults are a worked example, not findings.</p>
+</div></footer>
+
+<script>
+/* The Missing Remains: math for the calculator. No page code in this file, so it can be tested alone. */
+var RM = (function () {
+  'use strict';
+  var LN10 = Math.LN10;
+
+  /* Demography. In a stationary population, deaths per year = N / life expectancy at birth. */
+  function mortalityFromLifespan(lifeYears) { return lifeYears > 0 ? Math.min(1, 1 / lifeYears) : 1; }
+
+  /* Sum over years t = 0..Y-1 of (1+g)^t: the "population-years" multiplier for a population changing by g a year. */
+  function yearSum(g, years) {
+    if (years <= 0) return 0;
+    if (Math.abs(g) < 1e-12) return years;
+    return Math.expm1(years * Math.log1p(g)) / g;
+  }
+  function totalDeaths(pop, mort, g, years) { return pop * mort * yearSum(g, years); }
+
+  /* Year by year: population at the start of each year, deaths in it, cumulative deaths. */
+  function series(pop, mort, g, years) {
+    var out = [], cum = 0, n = pop;
+    for (var t = 0; t < years; t++) {
+      var d = n * mort; cum += d;
+      out.push({ year: t + 1, pop: n, deaths: d, cumDeaths: cum });
+      n = n * (1 + g);
+    }
+    return out;
+  }
+
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  /* Chain rule: P(all stages) = product of each stage's probability given the stages before it. */
+  function stageProduct(stages) { var p = 1; for (var i = 0; i < stages.length; i++) p *= clamp01(stages[i]); return p; }
+
+  function expectedRecoveries(deaths, p) { return deaths * p; }
+  function pZero(lambda) { return Math.exp(-lambda); }
+  function pAny(lambda) { return -Math.expm1(-lambda); }          /* accurate when lambda is tiny */
+  function log10PZero(lambda) { return -lambda / LN10; }          /* usable when exp(-lambda) underflows */
+
+  /* Reverse calculator, for "zero finds has at least probability q". */
+  function maxExpected(q) { return -Math.log(q); }
+  function maxRecoveryProb(q, deaths) { return deaths > 0 ? Math.min(1, maxExpected(q) / deaths) : 1; }
+  function populationBound(q, mort, g, years, p) {
+    var denom = mort * yearSum(g, years) * p;
+    return denom > 0 ? maxExpected(q) / denom : Infinity;
+  }
+  function yearsBound(q, pop, mort, g, p) {
+    var rate = pop * mort * p, K = maxExpected(q);
+    if (!(rate > 0)) return Infinity;
+    if (Math.abs(g) < 1e-12) return K / rate;
+    var arg = 1 + g * K / rate;
+    return arg > 0 ? Math.log(arg) / Math.log1p(g) : Infinity;    /* a shrinking population may never reach K */
+  }
+
+  /* Random numbers: seeded, so a run can be repeated. */
+  function rng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function lgamma(x) {
+    var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    var y = x, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp);
+    var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  /* Poisson draw: multiplication method below 10, Hormann's transformed rejection (PTRS) from 10 up. */
+  function poisson(rand, lam) {
+    if (!(lam > 0)) return 0;
+    if (lam < 10) {
+      var L = Math.exp(-lam), k = 0, p = 1;
+      do { k++; p *= rand(); } while (p > L);
+      return k - 1;
+    }
+    var slam = Math.sqrt(lam), loglam = Math.log(lam), b = 0.931 + 2.53 * slam, a = -0.059 + 0.02483 * b;
+    var invalpha = 1.1239 + 1.1328 / (b - 3.4), vr = 0.9277 - 3.6224 / (b - 2);
+    for (;;) {
+      var U = rand() - 0.5, V = rand(), us = 0.5 - Math.abs(U);
+      var kk = Math.floor((2 * a / us + b) * U + lam + 0.43);
+      if (us >= 0.07 && V <= vr) return kk;
+      if (kk < 0 || (us < 0.013 && V > us)) continue;
+      if (Math.log(V) + Math.log(invalpha) - Math.log(a / (us * us) + b) <= -lam + kk * loglam - lgamma(kk + 1)) return kk;
+    }
+  }
+  function draw(rand, r) {
+    if (!(r.hi > r.lo)) return r.lo;
+    if (r.log && r.lo > 0) return Math.exp(Math.log(r.lo) + rand() * (Math.log(r.hi) - Math.log(r.lo)));
+    return r.lo + rand() * (r.hi - r.lo);
+  }
+  function mid(r) { return (r.log && r.lo > 0) ? Math.sqrt(r.lo * r.hi) : (r.lo + r.hi) / 2; }
+
+  function quantile(sorted, q) {
+    if (!sorted.length) return NaN;
+    var pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+  }
+  function ranks(a) {
+    var idx = a.map(function (v, i) { return [v, i]; }).sort(function (x, y) { return x[0] - y[0]; }), r = new Array(a.length), i = 0;
+    while (i < idx.length) {
+      var j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+      var avg = (i + j) / 2 + 1; for (var k = i; k <= j; k++) r[idx[k][1]] = avg;
+      i = j + 1;
+    }
+    return r;
+  }
+  function pearson(x, y) {
+    var n = x.length, mx = 0, my = 0, i; for (i = 0; i < n; i++) { mx += x[i]; my += y[i]; } mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0; for (i = 0; i < n; i++) { var dx = x[i] - mx, dy = y[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+    return (sxx > 0 && syy > 0) ? sxy / Math.sqrt(sxx * syy) : 0;
+  }
+  function spearman(x, y) { return pearson(ranks(x), ranks(y)); }
+
+  /* Simulation. cfg = { pop, mort, growth: {lo,hi,log}, years, factors: [{name, lo, hi, log}] }.
+     Each run draws the uncertain inputs (parameter uncertainty), then draws how many deaths were and were not
+     recovered (process randomness). Recovered and unrecovered counts are independent Poisson draws, which is exact
+     when deaths are Poisson and each is recovered independently with the same probability. */
+  function simulate(cfg, n, seed) {
+    var rand = rng(seed), lam = new Array(n), deaths = new Array(n), rec = new Array(n), zero = 0, i, j;
+    var names = ['Population', 'Mortality', 'Growth'].concat(cfg.factors.map(function (f) { return f.name; }));
+    var ranges = [cfg.pop, cfg.mort, cfg.growth].concat(cfg.factors);
+    var draws = ranges.map(function () { return new Array(n); });
+    for (i = 0; i < n; i++) {
+      var N = draw(rand, cfg.pop), m = clamp01(draw(rand, cfg.mort)), g = draw(rand, cfg.growth), p = 1;
+      draws[0][i] = N; draws[1][i] = m; draws[2][i] = g;
+      for (j = 0; j < cfg.factors.length; j++) { var f = clamp01(draw(rand, cfg.factors[j])); draws[3 + j][i] = f; p *= f; }
+      var D = totalDeaths(N, m, g, cfg.years), l = D * p;
+      var r = poisson(rand, l), u = poisson(rand, D - l);
+      lam[i] = l; rec[i] = r; deaths[i] = r + u; if (r === 0) zero++;
+    }
+    var sl = lam.slice().sort(function (a, b) { return a - b; }), sd = deaths.slice().sort(function (a, b) { return a - b; }), sr = rec.slice().sort(function (a, b) { return a - b; });
+    var meanLam = 0, pz = 0; for (i = 0; i < n; i++) { meanLam += lam[i]; pz += Math.exp(-lam[i]); } meanLam /= n; pz /= n;
+    var varLam = 0; for (i = 0; i < n; i++) varLam += (lam[i] - meanLam) * (lam[i] - meanLam); varLam /= Math.max(1, n - 1);
+    var sens = [];
+    for (j = 0; j < ranges.length; j++) if (ranges[j].hi > ranges[j].lo) sens.push({ name: names[j], rho: spearman(draws[j], lam) });
+    var maxBin = Math.min(Math.max(10, Math.ceil(quantile(sr, 0.99))), 60), hist = new Array(maxBin + 2).fill(0);
+    for (i = 0; i < n; i++) hist[Math.min(rec[i], maxBin + 1)]++;
+    return {
+      n: n, seed: seed, pZeroSim: zero / n, pZeroSimSE: Math.sqrt(Math.max(zero / n * (1 - zero / n), 0) / n), pZeroAnalytic: pz,
+      deaths: { median: quantile(sd, 0.5), lo: quantile(sd, 0.025), hi: quantile(sd, 0.975) },
+      rec: { median: quantile(sr, 0.5), lo: quantile(sr, 0.025), hi: quantile(sr, 0.975) },
+      lambda: { median: quantile(sl, 0.5), lo: quantile(sl, 0.025), hi: quantile(sl, 0.975), mean: meanLam },
+      /* Var(count) = E[lambda] (process) + Var(lambda) (parameters) */
+      processShare: (meanLam + varLam) > 0 ? meanLam / (meanLam + varLam) : 1,
+      sens: sens.sort(function (a, b) { return Math.abs(b.rho) - Math.abs(a.rho); }), hist: hist, histMax: maxBin
+    };
+  }
+
+  /* One-at-a-time swing: expected recoveries with one input at its low or high end and the rest at their middle. */
+  function tornado(cfg) {
+    var names = ['Population', 'Mortality', 'Growth'].concat(cfg.factors.map(function (f) { return f.name; }));
+    var ranges = [cfg.pop, cfg.mort, cfg.growth].concat(cfg.factors);
+    function lam(v) { var p = 1; for (var j = 3; j < v.length; j++) p *= clamp01(v[j]); return totalDeaths(v[0], clamp01(v[1]), v[2], cfg.years) * p; }
+    var base = ranges.map(mid), out = [];
+    ranges.forEach(function (r, j) {
+      if (!(r.hi > r.lo)) return;
+      var a = base.slice(), b = base.slice(); a[j] = r.lo; b[j] = r.hi;
+      out.push({ name: names[j], lo: lam(a), hi: lam(b) });
+    });
+    out.sort(function (x, y) { return Math.abs(Math.log(y.hi / y.lo)) - Math.abs(Math.log(x.hi / x.lo)); });
+    return { base: lam(base), bars: out };
+  }
+
+  /* Checks that run in the page and under node. */
+  function selfTest() {
+    var T = [];
+    function near(a, b, tol) { return Math.abs(a - b) <= (tol || 1e-9) * Math.max(1, Math.abs(b)); }
+    function add(name, pass, detail) { T.push({ name: name, pass: !!pass, detail: detail }); }
+    var D = totalDeaths(2000, 0.05, 0, 50), L = expectedRecoveries(D, 0.001);
+    add('Reference case: expected deaths 5,000', near(D, 5000), D);
+    add('Reference case: expected recoveries 5', near(L, 5), L);
+    add('Reference case: P(zero) 0.6738%', near(pZero(L), 0.006737946999, 1e-9), pZero(L));
+    add('Reference case: P(at least one) 99.3262%', near(pAny(L), 0.993262053001, 1e-9), pAny(L));
+    add('Zero detection probability gives P(zero) = 1', pZero(expectedRecoveries(D, 0)) === 1 && pAny(0) === 0, pZero(0));
+    add('Zero population gives no deaths', totalDeaths(0, 0.05, 0, 50) === 0, 0);
+    var s = series(1500, 0.07, -0.02, 80), sum = s[s.length - 1].cumDeaths;
+    add('Changing population: closed form matches year-by-year sum', near(totalDeaths(1500, 0.07, -0.02, 80), sum, 1e-10), sum);
+    var s2 = series(300, 0.04, 0.03, 200);
+    add('Growing population over 200 years matches year-by-year sum', near(totalDeaths(300, 0.04, 0.03, 200), s2[199].cumDeaths, 1e-10), s2[199].cumDeaths);
+    add('Very small recovery probability keeps precision', near(pAny(5000 * 1e-12), 5e-9, 1e-6), pAny(5e-9));
+    add('Extreme case: huge expectation handled on the log scale', pZero(1e6) === 0 && near(log10PZero(1e6), -434294.4819, 1e-9), log10PZero(1e6));
+    add('Mortality from a 20-year life expectancy is 5%', near(mortalityFromLifespan(20), 0.05), mortalityFromLifespan(20));
+    add('Stage product 0.5 x 0.2 x 0.1 x 0.5 x 0.5 x 0.8 x 0.5 = 0.001', near(stageProduct([0.5, 0.2, 0.1, 0.5, 0.5, 0.8, 0.5]), 0.001), stageProduct([0.5, 0.2, 0.1, 0.5, 0.5, 0.8, 0.5]));
+    var pmax = maxRecoveryProb(0.05, 5000);
+    add('Reverse: recovery probability for 5% chance of zero is 0.0599%', near(pmax, 0.000599146454711, 1e-9), pmax);
+    add('Reverse: that probability returns P(zero) = 5%', near(pZero(5000 * pmax), 0.05), pZero(5000 * pmax));
+    var nb = populationBound(0.05, 0.05, 0, 50, 0.001);
+    add('Reverse: population bound returns P(zero) = 5%', near(pZero(totalDeaths(nb, 0.05, 0, 50) * 0.001), 0.05), nb);
+    var yb = yearsBound(0.10, 2000, 0.05, 0.01, 0.0005);
+    add('Reverse: years bound with growth returns P(zero) = 10%', near(pZero(totalDeaths(2000, 0.05, 0.01, yb) * 0.0005), 0.10, 1e-9), yb);
+    add('Reverse: shrinking population that never reaches the bound gives no limit', yearsBound(0.01, 10, 0.05, -0.2, 0.001) === Infinity, 'Infinity');
+    var r1 = rng(42), r2 = rng(42), same = true; for (var i = 0; i < 50; i++) if (r1() !== r2()) same = false;
+    add('Same seed gives the same random numbers', same, '');
+    [0.5, 5, 9.9, 10, 40, 5000].forEach(function (mu) {
+      var r = rng(7), n = 40000, m = 0, v = 0, x = []; for (var i = 0; i < n; i++) { var k = poisson(r, mu); x.push(k); m += k; } m /= n;
+      for (i = 0; i < n; i++) v += (x[i] - m) * (x[i] - m); v /= n - 1;
+      add('Poisson draws at mean ' + mu + ': mean and variance match', Math.abs(m - mu) < 5 * Math.sqrt(mu / n) && Math.abs(v / mu - 1) < 0.05, 'mean ' + m.toFixed(3) + ', variance ' + v.toFixed(3));
+    });
+    var fixed = { pop: { lo: 2000, hi: 2000 }, mort: { lo: 0.05, hi: 0.05 }, growth: { lo: 0, hi: 0 }, years: 50, factors: [{ name: 'p', lo: 0.001, hi: 0.001 }] };
+    var sim = simulate(fixed, 20000, 123);
+    add('Simulation with fixed inputs matches the formula for P(zero)', Math.abs(sim.pZeroSim - Math.exp(-5)) < 4 * Math.sqrt(Math.exp(-5) * (1 - Math.exp(-5)) / 20000), sim.pZeroSim);
+    add('Simulation with fixed inputs: median deaths near 5,000', Math.abs(sim.deaths.median - 5000) < 15, sim.deaths.median);
+    add('Simulation with fixed inputs: all spread is process randomness', near(sim.processShare, 1, 1e-6), sim.processShare);
+    var sim2 = simulate(fixed, 20000, 123);
+    add('Simulation repeats exactly with the same seed', sim2.pZeroSim === sim.pZeroSim && sim2.rec.hi === sim.rec.hi, '');
+    var wide = { pop: { lo: 500, hi: 5000, log: true }, mort: { lo: 0.03, hi: 0.08 }, growth: { lo: -0.01, hi: 0.01 }, years: 50, factors: [{ name: 'p', lo: 1e-5, hi: 1e-2, log: true }] };
+    var sw = simulate(wide, 20000, 9);
+    add('Simulation with uncertain inputs: simulated and averaged P(zero) agree', Math.abs(sw.pZeroSim - sw.pZeroAnalytic) < 4 * sw.pZeroSimSE + 1e-4, sw.pZeroSim + ' vs ' + sw.pZeroAnalytic);
+    add('Sensitivity ranks the widest input first', sw.sens[0].name === 'p', sw.sens[0].name);
+    var tor = tornado(wide);
+    add('Tornado puts the widest input first', tor.bars[0].name === 'p', tor.bars[0].name);
+    return T;
+  }
+
+  return {
+    mortalityFromLifespan: mortalityFromLifespan, yearSum: yearSum, totalDeaths: totalDeaths, series: series, stageProduct: stageProduct,
+    expectedRecoveries: expectedRecoveries, pZero: pZero, pAny: pAny, log10PZero: log10PZero, maxExpected: maxExpected,
+    maxRecoveryProb: maxRecoveryProb, populationBound: populationBound, yearsBound: yearsBound, rng: rng, poisson: poisson,
+    simulate: simulate, tornado: tornado, quantile: quantile, selfTest: selfTest, clamp01: clamp01, mid: mid
+  };
+})();
+
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var C = { navy: '#1F3A5F', rust: '#B4561A', moss: '#4C6152', rule: '#C9D2C6', spruce: '#16281F', pale: '#DDE5DA' };
+  var DEF = { pop: 2000, years: 50, mm: 'rate', mort: 5, life: 20, growth: 0, range: 500000, p: 0.1, adv: 0, stages: 0,
+    s1: 50, s2: 20, s3: 10, s4: 50, s5: 50, s6: 80, s7: 50, mpres: 1, macc: 1, msearch: 1, env: 0, thr: 0.05 };
+  var S = JSON.parse(JSON.stringify(DEF));
+  var STAGES = [
+    ['s1', 'Dies somewhere people can reach'], ['s2', 'Identifiable remains last long enough'], ['s3', 'A person comes across them'],
+    ['s4', 'The person sees they are unusual'], ['s5', 'They are collected or reported'], ['s6', 'They reach a competent examiner'], ['s7', 'The examination gives a firm identification']];
+  var ENVS = [
+    ['No particular setting', 'Pick a setting to see which assumptions it bears on.'],
+    ['Dense temperate rainforest', 'Bears on how long remains last (wet ground, heavy growth) and on how much ground people cover off trail.'],
+    ['Mixed deciduous forest', 'Bears on leaf litter covering remains and on how many hunters and hikers pass through.'],
+    ['Boreal forest', 'Bears on how few people are present and on cold slowing decay.'],
+    ['Mountainous wilderness', 'Bears on how much of the land people can reach at all.'],
+    ['Wooded wetlands', 'Bears on remains sinking or being covered, and on access by foot.'],
+    ['Farm and forest edge', 'Bears on access and on how many people are present.'],
+    ['Heavy recreational use', 'Bears on how many people are present and where they go.']];
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, kids) {
+    var e = document.createElementNS(NS, tag), k;
+    for (k in attrs) e.setAttribute(k, attrs[k]);
+    (kids || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function sig(x, n) { if (x === 0) return '0'; var s = Number(x.toPrecision(n)); return Math.abs(s) >= 1e6 || Math.abs(s) < 1e-4 ? s.toExponential(Math.max(0, n - 1)) : String(s); }
+  function num(x) { if (!isFinite(x)) return 'no limit'; if (x >= 100) return Math.round(x).toLocaleString('en-US'); return sig(x, 3); }
+  function pct(p) { if (p >= 0.9995) return (p >= 0.99995 ? sig(p * 100, 6) : sig(p * 100, 4)) + '%'; if (p >= 1e-6) return sig(p * 100, 3) + '%'; return sig(p * 100, 2) + '%'; }
+  function pzText(lam) {
+    var p = RM.pZero(lam);
+    if (p > 0 && p >= 1e-300) return pct(p);
+    return '10^' + Math.round(RM.log10PZero(lam)).toLocaleString('en-US');
+  }
+  function oneIn(lam) {
+    var l10 = -RM.log10PZero(lam);
+    if (l10 < 0.3) return null;
+    if (l10 < 9) return 'about 1 in ' + Math.round(Math.pow(10, l10)).toLocaleString('en-US');
+    return '1 in 10^' + Math.round(l10).toLocaleString('en-US');
+  }
+
+  /* One slider with an editable number beside it. */
+  var CT = {};
+  function control(host, key, o) {
+    var id = 'i-' + key, wrap = document.createElement('div'); wrap.className = 'ctl';
+    wrap.innerHTML = '<label for="' + id + '-n">' + o.label + '</label><div class="numwrap"><input id="' + id + '-n" type="number" inputmode="decimal" step="any" min="' + o.min + '" max="' + o.max + '"><span>' + (o.unit || '') + '</span></div>' +
+      '<input id="' + id + '-r" type="range" min="0" max="1000" step="1" aria-label="' + o.label + ' slider">' + (o.help ? '<div class="help">' + o.help + '</div>' : '');
+    $(host).appendChild(wrap);
+    var r = wrap.querySelector('input[type=range]'), n = wrap.querySelector('input[type=number]');
+    function toPos(v) { v = Math.min(o.max, Math.max(o.min, v)); return Math.round(1000 * (o.log ? Math.log(v / o.min) / Math.log(o.max / o.min) : (v - o.min) / (o.max - o.min))); }
+    function fromPos(t) { t /= 1000; var v = o.log ? o.min * Math.pow(o.max / o.min, t) : o.min + t * (o.max - o.min); return o.round ? o.round(v) : Number(v.toPrecision(3)); }
+    function show() { r.value = toPos(S[key]); if (document.activeElement !== n) n.value = S[key]; }
+    r.addEventListener('input', function () { S[key] = fromPos(+r.value); n.value = S[key]; render(); });
+    n.addEventListener('input', function () { var v = parseFloat(n.value); if (isFinite(v)) { S[key] = Math.min(o.max, Math.max(o.min, v)); r.value = toPos(S[key]); render(); } });
+    n.addEventListener('blur', function () { n.value = S[key]; });
+    CT[key] = { show: show, wrap: wrap, r: r, n: n };
+  }
+  var int = function (v) { return Math.max(1, Math.round(Number(v.toPrecision(2)))); };
+  control('c-pop', 'pop', { label: 'Population size', min: 10, max: 100000, log: true, round: int, unit: '', help: 'Individuals at the start of the period.' });
+  control('c-years', 'years', { label: 'Observation period', min: 1, max: 200, round: Math.round, unit: 'yr', help: 'How many years people have had the chance to find remains.' });
+  control('c-mort', 'mort', { label: 'Yearly death rate', min: 0.1, max: 50, log: true, unit: '%' });
+  control('c-life', 'life', { label: 'Life expectancy at birth', min: 2, max: 100, round: Math.round, unit: 'yr' });
+  control('c-growth', 'growth', { label: 'Yearly growth or decline', min: -5, max: 5, round: function (v) { return Math.round(v * 10) / 10; }, unit: '%', help: 'Zero means a steady population.' });
+  control('c-range', 'range', { label: 'Range', min: 100, max: 3000000, log: true, round: int, unit: 'mi²', help: 'Shown as density only. It does not change the chance.' });
+  control('c-p', 'p', { label: 'Chance a death leads to identified remains', min: 1e-6, max: 100, log: true, unit: '%', help: 'Found, recognized, reported, examined and identified. The whole chain.' });
+  STAGES.forEach(function (s, i) { control('stages', s[0], { label: (i + 1) + '. ' + s[1], min: 0.01, max: 100, log: true, unit: '%' }); });
+  control('c-mpres', 'mpres', { label: 'Remains survival multiplier', min: 0.1, max: 10, log: true, unit: '×', help: 'Decay, scavenging, soil.' });
+  control('c-macc', 'macc', { label: 'Accessibility multiplier', min: 0.1, max: 10, log: true, unit: '×' });
+  control('c-msearch', 'msearch', { label: 'Human search effort multiplier', min: 0.1, max: 10, log: true, unit: '×' });
+  ENVS.forEach(function (e, i) { var o = document.createElement('option'); o.value = i; o.textContent = e[0]; $('env').appendChild(o); });
+
+  /* Derived quantities from the state. */
+  function model() {
+    var m = S.mm === 'life' ? RM.mortalityFromLifespan(S.life) : S.mort / 100, g = S.growth / 100;
+    var st = null, p = S.p / 100;
+    if (S.adv && S.stages) {
+      st = STAGES.map(function (s) { return S[s[0]] / 100; });
+      st[0] = RM.clamp01(st[0] * S.macc); st[1] = RM.clamp01(st[1] * S.mpres); st[2] = RM.clamp01(st[2] * S.msearch);
+      p = RM.stageProduct(st);
+    }
+    var deaths = RM.totalDeaths(S.pop, m, g, S.years);
+    return { m: m, g: g, p: p, st: st, deaths: deaths, lam: deaths * p, ser: RM.series(S.pop, m, g, S.years) };
+  }
+
+  /* Charts. */
+  function width(host) { return Math.max(260, $(host).clientWidth || 300); }
+  function axisFmt(v) { var a = Math.abs(v); return a >= 1e6 ? sig(v / 1e6, 3) + 'M' : a >= 1e3 ? sig(v / 1e3, 3) + 'k' : sig(v, 3); }
+  function niceMax(v) { if (!(v > 0)) return 1; var e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; }
+  function lineChart(host, o) {
+    var W = width(host), H = 200, L = 46, R = 12, T = 10, B = 34, iw = W - L - R, ih = H - T - B;
+    var xmax = o.xmax, ymax = o.ymax || niceMax(Math.max.apply(null, o.series.map(function (s) { return Math.max.apply(null, s.y); })));
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': o.aria });
+    for (var i = 0; i <= 4; i++) {
+      var yv = ymax * i / 4, y = T + ih - ih * i / 4;
+      svg.appendChild(el('line', { x1: L, x2: L + iw, y1: y, y2: y, stroke: C.rule, 'stroke-width': 1 }));
+      svg.appendChild(el('text', { x: L - 6, y: y + 4, 'text-anchor': 'end' }, [o.yfmt ? o.yfmt(yv) : axisFmt(yv)]));
+    }
+    [1, Math.round(xmax / 2), xmax].filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (xv) {
+      svg.appendChild(el('text', { x: L + iw * (xmax > 1 ? (xv - 1) / (xmax - 1) : 0), y: H - 16, 'text-anchor': 'middle' }, [String(xv)]));
+    });
+    svg.appendChild(el('text', { x: L + iw / 2, y: H - 2, 'text-anchor': 'middle' }, ['year']));
+    o.series.forEach(function (s) {
+      var d = s.y.map(function (v, i) { return (i ? 'L' : 'M') + (L + iw * (xmax > 1 ? i / (xmax - 1) : 0)).toFixed(1) + ' ' + (T + ih - ih * Math.min(1, v / ymax)).toFixed(1); }).join('');
+      if (s.y.length === 1) d += 'h' + iw;
+      var path = el('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': 2.2 }); if (s.dash) path.setAttribute('stroke-dasharray', s.dash);
+      path.appendChild(el('title', {}, [s.name + ': ' + (o.yfmt ? o.yfmt(s.y[0]) : num(s.y[0])) + ' in year 1, ' + (o.yfmt ? o.yfmt(s.y[s.y.length - 1]) : num(s.y[s.y.length - 1])) + ' in year ' + xmax]));
+      svg.appendChild(path);
+    });
+    if (o.series.length > 1) o.series.forEach(function (s, i) {
+      svg.appendChild(el('line', { x1: L + 8, x2: L + 28, y1: T + 9 + i * 16, y2: T + 9 + i * 16, stroke: s.color, 'stroke-width': 2.2, 'stroke-dasharray': s.dash || '' }));
+      svg.appendChild(el('text', { x: L + 33, y: T + 13 + i * 16, style: 'fill:' + C.spruce + ';paint-order:stroke;stroke:#fff;stroke-width:3px' }, [s.name]));
+    });
+    $(host).replaceChildren(svg);
+  }
+
+  function heat(M) {
+    var host = 'ch-heat', W = width(host), H = Math.min(430, Math.max(300, W * 0.5)), L = 64, R = 14, T = 12, B = 48, iw = W - L - R, ih = H - T - B;
+    var nx = 40, ny = 28, x0 = -6, x1 = 0, y0 = 1, y1 = 5, S1 = M.m * RM.yearSum(M.g, S.years);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Grid of the chance of zero finds, population from 10 to 100,000 against recovery chance from 0.0001% to 100%. Your scenario gives ' + pzText(M.lam) + '.' });
+    function mix(t) { var a = [237, 241, 234], b = [31, 58, 95]; return 'rgb(' + a.map(function (v, i) { return Math.round(b[i] + (v - b[i]) * t); }).join(',') + ')'; }
+    for (var i = 0; i < nx; i++) for (var j = 0; j < ny; j++) {
+      var lp = x0 + (x1 - x0) * (i + 0.5) / nx, lN = y0 + (y1 - y0) * (j + 0.5) / ny, lam = Math.pow(10, lN) * S1 * Math.pow(10, lp), pz = Math.exp(-lam);
+      var c = el('rect', { x: (L + iw * i / nx).toFixed(1), y: (T + ih - ih * (j + 1) / ny).toFixed(1), width: (iw / nx + 0.6).toFixed(1), height: (ih / ny + 0.6).toFixed(1), fill: mix(pz) });
+      c.appendChild(el('title', {}, ['Population ' + num(Math.pow(10, lN)) + ', recovery chance ' + pct(Math.pow(10, lp)) + ': chance of zero finds ' + pzText(lam)]));
+      svg.appendChild(c);
+    }
+    function X(lp) { return L + iw * (lp - x0) / (x1 - x0); } function Y(lN) { return T + ih - ih * (lN - y0) / (y1 - y0); }
+    [[0.5, '50%', 0.5, -1], [0.05, '5%', 0.22, 1], [0.01, '1%', 0.8, 1]].forEach(function (q) {
+      if (!(S1 > 0)) return;
+      var K = -Math.log(q[0]), pts = [];
+      for (var lp = x0; lp <= x1 + 1e-9; lp += 0.05) { var lN = Math.log10(K / (S1 * Math.pow(10, lp))); if (lN >= y0 && lN <= y1) pts.push([X(lp), Y(lN)]); }
+      if (pts.length < 2) return;
+      svg.appendChild(el('path', { d: pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''), fill: 'none', stroke: '#fff', 'stroke-width': 3.2 }));
+      svg.appendChild(el('path', { d: pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''), fill: 'none', stroke: C.rust, 'stroke-width': 1.6 }));
+      var mid = pts[Math.floor(pts.length * q[2])];
+      svg.appendChild(el('text', { x: mid[0] + 8 * q[3], y: mid[1] + (q[3] > 0 ? -6 : 14), 'text-anchor': q[3] > 0 ? 'start' : 'end', style: 'fill:' + C.rust + ';font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px' }, [q[1]]));
+    });
+    for (var e = x0; e <= x1; e++) svg.appendChild(el('text', { x: X(e), y: T + ih + 16, 'text-anchor': 'middle' }, [sig(Math.pow(10, e) * 100, 1) + '%']));
+    svg.appendChild(el('text', { x: L + iw / 2, y: H - 6, 'text-anchor': 'middle' }, ['chance a death leads to identified remains']));
+    for (e = y0; e <= y1; e++) svg.appendChild(el('text', { x: L - 8, y: Y(e) + 4, 'text-anchor': 'end' }, [Math.pow(10, e).toLocaleString('en-US')]));
+    svg.appendChild(el('text', { x: 14, y: T + ih / 2, 'text-anchor': 'middle', transform: 'rotate(-90 14 ' + (T + ih / 2) + ')' }, ['population']));
+    var px = Math.log10(Math.max(M.p, 1e-12)), py = Math.log10(S.pop);
+    if (px >= x0 && px <= x1) {
+      svg.appendChild(el('circle', { cx: X(px), cy: Y(py), r: 8, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
+      svg.appendChild(el('circle', { cx: X(px), cy: Y(py), r: 8, fill: 'none', stroke: C.rust, 'stroke-width': 2.2 }));
+    }
+    $(host).replaceChildren(svg);
+  }
+
+  function dots(M) {
+    var svg = $('dots'), pz = RM.pZero(M.lam), k = Math.round(pz * 1000), cols = 50, rows = 20, kids = [];
+    for (var i = 0; i < 1000; i++) kids.push(el('circle', { cx: 4 + (i % cols) * 8, cy: 4 + Math.floor(i / cols) * 5, r: 1.7, fill: i < k ? C.rust : C.rule }));
+    svg.setAttribute('viewBox', '0 0 400 ' + (rows * 5 + 3));
+    svg.setAttribute('aria-label', k + ' of 1,000 dots filled.');
+    svg.replaceChildren.apply(svg, kids);
+    $('dots-cap').textContent = 'Of 1,000 histories played out under these assumptions, about ' + (k === 0 && pz > 0 ? 'none' : k.toLocaleString('en-US')) + ' would end with nothing identified.';
+  }
+
+  function funnel(M) {
+    var rows = [['Deaths', M.deaths]];
+    if (M.st) { var v = M.deaths; STAGES.forEach(function (s, i) { v *= M.st[i]; rows.push([s[1], v]); }); }
+    else rows.push(['Identified remains', M.lam]);
+    var top = Math.max(M.deaths, 1), floor = 1e-4, span = Math.log10(top / floor);
+    $('funnel').innerHTML = rows.map(function (r) {
+      var w = r[1] > 0 ? Math.max(0.5, 100 * Math.log10(Math.max(r[1], floor) / floor) / span) : 0;
+      return '<div class="row"><span>' + r[0] + '</span><span><span class="bar" style="display:block;width:' + w.toFixed(1) + '%"></span></span><span class="v">' + num(r[1]) + '</span></div>';
+    }).join('');
+  }
+
+  function reverse(M) {
+    var q = +S.thr, K = RM.maxExpected(q), pm = RM.maxRecoveryProb(q, M.deaths), nb = RM.populationBound(q, M.m, M.g, S.years, M.p), yb = RM.yearsBound(q, S.pop, M.m, M.g, M.p);
+    var qt = Math.round(q * 100) + '%';
+    var rows = [
+      ['With this population, death rate and period, how low must the recovery chance be?', pct(pm), 'At most one identified find per ' + num(1 / pm) + ' deaths. Your setting is ' + pct(M.p) + (M.p <= pm ? ', which is inside the bound.' : ', which is above it.')],
+      ['With this recovery chance, how large could the population be?', num(nb), 'Your setting is ' + num(S.pop) + (S.pop <= nb ? ', inside the bound.' : ', above it.')],
+      ['With this population and recovery chance, how many years could pass?', isFinite(yb) ? num(yb) + ' yr' : 'no limit', isFinite(yb) ? 'Your setting is ' + S.years + ' years' + (S.years <= yb ? ', inside the bound.' : ', beyond it.') : 'The population shrinks too fast to ever reach the bound.']];
+    $('rev-table').tBodies[0].innerHTML = rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="n"><strong>' + r[1] + '</strong></td><td>' + r[2] + '</td></tr>'; }).join('');
+    $('rev-all').tBodies[0].innerHTML = [0.5, 0.1, 0.05, 0.01].map(function (t) {
+      var p = RM.maxRecoveryProb(t, M.deaths);
+      return '<tr' + (t === q ? ' style="font-weight:600"' : '') + '><td class="n">' + Math.round(t * 100) + '%</td><td class="n">' + sig(RM.maxExpected(t), 3) + '</td><td class="n">' + pct(p) + '</td><td class="n">' + num(1 / p) + '</td><td class="n">' + num(RM.populationBound(t, M.m, M.g, S.years, M.p)) + '</td></tr>';
+    }).join('');
+    return { K: K, pm: pm, nb: nb, yb: yb, qt: qt };
+  }
+
+  /* Simulation ranges. */
+  var RKEYS = [];
+  function rangeDefs(M) {
+    var defs = [
+      { key: 'pop', name: 'Population', lo: S.pop / 2, hi: S.pop * 2, log: true, scale: 1, unit: '' },
+      { key: 'mort', name: 'Mortality', label: 'Yearly death rate, %', lo: M.m * 50, hi: Math.min(100, M.m * 200), scale: 0.01 },
+      { key: 'growth', name: 'Growth', label: 'Yearly growth, %', lo: S.growth - 0.5, hi: S.growth + 0.5, scale: 0.01 }];
+    function pr(key, name, label, v, f) { return { key: key, name: name, label: label + ', %', lo: v * 100 / f, hi: Math.min(100, v * 100 * f), log: true, scale: 0.01 }; }
+    if (M.st) defs.push(pr('pres', 'Remains preservation', 'Remains last (stage 2)', M.st[1], 2), pr('disc', 'Human discovery', 'Person finds them (stage 3)', M.st[2], 2), pr('ident', 'Scientific identification', 'Firm identification (stage 7)', M.st[6], 2));
+    else defs.push(pr('p', 'Recovery chance', 'Recovery chance per death', M.p, 10));
+    return defs;
+  }
+  var RV = {};
+  function drawRanges(M) {
+    var defs = rangeDefs(M), auto = $('auto-ranges').checked, sigkey = defs.map(function (d) { return d.key; }).join();
+    if (auto || RKEYS.join() !== sigkey) { RV = {}; defs.forEach(function (d) { RV[d.key] = { lo: Number(d.lo.toPrecision(3)), hi: Number(d.hi.toPrecision(3)) }; }); }
+    RKEYS = defs.map(function (d) { return d.key; });
+    var h = '<span class="h">Input</span><span class="h">Low</span><span class="h">High</span>';
+    defs.forEach(function (d) {
+      h += '<label for="rg-' + d.key + '-lo">' + (d.label || d.name) + '</label><input id="rg-' + d.key + '-lo" type="number" step="any" value="' + RV[d.key].lo + '"' + (auto ? ' disabled' : '') + ' aria-label="' + (d.label || d.name) + ' low"><input id="rg-' + d.key + '-hi" type="number" step="any" value="' + RV[d.key].hi + '"' + (auto ? ' disabled' : '') + ' aria-label="' + (d.label || d.name) + ' high">';
+    });
+    $('ranges').innerHTML = h;
+    defs.forEach(function (d) { ['lo', 'hi'].forEach(function (e) { $('rg-' + d.key + '-' + e).addEventListener('change', function (ev) { var v = parseFloat(ev.target.value); if (isFinite(v)) RV[d.key][e] = v; drawTornado(model()); }); }); });
+  }
+  function simConfig(M) {
+    var defs = rangeDefs(M);
+    function R(d) { var lo = Math.min(RV[d.key].lo, RV[d.key].hi) * d.scale, hi = Math.max(RV[d.key].lo, RV[d.key].hi) * d.scale; return { name: d.name, lo: lo, hi: hi, log: !!d.log && lo > 0 }; }
+    var by = {}; defs.forEach(function (d) { by[d.key] = R(d); });
+    var factors = [];
+    if (M.st) {
+      var fixed = M.st[0] * M.st[3] * M.st[4] * M.st[5];
+      factors = [by.pres, by.disc, by.ident, { name: 'Other stages (fixed)', lo: fixed, hi: fixed }];
+    } else factors = [by.p];
+    return { pop: by.pop, mort: by.mort, growth: by.growth, years: S.years, factors: factors };
+  }
+  function drawTornado(M) {
+    if (!S.adv) return;
+    var t = RM.tornado(simConfig(M)), host = 'ch-tor', W = width(host), rowH = 30, L = 150, R = 16, T = 8, B = 36, H = T + B + rowH * Math.max(1, t.bars.length), iw = W - L - R;
+    var vals = [t.base].concat.apply([t.base], t.bars.map(function (b) { return [b.lo, b.hi]; })).filter(function (v) { return v > 0; });
+    var a = Math.floor(Math.log10(Math.min.apply(null, vals))), b = Math.ceil(Math.log10(Math.max.apply(null, vals))); if (a === b) b = a + 1;
+    function X(v) { return L + iw * (Math.log10(Math.max(v, Math.pow(10, a))) - a) / (b - a); }
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Range of expected finds as each input moves across its range. Largest: ' + (t.bars[0] ? t.bars[0].name : 'none') + '.' });
+    for (var e = a; e <= b; e++) { svg.appendChild(el('line', { x1: X(Math.pow(10, e)), x2: X(Math.pow(10, e)), y1: T, y2: H - B, stroke: C.rule })); if ((b - a) <= 8 || (e - a) % 2 === 0) svg.appendChild(el('text', { x: X(Math.pow(10, e)), y: H - B + 15, 'text-anchor': 'middle' }, [sig(Math.pow(10, e), 1)])); }
+    svg.appendChild(el('text', { x: L + iw / 2, y: H - 4, 'text-anchor': 'middle' }, ['expected identified finds (log scale)']));
+    t.bars.forEach(function (bar, i) {
+      var y = T + i * rowH + 6, x1 = X(Math.min(bar.lo, bar.hi)), x2 = X(Math.max(bar.lo, bar.hi));
+      var r = el('rect', { x: x1, y: y, width: Math.max(2, x2 - x1), height: rowH - 12, fill: C.navy });
+      r.appendChild(el('title', {}, [bar.name + ': ' + num(bar.lo) + ' at the low end, ' + num(bar.hi) + ' at the high end']));
+      svg.appendChild(r); svg.appendChild(el('text', { x: L - 8, y: y + 13, 'text-anchor': 'end', style: 'fill:' + C.spruce }, [bar.name]));
+    });
+    svg.appendChild(el('line', { x1: X(t.base), x2: X(t.base), y1: T, y2: H - B, stroke: C.rust, 'stroke-width': 2 }));
+    $(host).replaceChildren(svg);
+  }
+  var lastSim = null;
+  function runSim() {
+    var M = model(), n = Math.min(200000, Math.max(1000, Math.round(+$('iters').value || 10000))), seed = Math.max(1, Math.round(+$('seed').value || 1));
+    $('sim-out').innerHTML = '<p class="note">Running...</p>';
+    setTimeout(function () {
+      var r = RM.simulate(simConfig(M), n, seed); lastSim = r;
+      $('sim-out').innerHTML = '<p class="biglabel">Chance of zero finds, inputs uncertain</p><div class="big">' + pct(r.pZeroAnalytic) + '</div>' +
+        '<p class="note">Counted directly from the runs: ' + pct(r.pZeroSim) + ' (give or take ' + pct(2 * r.pZeroSimSE) + ').</p><dl class="nums">' +
+        '<dt>Chance of at least one find</dt><dd>' + pct(1 - r.pZeroAnalytic) + '</dd>' +
+        '<dt>Deaths, median (95% of runs)</dt><dd>' + num(r.deaths.median) + ' (' + num(r.deaths.lo) + ' to ' + num(r.deaths.hi) + ')</dd>' +
+        '<dt>Identified finds, median (95% of runs)</dt><dd>' + num(r.rec.median) + ' (' + num(r.rec.lo) + ' to ' + num(r.rec.hi) + ')</dd>' +
+        '<dt>Expected finds, median (95% of runs)</dt><dd>' + num(r.lambda.median) + ' (' + num(r.lambda.lo) + ' to ' + num(r.lambda.hi) + ')</dd>' +
+        '<dt>Spread from not knowing the inputs</dt><dd>' + sig((1 - r.processShare) * 100, 3) + '%</dd>' +
+        '<dt>Spread from chance alone</dt><dd>' + sig(r.processShare * 100, 3) + '%</dd></dl>' +
+        '<p class="note">' + n.toLocaleString('en-US') + ' runs, seed ' + seed + '. The same seed and inputs give the same result.' + (r.sens.length ? ' Rank correlation with expected finds: ' + r.sens.map(function (s) { return s.name + ' ' + s.rho.toFixed(2); }).join(', ') + '.' : '') + '</p>';
+      var host = 'ch-hist', W = width(host), H = 220, L = 44, R = 10, T = 10, B = 36, iw = W - L - R, ih = H - T - B, k = r.hist.length, mx = niceMax(Math.max.apply(null, r.hist) / n);
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Share of simulated histories by number of identified finds. Zero finds: ' + pct(r.pZeroSim) + '.' });
+      for (var i = 0; i <= 4; i++) { var y = T + ih - ih * i / 4; svg.appendChild(el('line', { x1: L, x2: L + iw, y1: y, y2: y, stroke: C.rule })); svg.appendChild(el('text', { x: L - 6, y: y + 4, 'text-anchor': 'end' }, [sig(mx * i / 4 * 100, 2) + '%'])); }
+      r.hist.forEach(function (c, i) {
+        var h = ih * (c / n) / mx, bar = el('rect', { x: L + iw * i / k + 1, y: T + ih - h, width: Math.max(1, iw / k - 2), height: h, fill: i === 0 ? C.rust : C.navy });
+        bar.appendChild(el('title', {}, [(i === k - 1 ? 'More than ' + r.histMax : i) + ' finds: ' + pct(c / n) + ' of runs'])); svg.appendChild(bar);
+        if (i === 0 || i === k - 1 || (k <= 14) || i % Math.ceil(k / 8) === 0) svg.appendChild(el('text', { x: L + iw * (i + 0.5) / k, y: H - 18, 'text-anchor': 'middle' }, [i === k - 1 ? '>' + r.histMax : String(i)]));
+      });
+      svg.appendChild(el('text', { x: L + iw / 2, y: H - 3, 'text-anchor': 'middle' }, ['identified finds']));
+      $(host).replaceChildren(svg);
+      textOut(model());
+    }, 20);
+  }
+
+  /* Exports. */
+  function rowsOut(M) {
+    var rows = [['item', 'value', 'kind'], ['Population size', S.pop, 'assumption'], ['Observation period (years)', S.years, 'assumption'],
+      ['Yearly death rate', M.m, S.mm === 'life' ? 'derived from life expectancy ' + S.life + ' yr' : 'assumption'], ['Yearly growth', M.g, 'assumption'], ['Range (sq mi)', S.range, 'assumption, display only'],
+      ['Recovery chance per death', M.p, M.st ? 'product of seven stages' : 'assumption']];
+    if (M.st) STAGES.forEach(function (s, i) { rows.push(['Stage ' + (i + 1) + ': ' + s[1], M.st[i], 'assumption (after multipliers)']); });
+    rows.push(['Expected deaths', M.deaths, 'result'], ['Expected identified remains', M.lam, 'result'], ['Chance of zero finds', RM.pZero(M.lam), 'result'], ['log10 chance of zero finds', RM.log10PZero(M.lam), 'result'], ['Chance of at least one find', RM.pAny(M.lam), 'result']);
+    [0.5, 0.1, 0.05, 0.01].forEach(function (t) { rows.push(['Highest recovery chance for zero finds to have chance ' + t, RM.maxRecoveryProb(t, M.deaths), 'bound'], ['Largest population for zero finds to have chance ' + t, RM.populationBound(t, M.m, M.g, S.years, M.p), 'bound']); });
+    if (lastSim) rows.push(['Simulation: chance of zero finds', lastSim.pZeroAnalytic, 'simulation, ' + lastSim.n + ' runs, seed ' + lastSim.seed], ['Simulation: median deaths', lastSim.deaths.median, 'simulation'], ['Simulation: median finds', lastSim.rec.median, 'simulation'], ['Simulation: finds 2.5%', lastSim.rec.lo, 'simulation'], ['Simulation: finds 97.5%', lastSim.rec.hi, 'simulation']);
+    return rows;
+  }
+  function csv(M) { return rowsOut(M).map(function (r) { return r.map(function (c) { c = String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n'); }
+  function summary(M) {
+    return 'The Missing Remains: scenario summary\n' + new Date().toISOString().slice(0, 10) + '\n\nEvery population value below is hypothetical. The result is conditional on these assumptions and is not a probability that the animal exists.\n\n' +
+      rowsOut(M).slice(1).map(function (r) { return r[0] + ': ' + (typeof r[1] === 'number' ? sig(r[1], 6) : r[1]) + '  [' + r[2] + ']'; }).join('\n') + '\n\nScenario link: ' + link();
+  }
+  function textOut(M) { $('astext').value = summary(M) + '\n\nCSV\n' + csv(M); }
+  function download(name, text, type) {
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); $('share-msg').textContent = 'Saved ' + name + '. If nothing downloaded, open "Results as text" near the bottom of the page.'; }
+    catch (e) { $('share-msg').textContent = 'This browser blocked the download. Open "Results as text" near the bottom of the page.'; }
+  }
+  function link() {
+    var parts = []; Object.keys(DEF).forEach(function (k) { if (S[k] !== DEF[k]) parts.push(k + '=' + encodeURIComponent(S[k])); });
+    var base = 'https://bigfoot.erikbilicki.com/missing-remains.html';
+    try { if (/erikbilicki\.com$/.test(location.hostname) || location.protocol === 'file:') base = location.href.split('#')[0]; } catch (e) {}
+    return base + (parts.length ? '#' + parts.join('&') : '');
+  }
+  function readLink() {
+    var h = ''; try { h = location.hash.slice(1); } catch (e) {}
+    h.split('&').forEach(function (kv) {
+      var i = kv.indexOf('='); if (i < 1) return; var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
+      if (!(k in DEF)) return;
+      if (k === 'mm') { if (v === 'rate' || v === 'life') S.mm = v; return; }
+      var n = parseFloat(v); if (isFinite(n)) S[k] = n;
+    });
+  }
+
+  function render() {
+    var M = model();
+    document.body.classList.toggle('adv', !!S.adv);
+    $('mode-basic').setAttribute('aria-pressed', String(!S.adv)); $('mode-adv').setAttribute('aria-pressed', String(!!S.adv));
+    Object.keys(CT).forEach(function (k) { CT[k].show(); });
+    var life = S.mm === 'life'; CT.mort.wrap.style.display = life ? 'none' : ''; CT.life.wrap.style.display = life ? '' : 'none';
+    document.querySelectorAll('input[name=mm]').forEach(function (r) { r.checked = r.value === S.mm; });
+    $('mort-derived').textContent = life ? 'Death rate used: ' + sig(M.m * 100, 3) + '% a year (1 ÷ ' + S.life + '), which assumes a steady population.' : 'In a steady population this death rate matches a life expectancy at birth of about ' + sig(1 / M.m, 3) + ' years.';
+    $('range-derived').textContent = 'Density: ' + sig(S.pop / S.range * 100, 3) + ' animals per 100 square miles, and ' + sig(M.deaths / Math.max(1, S.years) / S.range * 1000, 3) + ' deaths a year per 1,000 square miles on average.';
+    var staged = !!(S.adv && S.stages); $('use-stages').checked = !!S.stages; CT.p.wrap.classList.toggle('off', staged); CT.p.r.disabled = CT.p.n.disabled = staged;
+    $('stages').style.display = S.stages ? '' : 'none';
+    ['mpres', 'macc', 'msearch'].forEach(function (k) { CT[k].wrap.classList.toggle('off', !staged); CT[k].r.disabled = CT[k].n.disabled = !staged; });
+    $('env').value = S.env; $('env-note').textContent = ENVS[S.env] ? ENVS[S.env][1] : '';
+    $('thr').value = String(S.thr);
+
+    $('r-pzero').textContent = pzText(M.lam); $('mini-pz').textContent = pzText(M.lam);
+    var oi = oneIn(M.lam);
+    $('r-read').textContent = M.lam === 0 ? 'With no deaths or no chance of recovery, nothing could have been found.' :
+      oi ? 'If these assumptions were true, going ' + S.years + ' years with nothing identified would happen ' + oi + ' times. That is a strike against this set of assumptions.' :
+        'If these assumptions were true, going ' + S.years + ' years with nothing identified would be ordinary. That fits a rare, hard-to-find animal and it fits no animal at all.';
+    $('r-deaths').textContent = num(M.deaths); $('r-p').textContent = pct(M.p) + (M.p > 0 ? ' (1 in ' + num(1 / M.p) + ')' : ''); $('r-lam').textContent = num(M.lam); $('r-pany').textContent = pct(RM.pAny(M.lam));
+    dots(M); funnel(M); reverse(M);
+    var Y = S.years;
+    lineChart('ch-pop', { xmax: Y, series: [{ name: 'Population', y: M.ser.map(function (r) { return r.pop; }), color: C.navy }], aria: 'Population by year, from ' + num(M.ser[0].pop) + ' to ' + num(M.ser[Y - 1].pop) + '.' });
+    lineChart('ch-deaths', { xmax: Y, series: [{ name: 'running total', y: M.ser.map(function (r) { return r.cumDeaths; }), color: C.navy }, { name: 'each year', y: M.ser.map(function (r) { return r.deaths; }), color: C.rust, dash: '5 4' }], aria: 'Deaths each year and running total, reaching ' + num(M.deaths) + '.' });
+    lineChart('ch-cum', { xmax: Y, ymax: 1, yfmt: function (v) { return Math.round(v * 100) + '%'; }, series: [{ name: 'At least one find', y: M.ser.map(function (r) { return RM.pAny(r.cumDeaths * M.p); }), color: C.rust }], aria: 'Chance of at least one identified find by each year, reaching ' + pct(RM.pAny(M.lam)) + '.' });
+    heat(M);
+    if (S.adv) { drawRanges(M); drawTornado(M); }
+    textOut(M);
+  }
+
+  $('mode-basic').addEventListener('click', function () { S.adv = 0; render(); });
+  $('mode-adv').addEventListener('click', function () { S.adv = 1; render(); });
+  document.querySelectorAll('input[name=mm]').forEach(function (r) { r.addEventListener('change', function () { S.mm = r.value; render(); }); });
+  $('use-stages').addEventListener('change', function (e) { S.stages = e.target.checked ? 1 : 0; render(); });
+  $('env').addEventListener('change', function (e) { S.env = +e.target.value; render(); });
+  $('thr').addEventListener('change', function (e) { S.thr = +e.target.value; render(); });
+  $('auto-ranges').addEventListener('change', render);
+  $('reset').addEventListener('click', function () { S = JSON.parse(JSON.stringify(DEF)); lastSim = null; $('auto-ranges').checked = true; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} $('share-msg').textContent = 'Back to the defaults.'; render(); });
+  $('share').addEventListener('click', function () {
+    var u = link(); try { if (u.split('#')[0] === location.href.split('#')[0]) history.replaceState(null, '', u); } catch (e) {}
+    function fallback() { $('share-msg').textContent = 'Copy this link: ' + u; }
+    try { navigator.clipboard.writeText(u).then(function () { $('share-msg').textContent = 'Link copied.'; }, fallback); } catch (e) { fallback(); }
+  });
+  $('csv').addEventListener('click', function () { download('missing-remains-results.csv', csv(model()), 'text/csv'); });
+  $('summary').addEventListener('click', function () { download('missing-remains-summary.txt', summary(model()), 'text/plain'); });
+  $('copyres').addEventListener('click', function () {
+    var txt = $('astext').value;
+    function fallback() { $('share-msg').textContent = 'Copying was blocked. Open "Results as text" near the bottom of the page and copy from there.'; }
+    try { navigator.clipboard.writeText(txt).then(function () { $('share-msg').textContent = 'Results copied.'; }, fallback); } catch (e) { fallback(); }
+  });
+  $('run').addEventListener('click', runSim);
+  $('run-tests').addEventListener('click', function () {
+    var t = RM.selfTest(), ok = t.filter(function (x) { return x.pass; }).length;
+    $('tests-sum').textContent = ok + ' of ' + t.length + ' checks passed.';
+    $('tests').innerHTML = t.map(function (x) { return '<li class="' + (x.pass ? '' : 'fail') + '">' + (x.pass ? 'Pass: ' : 'FAIL: ') + x.name + '</li>'; }).join('');
+  });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(render, 150); });
+  /* Keep the scenario when the page is reloaded by a new published version. */
+  var hot = null; try { hot = window.claude && window.claude.hot; } catch (e) {}
+  function start(d) {
+    if (d && d.S) Object.keys(DEF).forEach(function (k) { if (k in d.S && typeof d.S[k] === typeof DEF[k]) S[k] = d.S[k]; });
+    else readLink();
+    render();
+  }
+  /* Inside a Claude artifact, file downloads are not allowed, so only the copy button is offered there. */
+  try { if (window.claude) { $('csv').style.display = 'none'; $('summary').style.display = 'none'; } } catch (e) {}
+  try { if (hot && hot.snapshot) hot.snapshot(function () { return { S: S }; }); } catch (e) {}
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>

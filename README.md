@@ -85,6 +85,15 @@ The paper, supplement, figures, result tables and site text (`paper/`, `figures/
 
 Neither license covers the third-party data this work draws on. Each source keeps its own terms, listed in `DATA.md`.
 
+## The Missing Remains calculator (added December 31, 2026)
+
+`docs/missing-remains.html` is a single-page calculator, live at https://bigfoot.erikbilicki.com/missing-remains.html.
+It asks how likely it is that no remains would have been identified, given a hypothetical population, death rate,
+period and recovery chance. It does not estimate whether the animal exists, and none of its defaults is a finding
+of the paper. The math is in `scripts/missing_remains_math.js`; `node scripts/missing_remains_test.js` runs 31 checks.
+The reference table of real-animal values links each value to its source. The page is built by pasting the math
+file into the page's first script block.
+
 ## Version 0.9 (December 31, 2026)
 
 Added after a fourth AI review, of version 0.8. Details are in Supplement S19.
