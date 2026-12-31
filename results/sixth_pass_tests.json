@@ -1,0 +1,824 @@
+{
+ "rows": [
+  {
+   "id": "v7-01",
+   "group": "Class A against Class B in one model",
+   "label": "Miles to a major road, terrain only",
+   "value": 0.784,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 1.0618889377181734e-12,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.73 to 0.84, clustered by state"
+  },
+  {
+   "id": "v7-02",
+   "group": "Class A against Class B in one model",
+   "label": "Miles to a major road, with witness activity",
+   "value": 0.847,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 2.685028036936978e-06,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.79 to 0.91, clustered by state"
+  },
+  {
+   "id": "v7-03",
+   "group": "Class A against Class B in one model",
+   "label": "Miles to mapped water, terrain only",
+   "value": 1.027,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.5945391390122714,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.93 to 1.13, clustered by state"
+  },
+  {
+   "id": "v7-04",
+   "group": "Class A against Class B in one model",
+   "label": "Miles to mapped water, with witness activity",
+   "value": 1.012,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.80071306689859,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.92 to 1.11, clustered by state"
+  },
+  {
+   "id": "v7-05",
+   "group": "Class A against Class B in one model",
+   "label": "Miles to a city, terrain only",
+   "value": 1.023,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.5760063797671223,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.95 to 1.11, clustered by state"
+  },
+  {
+   "id": "v7-06",
+   "group": "Class A against Class B in one model",
+   "label": "Miles to a city, with witness activity",
+   "value": 1.024,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.6089143637412457,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.94 to 1.12, clustered by state"
+  },
+  {
+   "id": "v7-07",
+   "group": "Class A against Class B in one model",
+   "label": "Local relief, terrain only",
+   "value": 0.881,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.224980990207308,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.72 to 1.08, clustered by state"
+  },
+  {
+   "id": "v7-08",
+   "group": "Class A against Class B in one model",
+   "label": "Local relief, with witness activity",
+   "value": 0.9,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.3136341023441116,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.73 to 1.11, clustered by state"
+  },
+  {
+   "id": "v7-09",
+   "group": "Class A against Class B in one model",
+   "label": "Elevation, terrain only",
+   "value": 0.798,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.016167858136871428,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.66 to 0.96, clustered by state"
+  },
+  {
+   "id": "v7-10",
+   "group": "Class A against Class B in one model",
+   "label": "Elevation, with witness activity",
+   "value": 0.934,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.28407888889601174,
+   "reading": "Odds that a report is Class A and not Class B for one standard deviation more of the factor (log scale), state and decade held fixed; 95% interval 0.83 to 1.06, clustered by state"
+  },
+  {
+   "id": "v7-11",
+   "group": "Class A against Class B in one model",
+   "label": "Report text mentions driving",
+   "value": 2.444,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 1.6596195496109647e-16,
+   "reading": "Odds that a report is Class A when its text matches the keyword group; 28.5% of reports match; 95% interval 1.98 to 3.02"
+  },
+  {
+   "id": "v7-12",
+   "group": "Class A against Class B in one model",
+   "label": "Report text mentions hunting",
+   "value": 0.85,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.02515591253788343,
+   "reading": "Odds that a report is Class A when its text matches the keyword group; 26.5% of reports match; 95% interval 0.74 to 0.98"
+  },
+  {
+   "id": "v7-13",
+   "group": "Class A against Class B in one model",
+   "label": "Report text mentions camping",
+   "value": 0.553,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 7.00261892441018e-11,
+   "reading": "Odds that a report is Class A when its text matches the keyword group; 22.8% of reports match; 95% interval 0.46 to 0.66"
+  },
+  {
+   "id": "v7-14",
+   "group": "Class A against Class B in one model",
+   "label": "Report text mentions fishing",
+   "value": 0.964,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.7726059336858497,
+   "reading": "Odds that a report is Class A when its text matches the keyword group; 11.9% of reports match; 95% interval 0.75 to 1.23"
+  },
+  {
+   "id": "v7-15",
+   "group": "Class A against Class B in one model",
+   "label": "Report text mentions hiking",
+   "value": 0.715,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.005370470720420429,
+   "reading": "Odds that a report is Class A when its text matches the keyword group; 12.1% of reports match; 95% interval 0.57 to 0.91"
+  },
+  {
+   "id": "v7-16",
+   "group": "Class A against Class B in one model",
+   "label": "Report text mentions at home",
+   "value": 1.078,
+   "expected": 1.0,
+   "n": 3882,
+   "p": 0.36473678397599774,
+   "reading": "Odds that a report is Class A when its text matches the keyword group; 19.2% of reports match; 95% interval 0.92 to 1.27"
+  },
+  {
+   "id": "v7-17",
+   "group": "Persistence at other grids",
+   "label": "0.25-degree cells",
+   "value": 36.0,
+   "expected": 45.4,
+   "n": 96,
+   "p": 0.02,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-18",
+   "group": "Persistence at other grids",
+   "label": "0.25-degree cells, shifted half a cell",
+   "value": 36.0,
+   "expected": 46.7,
+   "n": 89,
+   "p": 0.012,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-19",
+   "group": "Persistence at other grids",
+   "label": "0.25-degree cells, equal-area",
+   "value": 49.0,
+   "expected": 58.7,
+   "n": 110,
+   "p": 0.048,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-20",
+   "group": "Persistence at other grids",
+   "label": "0.125-degree cells",
+   "value": 6.0,
+   "expected": 9.0,
+   "n": 21,
+   "p": 0.244,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-21",
+   "group": "Persistence at other grids",
+   "label": "0.5-degree cells",
+   "value": 106.0,
+   "expected": 121.0,
+   "n": 212,
+   "p": 0.012,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-22",
+   "group": "Persistence at other grids",
+   "label": "0.5-degree cells, shifted half a cell",
+   "value": 113.0,
+   "expected": 124.8,
+   "n": 220,
+   "p": 0.04,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-23",
+   "group": "Persistence at other grids",
+   "label": "1-degree cells",
+   "value": 181.0,
+   "expected": 183.9,
+   "n": 266,
+   "p": 0.656,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-24",
+   "group": "Persistence at other grids",
+   "label": "1-degree cells, shifted half a cell",
+   "value": 171.0,
+   "expected": 182.0,
+   "n": 274,
+   "p": 0.068,
+   "reading": "Cells with five or more reports that span four or more decades; expected is the mean of 500 shuffles of decades within states; n is eligible cells; p is two-sided from the shuffles"
+  },
+  {
+   "id": "v7-25",
+   "group": "Moon phase by time of day",
+   "label": "All exact-dated reports: share on full-moon days, %",
+   "value": 14.053,
+   "expected": 12.5,
+   "n": 2398,
+   "p": 0.024143745377973737,
+   "reading": "95% interval 12.7 to 15.5; test across all eight phases p 0.348; share in the brighter half of the cycle 51.8% (p 0.083 against 50%)"
+  },
+  {
+   "id": "v7-26",
+   "group": "Moon phase by time of day",
+   "label": "Night reports (keywords): share on full-moon days, %",
+   "value": 13.733,
+   "expected": 12.5,
+   "n": 1034,
+   "p": 0.23957942748109684,
+   "reading": "95% interval 11.7 to 16.0; test across all eight phases p 0.710; share in the brighter half of the cycle 51.5% (p 0.335 against 50%)"
+  },
+  {
+   "id": "v7-27",
+   "group": "Moon phase by time of day",
+   "label": "Day reports (keywords): share on full-moon days, %",
+   "value": 12.911,
+   "expected": 12.5,
+   "n": 395,
+   "p": 0.8193250781025937,
+   "reading": "95% interval 9.8 to 16.6; test across all eight phases p 0.564; share in the brighter half of the cycle 53.9% (p 0.131 against 50%)"
+  },
+  {
+   "id": "v7-28",
+   "group": "County estimates with shrinkage",
+   "label": "Tuolumne County, CA",
+   "value": 4.388,
+   "expected": 5.36,
+   "n": 35,
+   "p": 0.001046775086013196,
+   "reading": "Reports over within-state expectation after shrinking toward 1 by the model dispersion; expected column is the raw ratio; n is reports; 6.5 expected; 95% interval 3.09 to 5.91; p is the chance of a count this high under the model; the county 97.5% predictive bound is 20 reports"
+  },
+  {
+   "id": "v7-29",
+   "group": "County estimates with shrinkage",
+   "label": "Skamania County, WA",
+   "value": 3.053,
+   "expected": 3.36,
+   "n": 42,
+   "p": 0.015314566134049652,
+   "reading": "Reports over within-state expectation after shrinking toward 1 by the model dispersion; expected column is the raw ratio; n is reports; 12.5 expected; 95% interval 2.22 to 4.02; p is the chance of a count this high under the model; the county 97.5% predictive bound is 37 reports"
+  },
+  {
+   "id": "v7-30",
+   "group": "County estimates with shrinkage",
+   "label": "Collier County, FL",
+   "value": 2.575,
+   "expected": 3.08,
+   "n": 18,
+   "p": 0.03065337296510251,
+   "reading": "Reports over within-state expectation after shrinking toward 1 by the model dispersion; expected column is the raw ratio; n is reports; 5.8 expected; 95% interval 1.57 to 3.83; p is the chance of a count this high under the model; the county 97.5% predictive bound is 18 reports"
+  },
+  {
+   "id": "v7-31",
+   "group": "County estimates with shrinkage",
+   "label": "Counties above their own 97.5% predictive bound",
+   "value": 61.0,
+   "expected": 77.5,
+   "n": 3100,
+   "p": null,
+   "reading": "Expected column is 2.5% of counties; dispersion alpha 0.54; 61 counties have a shrunken 95% interval wholly above 1"
+  },
+  {
+   "id": "v7-32",
+   "group": "Land cover model by report type",
+   "label": "Sighting reports: Deciduous forest",
+   "value": 1.795,
+   "expected": 1.0,
+   "n": 2267,
+   "p": 9.577345644393023e-12,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.52 to 2.12; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-33",
+   "group": "Land cover model by report type",
+   "label": "Sighting reports: Evergreen forest",
+   "value": 1.633,
+   "expected": 1.0,
+   "n": 2267,
+   "p": 7.944666459442123e-08,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.37 to 1.95; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-34",
+   "group": "Land cover model by report type",
+   "label": "Sighting reports: Woody wetlands",
+   "value": 1.33,
+   "expected": 1.0,
+   "n": 2267,
+   "p": 0.0009001346707449999,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.12 to 1.57; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-35",
+   "group": "Land cover model by report type",
+   "label": "Sighting reports: Open water",
+   "value": 1.152,
+   "expected": 1.0,
+   "n": 2267,
+   "p": 0.0006026201639075302,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.06 to 1.25; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-36",
+   "group": "Calendar by report type",
+   "label": "Sighting reports: Saturday share, %",
+   "value": 24.658,
+   "expected": 14.3,
+   "n": 1610,
+   "p": 4.649042750000057e-28,
+   "reading": "Exact-dated reports of this type; 72% are Class A"
+  },
+  {
+   "id": "v7-37",
+   "group": "Land cover model by report type",
+   "label": "Sounds reports: Deciduous forest",
+   "value": 2.122,
+   "expected": 1.0,
+   "n": 712,
+   "p": 9.359717244715056e-09,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.64 to 2.74; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-38",
+   "group": "Land cover model by report type",
+   "label": "Sounds reports: Evergreen forest",
+   "value": 1.929,
+   "expected": 1.0,
+   "n": 712,
+   "p": 1.952422303478534e-11,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.59 to 2.34; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-39",
+   "group": "Land cover model by report type",
+   "label": "Sounds reports: Woody wetlands",
+   "value": 1.193,
+   "expected": 1.0,
+   "n": 712,
+   "p": 0.13120452925935833,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 0.95 to 1.50; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-40",
+   "group": "Land cover model by report type",
+   "label": "Sounds reports: Open water",
+   "value": 1.212,
+   "expected": 1.0,
+   "n": 712,
+   "p": 0.007342395628052984,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.05 to 1.40; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-41",
+   "group": "Calendar by report type",
+   "label": "Sounds reports: Saturday share, %",
+   "value": 22.674,
+   "expected": 14.3,
+   "n": 516,
+   "p": 3.947824164425897e-07,
+   "reading": "Exact-dated reports of this type; 1% are Class A"
+  },
+  {
+   "id": "v7-42",
+   "group": "Land cover model by report type",
+   "label": "Tracks reports: Deciduous forest",
+   "value": 1.841,
+   "expected": 1.0,
+   "n": 293,
+   "p": 0.0012684834667837717,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.27 to 2.67; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-43",
+   "group": "Land cover model by report type",
+   "label": "Tracks reports: Evergreen forest",
+   "value": 1.924,
+   "expected": 1.0,
+   "n": 293,
+   "p": 1.2065273398316186e-09,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.56 to 2.38; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-44",
+   "group": "Land cover model by report type",
+   "label": "Tracks reports: Woody wetlands",
+   "value": 1.434,
+   "expected": 1.0,
+   "n": 293,
+   "p": 0.0003595117797658824,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.18 to 1.75; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-45",
+   "group": "Land cover model by report type",
+   "label": "Tracks reports: Open water",
+   "value": 1.241,
+   "expected": 1.0,
+   "n": 293,
+   "p": 0.06359933315532187,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 0.99 to 1.56; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-46",
+   "group": "Calendar by report type",
+   "label": "Tracks reports: Saturday share, %",
+   "value": 28.632,
+   "expected": 14.3,
+   "n": 234,
+   "p": 1.7487998058874014e-08,
+   "reading": "Exact-dated reports of this type; 8% are Class A"
+  },
+  {
+   "id": "v7-47",
+   "group": "Land cover model by report type",
+   "label": "Other reports: Deciduous forest",
+   "value": 2.074,
+   "expected": 1.0,
+   "n": 598,
+   "p": 3.408344459489194e-10,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.65 to 2.60; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-48",
+   "group": "Land cover model by report type",
+   "label": "Other reports: Evergreen forest",
+   "value": 1.746,
+   "expected": 1.0,
+   "n": 598,
+   "p": 6.575421067101371e-13,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.50 to 2.03; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-49",
+   "group": "Land cover model by report type",
+   "label": "Other reports: Woody wetlands",
+   "value": 1.141,
+   "expected": 1.0,
+   "n": 598,
+   "p": 0.06970411473852754,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 0.99 to 1.32; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-50",
+   "group": "Land cover model by report type",
+   "label": "Other reports: Open water",
+   "value": 1.135,
+   "expected": 1.0,
+   "n": 598,
+   "p": 0.01293016173652147,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.03 to 1.25; type assigned from keywords in the report title; n is reports"
+  },
+  {
+   "id": "v7-51",
+   "group": "Calendar by report type",
+   "label": "Other reports: Saturday share, %",
+   "value": 22.432,
+   "expected": 14.3,
+   "n": 370,
+   "p": 2.7739876009317694e-05,
+   "reading": "Exact-dated reports of this type; 39% are Class A"
+  },
+  {
+   "id": "v7s-01",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Deciduous forest: no spatial terms",
+   "value": 1.922,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 8.52728164877412e-17,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.65 to 2.24; residual Moran I 0.092"
+  },
+  {
+   "id": "v7s-02",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Evergreen forest: no spatial terms",
+   "value": 1.715,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 6.172993220013035e-10,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.45 to 2.03; residual Moran I 0.092"
+  },
+  {
+   "id": "v7s-03",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Woody wetlands: no spatial terms",
+   "value": 1.302,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 4.6114950714736455e-05,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.15 to 1.48; residual Moran I 0.092"
+  },
+  {
+   "id": "v7s-04",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Open water: no spatial terms",
+   "value": 1.154,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 3.391558205818245e-05,
+   "reading": "Multiplier per standard deviation, state held fixed, clustered by state; 95% interval 1.08 to 1.24; residual Moran I 0.092"
+  },
+  {
+   "id": "v7s-05",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Deciduous forest: with 25 Moran eigenvectors",
+   "value": 1.746,
+   "expected": 1.922,
+   "n": 3100,
+   "p": 3.383501509594762e-12,
+   "reading": "Multiplier per standard deviation with 25 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.49 to 2.04, clustered by state; residual Moran I 0.071 (p 0.001) against 0.092 without; AIC 7407.8 against 7449.9"
+  },
+  {
+   "id": "v7s-06",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Evergreen forest: with 25 Moran eigenvectors",
+   "value": 1.781,
+   "expected": 1.715,
+   "n": 3100,
+   "p": 2.83093711187696e-10,
+   "reading": "Multiplier per standard deviation with 25 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.49 to 2.13, clustered by state; residual Moran I 0.071 (p 0.001) against 0.092 without; AIC 7407.8 against 7449.9"
+  },
+  {
+   "id": "v7s-07",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Woody wetlands: with 25 Moran eigenvectors",
+   "value": 1.288,
+   "expected": 1.302,
+   "n": 3100,
+   "p": 7.60102850848147e-07,
+   "reading": "Multiplier per standard deviation with 25 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.16 to 1.42, clustered by state; residual Moran I 0.071 (p 0.001) against 0.092 without; AIC 7407.8 against 7449.9"
+  },
+  {
+   "id": "v7s-08",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Open water: with 25 Moran eigenvectors",
+   "value": 1.141,
+   "expected": 1.154,
+   "n": 3100,
+   "p": 0.00015218523856419874,
+   "reading": "Multiplier per standard deviation with 25 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.07 to 1.22, clustered by state; residual Moran I 0.071 (p 0.001) against 0.092 without; AIC 7407.8 against 7449.9"
+  },
+  {
+   "id": "v7s-09",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Deciduous forest: with 50 Moran eigenvectors",
+   "value": 1.486,
+   "expected": 1.922,
+   "n": 3100,
+   "p": 6.437473163537449e-07,
+   "reading": "Multiplier per standard deviation with 50 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.27 to 1.74, clustered by state; residual Moran I 0.057 (p 0.001) against 0.092 without; AIC 7381.5 against 7449.9"
+  },
+  {
+   "id": "v7s-10",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Evergreen forest: with 50 Moran eigenvectors",
+   "value": 1.816,
+   "expected": 1.715,
+   "n": 3100,
+   "p": 1.2187215485686476e-08,
+   "reading": "Multiplier per standard deviation with 50 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.48 to 2.23, clustered by state; residual Moran I 0.057 (p 0.001) against 0.092 without; AIC 7381.5 against 7449.9"
+  },
+  {
+   "id": "v7s-11",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Woody wetlands: with 50 Moran eigenvectors",
+   "value": 1.298,
+   "expected": 1.302,
+   "n": 3100,
+   "p": 3.961872008452701e-05,
+   "reading": "Multiplier per standard deviation with 50 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.15 to 1.47, clustered by state; residual Moran I 0.057 (p 0.001) against 0.092 without; AIC 7381.5 against 7449.9"
+  },
+  {
+   "id": "v7s-12",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Open water: with 50 Moran eigenvectors",
+   "value": 1.137,
+   "expected": 1.154,
+   "n": 3100,
+   "p": 0.0003158138842894704,
+   "reading": "Multiplier per standard deviation with 50 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.06 to 1.22, clustered by state; residual Moran I 0.057 (p 0.001) against 0.092 without; AIC 7381.5 against 7449.9"
+  },
+  {
+   "id": "v7s-13",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Deciduous forest: with 100 Moran eigenvectors",
+   "value": 1.522,
+   "expected": 1.922,
+   "n": 3100,
+   "p": 1.4957630726201156e-05,
+   "reading": "Multiplier per standard deviation with 100 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.26 to 1.84, clustered by state; residual Moran I 0.020 (p 0.026) against 0.092 without; AIC 7318.9 against 7449.9"
+  },
+  {
+   "id": "v7s-14",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Evergreen forest: with 100 Moran eigenvectors",
+   "value": 1.854,
+   "expected": 1.715,
+   "n": 3100,
+   "p": 7.027305257073439e-19,
+   "reading": "Multiplier per standard deviation with 100 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.62 to 2.13, clustered by state; residual Moran I 0.020 (p 0.026) against 0.092 without; AIC 7318.9 against 7449.9"
+  },
+  {
+   "id": "v7s-15",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Woody wetlands: with 100 Moran eigenvectors",
+   "value": 1.306,
+   "expected": 1.302,
+   "n": 3100,
+   "p": 0.00011188411761034578,
+   "reading": "Multiplier per standard deviation with 100 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.14 to 1.50, clustered by state; residual Moran I 0.020 (p 0.026) against 0.092 without; AIC 7318.9 against 7449.9"
+  },
+  {
+   "id": "v7s-16",
+   "group": "Spatial filtering of the land cover model",
+   "label": "Open water: with 100 Moran eigenvectors",
+   "value": 1.111,
+   "expected": 1.154,
+   "n": 3100,
+   "p": 0.00017797437827850502,
+   "reading": "Multiplier per standard deviation with 100 spatial eigenvectors of the six-nearest-county graph added; expected column is the value without them; 95% interval 1.05 to 1.17, clustered by state; residual Moran I 0.020 (p 0.026) against 0.092 without; AIC 7318.9 against 7449.9"
+  },
+  {
+   "id": "v7s-17",
+   "group": "Leave one region out",
+   "label": "New England: land cover model, rank correlation of predicted with observed",
+   "value": -0.108,
+   "expected": -0.064,
+   "n": 59,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.00 (0.21 for people and land only); mean log score -2.241 against -1.585; 46 reports"
+  },
+  {
+   "id": "v7s-18",
+   "group": "Leave one region out",
+   "label": "Middle Atlantic: land cover model, rank correlation of predicted with observed",
+   "value": 0.287,
+   "expected": 0.209,
+   "n": 150,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.14 (0.56 for people and land only); mean log score -1.739 against -1.554; 146 reports"
+  },
+  {
+   "id": "v7s-19",
+   "group": "Leave one region out",
+   "label": "East North Central: land cover model, rank correlation of predicted with observed",
+   "value": 0.263,
+   "expected": 0.184,
+   "n": 437,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.37 (0.78 for people and land only); mean log score -1.918 against -2.443; 738 reports"
+  },
+  {
+   "id": "v7s-20",
+   "group": "Leave one region out",
+   "label": "West North Central: land cover model, rank correlation of predicted with observed",
+   "value": 0.194,
+   "expected": -0.24,
+   "n": 618,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.03 (0.06 for people and land only); mean log score -1.224 against -1.596; 279 reports"
+  },
+  {
+   "id": "v7s-21",
+   "group": "Leave one region out",
+   "label": "South Atlantic: land cover model, rank correlation of predicted with observed",
+   "value": 0.176,
+   "expected": 0.081,
+   "n": 588,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.34 (0.76 for people and land only); mean log score -1.729 against -1.863; 665 reports"
+  },
+  {
+   "id": "v7s-22",
+   "group": "Leave one region out",
+   "label": "East South Central: land cover model, rank correlation of predicted with observed",
+   "value": 0.067,
+   "expected": -0.113,
+   "n": 364,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.07 (0.24 for people and land only); mean log score -1.689 against -1.529; 260 reports"
+  },
+  {
+   "id": "v7s-23",
+   "group": "Leave one region out",
+   "label": "West South Central: land cover model, rank correlation of predicted with observed",
+   "value": 0.313,
+   "expected": -0.021,
+   "n": 470,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.01 (0.25 for people and land only); mean log score -1.529 against -1.663; 417 reports"
+  },
+  {
+   "id": "v7s-24",
+   "group": "Leave one region out",
+   "label": "Mountain: land cover model, rank correlation of predicted with observed",
+   "value": 0.152,
+   "expected": -0.005,
+   "n": 281,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 0.07 (0.09 for people and land only); mean log score -2.038 against -2.173; 370 reports"
+  },
+  {
+   "id": "v7s-25",
+   "group": "Leave one region out",
+   "label": "Pacific: land cover model, rank correlation of predicted with observed",
+   "value": -0.005,
+   "expected": 0.133,
+   "n": 133,
+   "p": null,
+   "reading": "Model fitted on the other eight census divisions, no state terms; expected column is the same for a model with people and land only; observed over predicted total 5.99 (1.76 for people and land only); mean log score -7.414 against -3.997; 949 reports"
+  },
+  {
+   "id": "v7s-26",
+   "group": "Leave one region out",
+   "label": "Mean rank correlation across nine divisions, land cover model",
+   "value": 0.149,
+   "expected": 0.018,
+   "n": 9,
+   "p": null,
+   "reading": "Expected column is the model with people and land only; land cover model higher in 7 of 9 divisions by rank correlation and 5 of 9 by log score; observed over predicted totals range 0.00 to 5.99"
+  },
+  {
+   "id": "v7s-27",
+   "group": "Fit on 1970 to 1999, predict 2000 to 2021",
+   "label": "Land cover model: rank correlation of prediction with later county counts",
+   "value": 0.482,
+   "expected": 0.406,
+   "n": 3100,
+   "p": null,
+   "reading": "Model with state terms fitted on 1380 reports before 2000 and compared with 2490 later reports; expected column is the model with people and land only; early counts themselves correlate with later counts at 0.362"
+  },
+  {
+   "id": "v7s-28",
+   "group": "Fit on 1970 to 1999, predict 2000 to 2021",
+   "label": "Deciduous forest: multiplier on reports from 2000 on",
+   "value": 2.0,
+   "expected": 1.785,
+   "n": 3100,
+   "p": 1.1261725387509002e-17,
+   "reading": "Expected column is the multiplier on reports before 2000; 95% intervals 1.71 to 2.34 (2000 on) and 1.49 to 2.13 (before 2000), clustered by state"
+  },
+  {
+   "id": "v7s-29",
+   "group": "Fit on 1970 to 1999, predict 2000 to 2021",
+   "label": "Evergreen forest: multiplier on reports from 2000 on",
+   "value": 1.695,
+   "expected": 1.751,
+   "n": 3100,
+   "p": 2.419929897841384e-10,
+   "reading": "Expected column is the multiplier on reports before 2000; 95% intervals 1.44 to 2.00 (2000 on) and 1.44 to 2.13 (before 2000), clustered by state"
+  },
+  {
+   "id": "v7s-30",
+   "group": "Fit on 1970 to 1999, predict 2000 to 2021",
+   "label": "Woody wetlands: multiplier on reports from 2000 on",
+   "value": 1.335,
+   "expected": 1.235,
+   "n": 3100,
+   "p": 1.0081651796881588e-05,
+   "reading": "Expected column is the multiplier on reports before 2000; 95% intervals 1.17 to 1.52 (2000 on) and 1.08 to 1.42 (before 2000), clustered by state"
+  },
+  {
+   "id": "v7s-31",
+   "group": "Fit on 1970 to 1999, predict 2000 to 2021",
+   "label": "Open water: multiplier on reports from 2000 on",
+   "value": 1.158,
+   "expected": 1.156,
+   "n": 3100,
+   "p": 0.0006986906454609198,
+   "reading": "Expected column is the multiplier on reports before 2000; 95% intervals 1.06 to 1.26 (2000 on) and 1.07 to 1.24 (before 2000), clustered by state"
+  }
+ ]
+}

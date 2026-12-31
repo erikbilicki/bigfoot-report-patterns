@@ -101,3 +101,21 @@ Code of each analysis cell, in the order it ran, without its output. Paths are t
 | 095.py | Agency intervals and winter share; stopped at the forest model | failed |
 | 096.py | Refit the section 4.1 forest model with clustered errors (stopped at a row-count check) | failed |
 | 097.py | Refit the section 4.1 forest model with state-clustered errors, correct the twelve primary tests again and save third_pass_tests | succeeded |
+| 098.py | Redraw Figures 2 and 4 with state-clustered intervals and the same-county, effort-adjusted models | succeeded |
+| 099.py | Fix the legend overlap and data credit on the social version of the known-animal figure | succeeded |
+| 100.py | Remove the stray "no effect" label from the social version of the known-animal figure | succeeded |
+| 101.py | Rerun the known-animal comparison with effort that excludes the modeled species, a state bootstrap for the differences, and a 2010-on check; saves fourth_pass_tests | succeeded |
+| 102.py | Redraw Figure 4 with observer effort that excludes each animal's own records | succeeded |
+| 103.py | Version 0.5 quick checks: agreement without empty counties, forest effect in percent terms, preview report years | failed |
+| 104.py | Check NAWAC table columns and duplicate id format | succeeded |
+| 105.py | Version 0.5 quick checks: agreement without empty counties, forest effect in percent terms, preview report years | succeeded |
+| 106.py | Forest effect with a curve: multipliers between 25, 50 and 75 percent forest, clustered by state | succeeded |
+| 107.py | Redraw Figure 3 with agreement among counties that have a report in either collection | succeeded |
+| 108.py | Fix the legend overlap in the social version of Figure 3 | succeeded |
+| 109.py | Look at the inputs for the seven checks: columns, time-of-day text, persistence code | succeeded |
+| 110.py | Checks 1, 4, 5, 6, 7: Class A vs B roads, persistence grids, night moon test, county shrinkage, report text types | succeeded |
+| 111.py | Checks 2 and 3: spatial filtering of the county land cover model, and out-of-sample prediction by region and by era | succeeded |
+| 112.py | Full spatial model: negative binomial county model with an intrinsic CAR neighbor effect, fitted by MCMC | cancelled |
+| 113.py | Compositional land cover model, wider duplicate candidates between the two databases, and package versions | succeeded |
+| 114.py | Agreement between the two databases after adding the duplicates found by the wider search and manual review | succeeded |
+| 115.py | Full spatial model, second run: intrinsic CAR neighbor effect by MCMC with step diagnostics | succeeded |

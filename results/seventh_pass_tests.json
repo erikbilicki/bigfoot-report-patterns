@@ -1,0 +1,244 @@
+{
+ "rows": [
+  {
+   "id": "v8-01",
+   "group": "Compositional land cover model",
+   "label": "Deciduous forest",
+   "value": 1.106,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 1.8802474810331952e-05,
+   "reading": "Reports multiply by this when the share of this cover doubles relative to the geometric mean of the other six parts, with people, land, terrain and state held fixed; 95% interval 1.06 to 1.16, clustered by state"
+  },
+  {
+   "id": "v8-02",
+   "group": "Compositional land cover model",
+   "label": "Evergreen forest",
+   "value": 1.101,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.00024948072888514186,
+   "reading": "Reports multiply by this when the share of this cover doubles relative to the geometric mean of the other six parts, with people, land, terrain and state held fixed; 95% interval 1.05 to 1.16, clustered by state"
+  },
+  {
+   "id": "v8-03",
+   "group": "Compositional land cover model",
+   "label": "Mixed forest",
+   "value": 1.016,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.6164411431379713,
+   "reading": "Reports multiply by this when the share of this cover doubles relative to the geometric mean of the other six parts, with people, land, terrain and state held fixed; 95% interval 0.96 to 1.08, clustered by state"
+  },
+  {
+   "id": "v8-04",
+   "group": "Compositional land cover model",
+   "label": "Woody wetlands",
+   "value": 1.052,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.05399997976236804,
+   "reading": "Reports multiply by this when the share of this cover doubles relative to the geometric mean of the other six parts, with people, land, terrain and state held fixed; 95% interval 1.00 to 1.11, clustered by state"
+  },
+  {
+   "id": "v8-05",
+   "group": "Compositional land cover model",
+   "label": "Open marsh",
+   "value": 0.945,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 0.043683250921749066,
+   "reading": "Reports multiply by this when the share of this cover doubles relative to the geometric mean of the other six parts, with people, land, terrain and state held fixed; 95% interval 0.89 to 1.00, clustered by state"
+  },
+  {
+   "id": "v8-06",
+   "group": "Compositional land cover model",
+   "label": "Open water",
+   "value": 1.105,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 1.2415610049050388e-05,
+   "reading": "Reports multiply by this when the share of this cover doubles relative to the geometric mean of the other six parts, with people, land, terrain and state held fixed; 95% interval 1.06 to 1.15, clustered by state"
+  },
+  {
+   "id": "v8-07",
+   "group": "Compositional land cover model",
+   "label": "All other land (crops, pasture, grass, shrub, built-up, barren)",
+   "value": 0.737,
+   "expected": 1.0,
+   "n": 3100,
+   "p": 1.8740948269763315e-19,
+   "reading": "Reports multiply by this when the share of this cover doubles relative to the geometric mean of the other six parts, with people, land, terrain and state held fixed; 95% interval 0.69 to 0.79, clustered by state"
+  },
+  {
+   "id": "v8-08",
+   "group": "Compositional land cover model",
+   "label": "Model fit (AIC)",
+   "value": 7477.469,
+   "expected": 7449.9,
+   "n": 3100,
+   "p": null,
+   "reading": "Expected column is the model with square-root shares used in the paper; lower is better"
+  },
+  {
+   "id": "v8-09",
+   "group": "Wider duplicate search",
+   "label": "Shared reports removed: 74 by wording; counties with a report in either collection",
+   "value": 0.161,
+   "expected": 0.476,
+   "n": 234,
+   "p": null,
+   "reading": "Rank correlation of BFRO and NAWAC county counts; expected column is the value across all 470 counties; 74 NAWAC reports removed; 95% interval 0.029 to 0.289 from 2,000 resamples of counties"
+  },
+  {
+   "id": "v8-10",
+   "group": "Wider duplicate search",
+   "label": "Shared reports removed: 74 plus 8 clear matches; counties with a report in either collection",
+   "value": 0.155,
+   "expected": 0.475,
+   "n": 234,
+   "p": null,
+   "reading": "Rank correlation of BFRO and NAWAC county counts; expected column is the value across all 470 counties; 82 NAWAC reports removed; 95% interval 0.021 to 0.283 from 2,000 resamples of counties"
+  },
+  {
+   "id": "v8-11",
+   "group": "Wider duplicate search",
+   "label": "Shared reports removed: 74 plus 8 clear and 4 probable matches; counties with a report in either collection",
+   "value": 0.155,
+   "expected": 0.474,
+   "n": 234,
+   "p": null,
+   "reading": "Rank correlation of BFRO and NAWAC county counts; expected column is the value across all 470 counties; 86 NAWAC reports removed; 95% interval 0.016 to 0.285 from 2,000 resamples of counties"
+  },
+  {
+   "id": "v8-12",
+   "group": "Wider duplicate search",
+   "label": "Candidate cases reviewed by hand",
+   "value": 36.0,
+   "expected": null,
+   "n": 144,
+   "p": null,
+   "reading": "NAWAC cases outside the first 74 with a BFRO report within 25 miles and two years; those with a match score of 3 or more were read against the BFRO title; 8 judged the same incident and 4 probably the same; the rest of the 144 were not read"
+  },
+  {
+   "id": "v8s-01",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Deciduous forest",
+   "value": 1.677,
+   "expected": 1.922,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 1.45 to 1.93; share of draws above 1 is 1.000; r_hat 1.019"
+  },
+  {
+   "id": "v8s-02",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Evergreen forest",
+   "value": 1.864,
+   "expected": 1.715,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 1.68 to 2.08; share of draws above 1 is 1.000; r_hat 1.010"
+  },
+  {
+   "id": "v8s-03",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Mixed forest",
+   "value": 1.062,
+   "expected": 1.091,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 0.95 to 1.18; share of draws above 1 is 0.862; r_hat 1.005"
+  },
+  {
+   "id": "v8s-04",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Woody wetlands",
+   "value": 1.359,
+   "expected": 1.302,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 1.19 to 1.55; share of draws above 1 is 1.000; r_hat 1.009"
+  },
+  {
+   "id": "v8s-05",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Open marsh",
+   "value": 0.949,
+   "expected": 1.0,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 0.86 to 1.05; share of draws above 1 is 0.154; r_hat 1.004"
+  },
+  {
+   "id": "v8s-06",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Open water",
+   "value": 1.137,
+   "expected": 1.154,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 1.06 to 1.22; share of draws above 1 is 1.000; r_hat 1.000"
+  },
+  {
+   "id": "v8s-07",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Population (log)",
+   "value": 1.464,
+   "expected": 1.517,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 1.34 to 1.61; share of draws above 1 is 1.000; r_hat 1.005"
+  },
+  {
+   "id": "v8s-08",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Land area (log)",
+   "value": 1.946,
+   "expected": 1.765,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 1.75 to 2.16; share of draws above 1 is 1.000; r_hat 1.002"
+  },
+  {
+   "id": "v8s-09",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Local relief (log)",
+   "value": 1.147,
+   "expected": 1.158,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 1.01 to 1.30; share of draws above 1 is 0.981; r_hat 1.007"
+  },
+  {
+   "id": "v8s-10",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Miles to a city (log)",
+   "value": 1.001,
+   "expected": 1.01,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median multiplier per standard deviation, state held fixed, with a spatial effect shared between bordering counties; expected column is the model without it; 95% credible interval 0.93 to 1.09; share of draws above 1 is 0.514; r_hat 1.002"
+  },
+  {
+   "id": "v8s-11",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Spread of the neighbor effect across counties (log scale)",
+   "value": 0.895,
+   "expected": null,
+   "n": 3100,
+   "p": null,
+   "reading": "Posterior median of the standard deviation of the spatial effect; 95% interval 0.75 to 1.07; dispersion 0.14 against 0.54 without the effect"
+  },
+  {
+   "id": "v8s-12",
+   "group": "Land cover model with a neighbor effect (intrinsic CAR)",
+   "label": "Residual Moran I, six nearest counties",
+   "value": -0.028,
+   "expected": 0.092,
+   "n": 3100,
+   "p": 0.997,
+   "reading": "Expected column is the model without the neighbor effect; 9078 adjacency pairs; 4 chains of 1000 draws after 1,000 warm-up; largest r_hat over coefficients 1.100 and over neighbor effects 1.101; divergent transitions 0; mean leapfrog steps 63"
+  }
+ ]
+}

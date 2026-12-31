@@ -1,4 +1,4 @@
-# Patterns in Bigfoot sighting reports, United States 1970 to 2021
+# Spatial, environmental and temporal patterns in unverified Bigfoot sighting reports across the contiguous United States, 1970 to 2021
 
 Code, result tables and figures for the paper by Erik Bilicki. The paper tests 3,911
 geocoded BFRO reports and 482 NAWAC reports against population, land, forest, terrain,
@@ -16,8 +16,11 @@ The study describes the reports. It does not test whether an animal exists.
 | `scripts/` | The analysis scripts as they were run |
 | `cells/` | The code of each later analysis cell, in the order it ran, with an index |
 | `docs/` | A one-page site for GitHub Pages |
-| `fetch_data.py` | Downloads the inputs that need no account |
+| `fetch_data.py` | Downloads every input that needs no account: reports, county table and outlines, map layers, terrain grid, forest estimates, agency records |
+| `requirements.txt`, `requirements.lock.txt` | The packages the analysis imports, and the full pinned environment it last ran in |
+| `SHA256SUMS` | Checksums of the result tables, figures, PDFs, scripts and cells in this version |
 | `DATA.md` | Every source, its license, and how to get it |
+| `ANALYSIS_PLAN_post2021.md` | The tests and pass marks fixed in advance for reports dated 2022 and later |
 
 ## What is not here, and why
 
@@ -39,7 +42,9 @@ python fetch_data.py data/
 The scripts are the ones that produced the paper's numbers. They use the file paths of
 the machine they ran on (`/home/claude/...`), so each path at the top of a script has to
 be pointed at your copy of the data before it will run. They have not yet been rewritten
-as a one-command pipeline. Random draws use fixed seeds written in each script.
+as a one-command pipeline. `fetch_data.py` runs as is and was tested on December 31, 2026;
+the step from its downloads to the tables the scripts read (county covariates, report
+features) is in the cells and not yet in a script. Random draws use fixed seeds written in each script.
 
 Most scripts take a cache folder and an output path:
 
@@ -53,6 +58,12 @@ Each JSON file has `rows` (one test per row: group, label, value, expected, n, p
 plain-language note) and `meta` (inputs, and in most files the text of the script that
 made it). `all_tests_with_correction.csv` lists the 110 tabled tests with one
 Benjamini-Hochberg correction across all of them.
+
+Later checks are in `third_pass_tests` to `seventh_pass_tests`, one file per review round.
+Those files hold rows only, and the cell that made each is named in `cells/INDEX.md`.
+
+To check that your copy matches this version: `sha256sum -c SHA256SUMS` (on Windows,
+`Get-FileHash` on a file and compare by eye).
 
 ## Use of AI
 

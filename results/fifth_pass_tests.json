@@ -1,0 +1,154 @@
+{
+ "rows": [
+  {
+   "id": "v5-01",
+   "group": "Agreement without counties empty in both collections",
+   "label": "All NAWAC reports: counties with a report in either collection",
+   "value": 0.255,
+   "expected": 0.543,
+   "n": 234,
+   "p": 7.920770014579875e-05,
+   "reading": "Rank correlation of BFRO and NAWAC county counts; expected column is the value across all 470 counties; 236 counties (50%) have no report in either; 95% interval 0.121 to 0.375 from 2,000 resamples of counties"
+  },
+  {
+   "id": "v5-02",
+   "group": "Agreement without counties empty in both collections",
+   "label": "All NAWAC reports: counties with reports in both collections",
+   "value": 0.432,
+   "expected": 0.543,
+   "n": 111,
+   "p": 2.241938181457407e-06,
+   "reading": "Rank correlation within counties that have at least one report in each collection"
+  },
+  {
+   "id": "v5-03",
+   "group": "Agreement without counties empty in both collections",
+   "label": "Likely duplicates removed: counties with a report in either collection",
+   "value": 0.161,
+   "expected": 0.476,
+   "n": 234,
+   "p": 0.013701943429514777,
+   "reading": "Rank correlation of BFRO and NAWAC county counts; expected column is the value across all 470 counties; 236 counties (50%) have no report in either; 95% interval 0.026 to 0.284 from 2,000 resamples of counties"
+  },
+  {
+   "id": "v5-04",
+   "group": "Agreement without counties empty in both collections",
+   "label": "Likely duplicates removed: counties with reports in both collections",
+   "value": 0.309,
+   "expected": 0.476,
+   "n": 98,
+   "p": 0.0019619922871731937,
+   "reading": "Rank correlation within counties that have at least one report in each collection"
+  },
+  {
+   "id": "v5-05",
+   "group": "Forest effect in percentage terms",
+   "label": "County at 50% forest against one at 25%",
+   "value": 1.83,
+   "expected": 1.0,
+   "n": 2950,
+   "p": 1.1011581465200243e-34,
+   "reading": "Expected reports multiply by this, other factors and state held fixed; forest enters the model as a straight line in percentage points (SD 27.8 points); 95% interval 1.66 to 2.02, errors clustered by state"
+  },
+  {
+   "id": "v5-06",
+   "group": "Forest effect in percentage terms",
+   "label": "County at 75% forest against one at 50%",
+   "value": 1.83,
+   "expected": 1.0,
+   "n": 2950,
+   "p": 1.1011581465200243e-34,
+   "reading": "Expected reports multiply by this, other factors and state held fixed; forest enters the model as a straight line in percentage points (SD 27.8 points); 95% interval 1.66 to 2.02, errors clustered by state"
+  },
+  {
+   "id": "v5-07",
+   "group": "Forest effect in percentage terms",
+   "label": "County at 75% forest against one at 25%",
+   "value": 3.35,
+   "expected": 1.0,
+   "n": 2950,
+   "p": 1.1011581465200243e-34,
+   "reading": "Expected reports multiply by this, other factors and state held fixed; forest enters the model as a straight line in percentage points (SD 27.8 points); 95% interval 2.76 to 4.06, errors clustered by state"
+  },
+  {
+   "id": "v5-08",
+   "group": "Forest effect in percentage terms",
+   "label": "Model fit with a squared forest term (AIC)",
+   "value": 7477.52,
+   "expected": 7510.4,
+   "n": 2950,
+   "p": 3.3731306280350192e-09,
+   "reading": "Expected column is the straight-line model; lower is better; p is for the squared term"
+  },
+  {
+   "id": "v5-09",
+   "group": "Preview reports",
+   "label": "Preview reports with an event year of 2022 or later",
+   "value": 35.0,
+   "expected": null,
+   "n": 60,
+   "p": null,
+   "reading": "Of 60 located, dated reports absent from the file used in the paper; 25 have event years 1970 to 2021 and 0 before 1970"
+  },
+  {
+   "id": "v5-10",
+   "group": "Forest effect in percentage terms, curved model",
+   "label": "County at 25% forest against one at 10%",
+   "value": 1.81,
+   "expected": 1.0,
+   "n": 2950,
+   "p": null,
+   "reading": "Expected reports multiply by this in a model with forest share and its square, other factors and state held fixed; 95% interval 1.60 to 2.04, errors clustered by state"
+  },
+  {
+   "id": "v5-11",
+   "group": "Forest effect in percentage terms, curved model",
+   "label": "County at 50% forest against one at 25%",
+   "value": 2.054,
+   "expected": 1.0,
+   "n": 2950,
+   "p": null,
+   "reading": "Expected reports multiply by this in a model with forest share and its square, other factors and state held fixed; 95% interval 1.85 to 2.28, errors clustered by state"
+  },
+  {
+   "id": "v5-12",
+   "group": "Forest effect in percentage terms, curved model",
+   "label": "County at 75% forest against one at 50%",
+   "value": 1.467,
+   "expected": 1.0,
+   "n": 2950,
+   "p": null,
+   "reading": "Expected reports multiply by this in a model with forest share and its square, other factors and state held fixed; 95% interval 1.30 to 1.66, errors clustered by state"
+  },
+  {
+   "id": "v5-13",
+   "group": "Forest effect in percentage terms, curved model",
+   "label": "County at 90% forest against one at 75%",
+   "value": 1.071,
+   "expected": 1.0,
+   "n": 2950,
+   "p": null,
+   "reading": "Expected reports multiply by this in a model with forest share and its square, other factors and state held fixed; 95% interval 0.94 to 1.22, errors clustered by state"
+  },
+  {
+   "id": "v5-14",
+   "group": "Forest effect in percentage terms, curved model",
+   "label": "County at 75% forest against one at 25%",
+   "value": 3.014,
+   "expected": 1.0,
+   "n": 2950,
+   "p": null,
+   "reading": "Expected reports multiply by this in a model with forest share and its square, other factors and state held fixed; 95% interval 2.54 to 3.58, errors clustered by state"
+  },
+  {
+   "id": "v5-15",
+   "group": "Agreement without counties empty in both collections",
+   "label": "Every same-county, same-year NAWAC report removed: counties with a report in either collection",
+   "value": 0.134,
+   "expected": null,
+   "n": 234,
+   "p": null,
+   "reading": "Rank correlation of BFRO and NAWAC county counts; 95% interval -0.001 to 0.263 from 2,000 resamples of counties"
+  }
+ ]
+}
