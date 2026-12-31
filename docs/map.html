@@ -239,7 +239,7 @@
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (D) { yearChart(); stateChart(); } }, 150); });
 
   function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
-  Promise.all([get('data/bfro_points.json'), get('data/recent.json'), get('data/states.json').catch(function () { return null; })]).then(function (res) {
+  Promise.all([get('mapdata/bfro_points.json'), get('mapdata/recent.json'), get('mapdata/states.json').catch(function () { return null; })]).then(function (res) {
     D = res[0]; REC = res[1].rows || []; $('asof').textContent = res[1].as_of || 'an unrecorded date';
     if (res[2]) L.geoJSON(res[2], { style: { color: '#4C6152', weight: 1, fill: false }, interactive: false }).addTo(outline);
     var ys = D.points.map(function (p) { return p[3]; }); YMIN = Math.min.apply(null, ys); YMAX = Math.max.apply(null, ys);
