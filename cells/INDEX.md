@@ -90,3 +90,14 @@ Code of each analysis cell, in the order it ran, without its output. Paths are t
 | 084.py | Rerun the known-animal county models and save all known-animal results as one table | succeeded |
 | 085.py | Draw Figure 4: land cover multipliers for Bigfoot reports and four known mammals | succeeded |
 | 086.py | Fix the legend overlap and data credit on the social version of the known-animal figure | succeeded |
+| 087.py | Read the layer description and all records of Missouri confirmed mountain lion sightings | succeeded |
+| 088.py | Download the North Carolina bear harvest tables and check that their text can be read | succeeded |
+| 089.py | Compare Missouri confirmed mountain lions and North Carolina bear harvest with Bigfoot reports by county | failed |
+| 090.py | Parse the North Carolina bear harvest tables and finish the county comparison | succeeded |
+| 091.py | Find the harvest table rows the parser missed | succeeded |
+| 092.py | Check the parsed North Carolina harvest against the agency yearly totals and find the Piedmont share | succeeded |
+| 093.py | List saved inputs and earlier result rows needed for the review reruns | failed |
+| 094.py | Rerun the known-animal comparisons with observer effort and state-clustered errors | succeeded |
+| 095.py | Agency intervals and winter share; stopped at the forest model | failed |
+| 096.py | Refit the section 4.1 forest model with clustered errors (stopped at a row-count check) | failed |
+| 097.py | Refit the section 4.1 forest model with state-clustered errors, correct the twelve primary tests again and save third_pass_tests | succeeded |
