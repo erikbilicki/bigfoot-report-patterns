@@ -102,6 +102,7 @@
 <section aria-labelledby="about-h">
   <h2 id="about-h">About the data</h2>
   <p>Positions, dates and classes come from a public snapshot of the Bigfoot Field Researchers Organization database (TidyTuesday, September 13, 2022). The reports belong to BFRO and the people who filed them. This page holds no report text. Each row links to the report on <a href="https://www.bfro.net/">bfro.net</a>.</p>
+  <p>The data file places 26 reports outside the state they name, three of them far out in the Pacific. Those are listed in the table and left off the map.</p>
   <p>Positions are approximate. Many were placed by BFRO at the nearest town or road. Class A means the witness reported a clear sighting, B a less clear one or sounds and tracks, and C a secondhand account. The classes are BFRO's and say nothing about whether a report is true.</p>
   <p>Reports follow people and forest. A cluster of dots shows where reports were filed from, and the <a href="./">study</a> explains why that is not the same as where an animal would be.</p>
 </section>
@@ -154,7 +155,9 @@
     view = D.points.filter(function (p) { return (si < 0 || p[6] === si) && p[3] >= F.from && p[3] <= F.to && F[p[5]] && (se < 0 || p[8] === se); });
     view.sort(function (a, b) { return b[3] - a[3] || b[0] - a[0]; });
     dots.clearLayers();
+    var skipped = 0;
     view.forEach(function (p) {
+      if (p[9]) { skipped++; return; }
       var m = L.circleMarker([p[1], p[2]], { radius: 4.5, weight: 0.6, color: '#fff', fillColor: COL[p[5]] || COL.C, fillOpacity: 0.85 });
       m.bindPopup(function () { return popup(['BFRO report ' + p[0], 'Class ' + p[5] + ', ' + D.seasons[p[8]].toLowerCase() + ' ' + p[3], p[7] + ' County, ' + D.states[p[6]]], bfroUrl(p[0]), 'Open the report on bfro.net'); });
       dots.addLayer(m);
@@ -166,7 +169,7 @@
       m.bindPopup(function () { return popup([r.place || r.state, (r.event_date ? 'Event: ' + r.event_date + '. ' : '') + 'Source: ' + (r.source_name || r.source_type), r.summary || ''], r.url, 'Open the source'); });
       rings.addLayer(m);
     });
-    $('count').replaceChildren(h('b', view.length.toLocaleString('en-US')), document.createTextNode(' mapped reports' + (F.state ? ' in ' + F.state : '') + ', ' + F.from + ' to ' + F.to + (F.recent && rec.length ? ', plus ' + rec.length + ' gathered since 2021.' : '.')));
+    $('count').replaceChildren(h('b', view.length.toLocaleString('en-US')), document.createTextNode(' reports' + (F.state ? ' in ' + F.state : '') + ', ' + F.from + ' to ' + F.to + (F.recent && rec.length ? ', plus ' + rec.length + ' gathered since 2021.' : '.') + (skipped ? ' ' + skipped + ' are listed below but not drawn, because their listed position falls outside the state they name.' : '')));
     if (zoom) { if (F.state && stateBounds[F.state]) map.fitBounds(stateBounds[F.state], { padding: [20, 20] }); else map.setView([39.5, -97], 4); }
     page = 0; table(); yearChart(); stateChart(); recentList(rec);
   }
@@ -175,11 +178,11 @@
     var tb = $('rows'), pages = Math.max(1, Math.ceil(view.length / PER)); page = Math.min(Math.max(0, page), pages - 1); tb.replaceChildren();
     view.slice(page * PER, page * PER + PER).forEach(function (p) {
       var tr = document.createElement('tr');
-      [String(p[3]) + (p[4] === 0 ? ' *' : ''), D.seasons[p[8]], p[5], p[7], D.states[p[6]]].forEach(function (t) { tr.appendChild(h('td', t)); });
+      [String(p[3]) + (p[4] === 0 ? ' *' : ''), D.seasons[p[8]], p[5], p[7] + (p[9] ? ' †' : ''), D.states[p[6]]].forEach(function (t) { tr.appendChild(h('td', t)); });
       var td = document.createElement('td'); td.appendChild(h('a', 'Report ' + p[0], { href: bfroUrl(p[0]), target: '_blank', rel: 'noopener' })); tr.appendChild(td); tb.appendChild(tr);
     });
     if (!view.length) { var tr = document.createElement('tr'), td = h('td', 'No reports match these filters. Widen the years or choose all states.'); td.colSpan = 6; tr.appendChild(td); tb.appendChild(tr); }
-    $('page').textContent = 'Page ' + (page + 1) + ' of ' + pages + '. Newest first. * year from the data file, not checked against the report page.';
+    $('page').textContent = 'Page ' + (page + 1) + ' of ' + pages + '. Newest first. * year from the data file, not checked against the report page. † position in the data file falls outside this state, so it is not drawn.';
     $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
   }
 
@@ -243,7 +246,7 @@
     D = res[0]; REC = res[1].rows || []; $('asof').textContent = res[1].as_of || 'an unrecorded date';
     if (res[2]) L.geoJSON(res[2], { style: { color: '#4C6152', weight: 1, fill: false }, interactive: false }).addTo(outline);
     var ys = D.points.map(function (p) { return p[3]; }); YMIN = Math.min.apply(null, ys); YMAX = Math.max.apply(null, ys);
-    D.points.forEach(function (p) { var s = D.states[p[6]], b = stateBounds[s]; if (!b) stateBounds[s] = L.latLngBounds([p[1], p[2]], [p[1], p[2]]); else b.extend([p[1], p[2]]); });
+    D.points.forEach(function (p) { if (p[9]) return; var s = D.states[p[6]], b = stateBounds[s]; if (!b) stateBounds[s] = L.latLngBounds([p[1], p[2]], [p[1], p[2]]); else b.extend([p[1], p[2]]); });
     D.states.forEach(function (s) { $('f-state').appendChild(h('option', s, { value: s })); });
     D.seasons.forEach(function (s) { $('f-season').appendChild(h('option', s, { value: s })); });
     F.from = YMIN; F.to = YMAX; readHash();
